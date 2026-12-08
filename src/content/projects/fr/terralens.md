@@ -1,6 +1,6 @@
 ---
 title: TerraLens
-tagline: Des cartes d’occupation du sol à partir d’images satellite, avec explications et confiance calibrée — validées sur de vraies scènes, pas seulement sur un benchmark.
+tagline: Des cartes d’occupation du sol à partir d’images satellite, avec explications et confiance calibrée, validées sur de vraies scènes, pas seulement sur un benchmark.
 kind: personal
 status: completed
 year: 2026
@@ -10,7 +10,7 @@ order: 3
 cover: ../../../assets/projects/terralens-map.png
 coverAlt: TerraLens cartographie Friedrichshafen et le lac de Constance à partir d’une vraie scène Sentinel-2, en dix classes d’occupation du sol.
 problem: >-
-  Urbanistes, assureurs et ONG ont besoin de savoir où se trouvent forêts, terres agricoles, villes et eau — et
+  Urbanistes, assureurs et ONG ont besoin de savoir où se trouvent forêts, terres agricoles, villes et eau, et
   comment cela évolue. Les données satellite sont gratuites, mais les transformer en chiffres fiables est lent, et les
   modèles « boîte noire » parfaits sur un benchmark échouent souvent sur des scènes réelles.
 solution: >-
@@ -47,7 +47,7 @@ gallery:
 **Le meilleur au benchmark n’est pas le meilleur sur le terrain.** J’ai entraîné six architectures avec la même
 recette, puis je les ai fait tourner sur deux vraies scènes Sentinel-2 (lac de Constance en Allemagne, Mantoue en
 Italie), en comparant les cartes avec ESA WorldCover. L’écart au benchmark était de 0,8 point ; sur le terrain, de
-17. ResNet50 dominait le benchmark mais se transférait moins bien que ResNet18 — et un modèle concordait à 98,9 % sur
+17. ResNet50 dominait le benchmark mais se transférait moins bien que ResNet18, et un modèle concordait à 98,9 % sur
 une scène mais à 46,6 % seulement sur l’autre : un seul site de validation aurait désigné le mauvais modèle.
 
 **Conçu pour les images réellement envoyées.** Les utilisateurs envoient des exports JPEG et des captures d’écran.

@@ -7,7 +7,7 @@ const { lang } = Astro.props;
 const c = {
   en: {
     title: 'Book a 30-minute call',
-    sub: 'Tell me about the problem. You leave with a clear next step — whether or not we work together.',
+    sub: 'Tell me about the problem. You leave with a clear next step, whether or not we work together.',
     points: ['Your use case and data, in plain words', 'What is realistic, what is not, and why', 'A fixed-scope proposal within 48 hours if it is a fit'],
     fallbackTitle: 'The calendar is coming soon',
     fallbackText: 'Until then, email me with two or three times that suit you (any time zone) and I will send an invite.',
@@ -18,7 +18,7 @@ const c = {
   },
   fr: {
     title: 'Réserver un appel de 30 minutes',
-    sub: 'Parlez-moi du problème. Vous repartez avec une prochaine étape claire — que nous travaillions ensemble ou non.',
+    sub: 'Parlez-moi du problème. Vous repartez avec une prochaine étape claire, que nous travaillions ensemble ou non.',
     points: ['Votre cas d’usage et vos données, en mots simples', 'Ce qui est réaliste, ce qui ne l’est pas, et pourquoi', 'Une proposition au périmètre fixe sous 48 heures si le projet s’y prête'],
     fallbackTitle: 'Le calendrier arrive bientôt',
     fallbackText: 'En attendant, écrivez-moi avec deux ou trois créneaux qui vous conviennent (tout fuseau horaire) et je vous envoie une invitation.',
@@ -28,7 +28,7 @@ const c = {
     subject: 'Appel de découverte',
   },
 }[lang];
-const mailto = `mailto:${CONTACT.email}?subject=${encodeURIComponent(`${c.subject} — BlueFox Mind`)}`;
+const mailto = `mailto:${CONTACT.email}?subject=${encodeURIComponent(`${c.subject}, BlueFox Mind`)}`;
 ---
 <div class="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
   <div data-reveal>

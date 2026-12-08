@@ -20,20 +20,20 @@ const skills = [
 const c = {
   en: {
     title: 'About',
-    description: 'Mohamed Amine Bouzoffara — AI engineer in Tunis and founder of BlueFox Mind. RAG assistants with citations, ML in production, speech AI, and research on robust machine learning.',
+    description: 'Mohamed Amine Bouzoffara, AI engineer in Tunis and founder of BlueFox Mind. RAG assistants with citations, ML in production, speech AI, and research on robust machine learning.',
     eyebrow: 'About the founder',
     h1: 'I build AI you can check.',
     story: [
-      'I’m Mohamed Amine Bouzoffara, an AI engineer based in Tunis, Tunisia. BlueFox Mind is my studio: a small, deliberate way to work directly with companies that want AI they can trust — without an agency between us.',
-      'My path started in research. At the Faculty of Sciences of Tunis I worked on a hard, unglamorous problem: how machine-learning models behave when data is missing — and what happens when it is missing on purpose. That work became a published paper on a transformer that learns from the pattern of what is absent, instead of papering over it.',
-      'The habit stayed with me: measure the thing, show the evidence, and say plainly what is not verified yet. Today I apply it to systems people use every day — an assistant that answers medical students from their own courses with the exact slide, a pipeline that narrates and machine-checks accessible audiobooks, a satellite land-cover service chosen by how it performs on real scenes rather than a leaderboard.',
+      'I’m Mohamed Amine Bouzoffara, an AI engineer based in Tunis, Tunisia. BlueFox Mind is my studio: a small, deliberate way to work directly with companies that want AI they can trust, without an agency between us.',
+      'My path started in research. At the Faculty of Sciences of Tunis I worked on a hard, unglamorous problem: how machine-learning models behave when data is missing, and what happens when it is missing on purpose. That work became a published paper on a transformer that learns from the pattern of what is absent, instead of papering over it.',
+      'The habit stayed with me: measure the thing, show the evidence, and say plainly what is not verified yet. Today I apply it to systems people use every day: an assistant that answers medical students from their own courses with the exact slide, a pipeline that narrates and machine-checks accessible audiobooks, a satellite land-cover service chosen by how it performs on real scenes rather than a leaderboard.',
       'I work best with teams that have a concrete problem and real data: documents nobody can search, a model stuck in a notebook, audio that must be produced at scale without errors. You talk to me from the first call to the last deployment.',
     ],
     skillsTitle: 'Skills',
     eduTitle: 'Education',
     langTitle: 'Languages',
     // TODO(amine): check the language levels (EN + FR versions).
-    langs: [['Arabic', 'Native'], ['French', 'Fluent — professional'], ['English', 'Fluent — professional']],
+    langs: [['Arabic', 'Native'], ['French', 'Fluent (professional)'], ['English', 'Fluent (professional)']],
     whereTitle: 'Where & when',
     where: 'Tunis, Tunisia · UTC+1. Same working day as most of Europe; mornings overlap with the US East Coast. Remote-first, on-site in Europe on request.',
     researchTitle: 'Research',
@@ -43,19 +43,19 @@ const c = {
   },
   fr: {
     title: 'À propos',
-    description: 'Mohamed Amine Bouzoffara — ingénieur IA à Tunis et fondateur de BlueFox Mind. Assistants RAG avec citations, ML en production, IA vocale et recherche en apprentissage robuste.',
+    description: 'Mohamed Amine Bouzoffara, ingénieur IA à Tunis et fondateur de BlueFox Mind. Assistants RAG avec citations, ML en production, IA vocale et recherche en apprentissage robuste.',
     eyebrow: 'Le fondateur',
     h1: 'Je construis une IA que l’on peut vérifier.',
     story: [
-      'Je suis Mohamed Amine Bouzoffara, ingénieur IA à Tunis. BlueFox Mind est mon studio : une façon délibérément simple de travailler directement avec les entreprises qui veulent une IA digne de confiance — sans agence entre nous.',
-      'Mon parcours a commencé par la recherche. À la Faculté des Sciences de Tunis, j’ai travaillé sur un problème difficile et peu spectaculaire : le comportement des modèles d’apprentissage quand des données manquent — et quand elles manquent volontairement. Ce travail a donné un article publié sur un transformer qui apprend de la structure de l’absence, au lieu de la masquer.',
-      'J’en ai gardé une habitude : mesurer, montrer les preuves, et dire clairement ce qui n’est pas encore vérifié. Je l’applique aujourd’hui à des systèmes utilisés au quotidien — un assistant qui répond aux étudiants en médecine à partir de leurs cours avec la diapo exacte, une chaîne qui narre et vérifie automatiquement des livres audio accessibles, un service de cartographie satellite choisi pour ses performances sur des scènes réelles plutôt que sur un classement.',
+      'Je suis Mohamed Amine Bouzoffara, ingénieur IA à Tunis. BlueFox Mind est mon studio : une façon délibérément simple de travailler directement avec les entreprises qui veulent une IA digne de confiance, sans agence entre nous.',
+      'Mon parcours a commencé par la recherche. À la Faculté des Sciences de Tunis, j’ai travaillé sur un problème difficile et peu spectaculaire : le comportement des modèles d’apprentissage quand des données manquent, et quand elles manquent volontairement. Ce travail a donné un article publié sur un transformer qui apprend de la structure de l’absence, au lieu de la masquer.',
+      'J’en ai gardé une habitude : mesurer, montrer les preuves, et dire clairement ce qui n’est pas encore vérifié. Je l’applique aujourd’hui à des systèmes utilisés au quotidien : un assistant qui répond aux étudiants en médecine à partir de leurs cours avec la diapo exacte, une chaîne qui narre et vérifie automatiquement des livres audio accessibles, un service de cartographie satellite choisi pour ses performances sur des scènes réelles plutôt que sur un classement.',
       'Je travaille au mieux avec des équipes qui ont un problème concret et de vraies données : des documents introuvables, un modèle bloqué dans un notebook, de l’audio à produire à grande échelle sans erreur. Vous me parlez du premier appel au dernier déploiement.',
     ],
     skillsTitle: 'Compétences',
     eduTitle: 'Formation',
     langTitle: 'Langues',
-    langs: [['Arabe', 'Langue maternelle'], ['Français', 'Courant — professionnel'], ['Anglais', 'Courant — professionnel']],
+    langs: [['Arabe', 'Langue maternelle'], ['Français', 'Courant (professionnel)'], ['Anglais', 'Courant (professionnel)']],
     whereTitle: 'Où et quand',
     where: 'Tunis, Tunisie · UTC+1. Même journée de travail que la plupart de l’Europe ; matinées communes avec la côte Est américaine. À distance en priorité, sur site en Europe sur demande.',
     researchTitle: 'Recherche',
@@ -111,7 +111,7 @@ const c = {
     <div class="container-x grid gap-10 md:grid-cols-2 lg:grid-cols-4">
       <div data-reveal>
         <h2 class="text-xs font-semibold uppercase tracking-[0.12em] text-muted">{c.eduTitle}</h2>
-        <!-- TODO(amine): EDUCATION_TBD — exact degree name(s) and years (e.g. "BSc Computer Science, 2025 · MSc Data Science, in progress"). -->
+        <!-- TODO(amine): EDUCATION_TBD, exact degree name(s) and years (e.g. "BSc Computer Science, 2025 · MSc Data Science, in progress"). -->
         <p class="mt-4 font-medium">Faculty of Sciences of Tunis</p>
         <p class="text-sm text-muted">University of Tunis El Manar · Department of Computer Science</p>
       </div>

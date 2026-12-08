@@ -17,12 +17,12 @@ const other = LANGS.find((l) => l !== lang)!;
 ---
 <header id="site-header" class="sticky top-0 z-50 border-b border-transparent transition-[background-color,border-color,backdrop-filter] duration-300">
   <div class="container-x flex h-16 items-center justify-between gap-4">
-    <a href={localePath(lang, '/')} class="group flex items-center gap-2.5 rounded-lg" aria-label="BlueFox Mind — home">
+    <a href={localePath(lang, '/')} class="group flex items-center gap-2.5 rounded-lg" aria-label="BlueFox Mind home">
       <FoxMark class="h-7 w-7 transition-transform duration-300 group-hover:-rotate-6" />
-      <span class="text-[0.95rem] font-semibold tracking-tight">BlueFox<span class="text-muted font-medium"> Mind</span></span>
+      <span class="whitespace-nowrap text-[0.95rem] font-semibold tracking-tight">BlueFox<span class="text-muted font-medium"> Mind</span></span>
     </a>
 
-    <nav aria-label="Main" class="hidden md:block">
+    <nav aria-label="Main" class="hidden lg:block">
       <ul class="flex items-center gap-1 text-sm">
         {nav.map((n) => (
           <li>
@@ -65,7 +65,7 @@ const other = LANGS.find((l) => l !== lang)!;
         data-menu-toggle
         aria-expanded="false"
         aria-controls="mobile-nav"
-        class="md:hidden grid h-9 w-9 place-items-center rounded-full text-fg hover:bg-elev"
+        class="lg:hidden grid h-9 w-9 place-items-center rounded-full text-fg hover:bg-elev"
       >
         <span class="sr-only">{t(lang, 'a11y.menu')}</span>
         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path data-open d="M4 7h16M4 12h16M4 17h16"/><path data-close class="hidden" d="M6 6l12 12M18 6 6 18"/></svg>
@@ -73,7 +73,7 @@ const other = LANGS.find((l) => l !== lang)!;
     </div>
   </div>
 
-  <nav id="mobile-nav" aria-label="Mobile" class="md:hidden hidden border-t border-line bg-bg/95 backdrop-blur">
+  <nav id="mobile-nav" aria-label="Mobile" class="lg:hidden hidden border-t border-line bg-bg/95 backdrop-blur">
     <ul class="container-x flex flex-col py-3 text-base">
       {nav.map((n) => (
         <li>

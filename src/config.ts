@@ -32,13 +32,13 @@ export const BOOKING_URL: string | null = null;
 /**
  * Where the contact form posts (Formspree, Web3Forms, Basin, your own endpoint…).
  * While it is not a URL, the form opens the visitor's email app with the message pre-filled.
- * TODO(amine): FORM_ENDPOINT_TBD — e.g. create a free Formspree form and paste "https://formspree.io/f/xxxx".
+ * TODO(amine): FORM_ENDPOINT_TBD, e.g. create a free Formspree form and paste "https://formspree.io/f/xxxx".
  */
 export const FORM_ENDPOINT = 'FORM_ENDPOINT_TBD';
 
 /**
  * "Starting from" prices per service. null → "Fixed quote after a 30-minute call".
- * TODO(amine): PRICE_TBD — decide your starting prices (e.g. "€2,500"). Keep them in EUR for EU/US clients.
+ * TODO(amine): PRICE_TBD, decide your starting prices (e.g. "€2,500"). Keep them in EUR for EU/US clients.
  */
 export const PRICES: Record<'docs' | 'mlops' | 'speech' | 'workshop', string | null> = {
   docs: null,

@@ -1,21 +1,23 @@
 ---
 # TODO(amine): nom complet de la conférence, lien DOI / actes (links.paper) et date de publication.
 title: Un Transformer « conscient des masques » contre la fraude alimentaire
-tagline: Recherche publiée — un modèle qui reste fiable quand un fraudeur masque volontairement les données qui le trahiraient.
+tagline: Recherche publiée. Un modèle qui reste fiable quand un fraudeur masque volontairement les données qui le trahiraient.
 kind: research
 status: completed
 year: 2026
 tags: [Research]
 featured: false
 order: 5
+cover: ../../../assets/projects/paper-title.png
+coverAlt: "Première page de l’article : titre, auteurs de la Faculté des Sciences de Tunis et résumé."
 problem: >-
-  La spectroscopie détecte rapidement les aliments frelatés sans détruire l’échantillon — mais les spectres réels
+  La spectroscopie détecte rapidement les aliments frelatés sans détruire l’échantillon, mais les spectres réels
   sont souvent incomplets. Pire : un fraudeur peut supprimer précisément les longueurs d’onde qui révéleraient la
   fraude. La solution habituelle, imputer les valeurs manquantes, efface cette structure d’absence, qui est en
   elle-même une preuve.
 solution: >-
   Le Learnable Mask Transformer : au lieu de combler les trous, chaque longueur d’onde manquante est remplacée par un
-  jeton de masque entraînable, et un jeton CLS agrège à la fois le spectre mesuré et la structure de ce qui manque —
+  jeton de masque entraînable, et un jeton CLS agrège à la fois le spectre mesuré et la structure de ce qui manque :
   l’absence de données devient un signal.
 results:
   - value: '0,925'
@@ -28,7 +30,7 @@ results:
     label: échantillons de miel, 127 longueurs d’onde, 3 mécanismes d’absence
 stack: [Python, PyTorch, Transformers, scikit-learn, Optuna, PLS-DA, imputation MICE / KNN]
 architecture:
-  - title: Chaîne classique — la structure d’absence est détruite
+  - title: "Chaîne classique : la structure d’absence est détruite"
     steps:
       - label: Spectre incomplet
       - label: Imputation
@@ -36,7 +38,7 @@ architecture:
       - label: Spectre complété
         note: structure effacée
       - label: Classifieur
-  - title: Learnable Mask Transformer — l’absence devient une variable
+  - title: "Learnable Mask Transformer : l’absence devient une variable"
     steps:
       - label: Spectre incomplet
       - label: Projection Conv1D + jeton [MASK] entraînable
@@ -45,9 +47,16 @@ architecture:
       - label: Pur / frelaté
 links:
   github: https://github.com/Med00amine/Robust-classification-missing-data-study
+gallery:
+  - src: ../../../assets/projects/paper-results-curves.png
+    alt: "F1 en fonction du taux de données manquantes en MNAR, MAR et MCAR : la courbe du LMT reste la plus haute."
+    caption: "Figure 3 de l’article. Le LMT (bleu) garde son score quand une part croissante du spectre manque ; les modèles avec imputation décrochent."
+  - src: ../../../assets/projects/paper-architecture.png
+    alt: "Schéma d’architecture : les valeurs manquantes deviennent des jetons [MASK], un jeton CLS est ajouté, puis un encodeur Transformer alimente la tête de classification."
+    caption: "Figure 2 de l’article. Les positions manquantes deviennent un jeton [MASK] partagé et entraînable, au lieu d’une valeur imputée."
 ---
 
-*A Mask-Aware Transformer for Spectral Food Adulteration Detection under Missing Not At Random Conditions* —
+*A Mask-Aware Transformer for Spectral Food Adulteration Detection under Missing Not At Random Conditions*.
 I. Hssouna, **M. A. Bouzoffara**, L. Ben Othman. Faculté des Sciences de Tunis, Université de Tunis El Manar
 (laboratoire LIPAH). AIDIST 2026. <!-- TODO(amine): confirmer le nom de la conférence et ajouter le lien. -->
 

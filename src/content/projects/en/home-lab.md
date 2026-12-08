@@ -1,7 +1,7 @@
 ---
 # TODO(amine): once this site is deployed on the server, change status to "live" and confirm the details below.
 title: A home server that hosts this site
-tagline: A 2011 laptop running Ubuntu Server and Docker serves this website and a personal AI agent — behind CGNAT, with zero open ports.
+tagline: A 2011 laptop running Ubuntu Server and Docker serves this website and a personal AI agent, behind CGNAT, with zero open ports.
 kind: personal
 status: in-progress
 year: 2026
@@ -13,7 +13,7 @@ problem: >-
   incoming connections, and exposing a home machine to the internet is a security risk.
 solution: >-
   An old laptop turned into a Docker host. This site is served by nginx in a container and published through a
-  Cloudflare Tunnel — an outbound-only connection — so the router opens no ports. Admin access goes through
+  Cloudflare Tunnel, an outbound-only connection, so the router opens no ports. Admin access goes through
   Tailscale. The same host runs a Telegram AI agent that uses long polling for the same reason.
 results:
   - value: '0'
@@ -24,7 +24,7 @@ results:
     label: per month of LLM API usage for the personal AI agent
 stack: [Ubuntu Server, Docker Compose, nginx, Cloudflare Tunnel, Tailscale, GitHub Actions, Cloudflare Pages (mirror)]
 architecture:
-  - title: Public traffic — outbound only
+  - title: Public traffic (outbound only)
     steps:
       - label: Visitor
       - label: Cloudflare edge
@@ -44,7 +44,7 @@ links:
 ---
 
 **The machine.** A 2011 Dell Inspiron (2nd-gen Core i-series, 8 GB RAM, an old HDD) running Ubuntu Server and Docker
-Compose. Too weak for a language model — which is fine: everything that needs a model calls a cheap API, and
+Compose. Too weak for a language model, which is fine: everything that needs a model calls a cheap API, and
 everything else, including the databases, stays local.
 
 **Publishing without opening a port.** The connection is a 5G home router behind CGNAT. The website is a static Astro
@@ -56,8 +56,8 @@ publishes no host ports at all, except an optional `127.0.0.1:8080` for local ch
 Cloudflare Pages as a mirror, so the site stays up if the laptop is off.
 
 **What else runs there.** A Telegram AI agent with tool calling that plans my day around my calendar, tracks expenses,
-summarises email (it drafts replies, never sends) and answers questions about PDFs I send it. It uses long polling —
-outgoing connections only — and its container also publishes zero ports. 44 tests, SQLite, MIT-licensed.
+summarises email (it drafts replies, never sends) and answers questions about PDFs I send it. It uses long polling
+(outgoing connections only), and its container also publishes zero ports. 44 tests, SQLite, MIT-licensed.
 
-**Why this is on a client site.** The same setup — Docker Compose, outbound-only tunnels, private admin network —
+**Why this is on a client site.** The same setup (Docker Compose, outbound-only tunnels, a private admin network)
 is how I deploy private AI assistants on a client's own hardware when their documents must not leave the building.

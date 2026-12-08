@@ -1,14 +1,14 @@
 ---
 title: API de prédiction d’attrition client
-tagline: Un modèle de churn livré sous forme d’API testée et conteneurisée sur AWS — avec un niveau de risque et une action recommandée pour chaque client.
+tagline: Un modèle de churn livré sous forme d’API testée et conteneurisée sur AWS, avec un niveau de risque et une action recommandée pour chaque client.
 kind: personal
 status: completed
 year: 2026
 tags: [MLOps]
 featured: false
 order: 4
-cover: ../../../assets/projects/churn-prediction.png
-coverAlt: Swagger UI affichant une prédiction de churn avec probabilité, niveau de risque et action de fidélisation recommandée.
+cover: ../../../assets/projects/churn-cover.png
+coverAlt: "Un profil client envoyé à POST /predict et la réponse de l’API : churn, probabilité 0,81, risque élevé, avec une action de fidélisation recommandée."
 problem: >-
   La plupart des modèles de churn restent dans un notebook : le data scientist obtient un bon score, mais personne
   aux ventes ou au support ne peut s’en servir, et personne ne sait s’il fonctionne encore après la prochaine
@@ -19,7 +19,7 @@ solution: >-
   déployé sur une instance AWS EC2.
 results:
   - value: '3'
-    label: endpoints — prédiction, santé, accueil
+    label: "endpoints : prédiction, santé, accueil"
   - value: 'Chaque push'
     label: les tests tournent automatiquement en CI
   - value: '1 commande'
@@ -36,6 +36,9 @@ architecture:
 links:
   github: https://github.com/Med00amine/customer-churn-api
 gallery:
+  - src: ../../../assets/projects/churn-prediction.png
+    alt: "Réponse réelle dans Swagger UI pour le client d’exemple."
+    caption: "La même prédiction renvoyée par l’API en ligne, dans sa documentation interactive."
   - src: ../../../assets/projects/churn-swagger.png
     alt: Documentation Swagger interactive de l’API de churn.
     caption: Documentation interactive générée à partir du schéma de requête validé.

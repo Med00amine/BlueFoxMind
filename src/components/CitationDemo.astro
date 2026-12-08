@@ -1,37 +1,57 @@
 ---
+/**
+ * Hero demo: an answer whose every claim links to a source.
+ * Hover or focus a citation (or a source) to see the exact passage it comes from.
+ * Plays a short staged reveal once, then cycles through the sources until the visitor interacts.
+ */
 import type { Lang } from '@/i18n/ui';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
+
 const c = {
   en: {
     label: 'Illustrative example',
     q: 'What notice do we need to give to end a supplier contract?',
-    a1: '30 days’ written notice', a2: ', reduced to 7 days if the supplier commits a material breach',
-    a3: '. Notice must be sent to the address in Schedule 2', a4: '.',
+    parts: [
+      { text: '30 days’ written notice', strong: true, cite: 1 },
+      { text: ', reduced to 7 days if the supplier commits a material breach', cite: 2 },
+      { text: '. Notice must be sent to the address in Schedule 2', cite: 3 },
+      { text: '.' },
+    ],
     sources: 'Sources',
+    passage: 'Cited passage',
+    open: 'Open page',
     s: [
-      ['Supplier_Framework_2025.pdf', 'p. 12 · §8.1'],
-      ['Supplier_Framework_2025.pdf', 'p. 13 · §8.4'],
-      ['Schedule_2_Contacts.docx', 'p. 2'],
+      { file: 'Supplier_Framework_2025.pdf', loc: 'p. 12 · §8.1', before: 'Either party may terminate this Agreement by giving the other party ', mark: 'thirty (30) days’ written notice', after: '.' },
+      { file: 'Supplier_Framework_2025.pdf', loc: 'p. 13 · §8.4', before: 'If the Supplier commits a material breach, the notice period in clause 8.1 is ', mark: 'reduced to seven (7) days', after: '.' },
+      { file: 'Schedule_2_Contacts.docx', loc: 'p. 2', before: 'All notices under the Agreement shall be sent to ', mark: 'the address set out in this Schedule', after: '.' },
     ],
     verified: '3 of 3 claims linked to a source',
+    cite: 'Show source',
   },
   fr: {
     label: 'Exemple illustratif',
     q: 'Quel préavis faut-il pour résilier un contrat fournisseur ?',
-    a1: 'Un préavis écrit de 30 jours', a2: ', réduit à 7 jours en cas de manquement grave du fournisseur',
-    a3: '. La notification est envoyée à l’adresse de l’annexe 2', a4: '.',
+    parts: [
+      { text: 'Un préavis écrit de 30 jours', strong: true, cite: 1 },
+      { text: ', réduit à 7 jours en cas de manquement grave du fournisseur', cite: 2 },
+      { text: '. La notification est envoyée à l’adresse de l’annexe 2', cite: 3 },
+      { text: '.' },
+    ],
     sources: 'Sources',
+    passage: 'Passage cité',
+    open: 'Ouvrir la page',
     s: [
-      ['Contrat_cadre_fournisseurs_2025.pdf', 'p. 12 · §8.1'],
-      ['Contrat_cadre_fournisseurs_2025.pdf', 'p. 13 · §8.4'],
-      ['Annexe_2_Contacts.docx', 'p. 2'],
+      { file: 'Contrat_cadre_fournisseurs_2025.pdf', loc: 'p. 12 · §8.1', before: 'Chaque partie peut résilier le présent contrat moyennant ', mark: 'un préavis écrit de trente (30) jours', after: '.' },
+      { file: 'Contrat_cadre_fournisseurs_2025.pdf', loc: 'p. 13 · §8.4', before: 'En cas de manquement grave du Fournisseur, le préavis prévu à l’article 8.1 est ', mark: 'réduit à sept (7) jours', after: '.' },
+      { file: 'Annexe_2_Contacts.docx', loc: 'p. 2', before: 'Toute notification au titre du contrat est adressée à ', mark: 'l’adresse figurant dans la présente annexe', after: '.' },
     ],
     verified: '3 affirmations sur 3 reliées à une source',
+    cite: 'Voir la source',
   },
 }[lang];
 ---
-<figure class="relative" aria-label={c.label}>
+<figure class="citation-demo relative" aria-label={c.label} data-citation-demo>
   <div class="absolute -inset-6 -z-10 rounded-[2rem] bg-[radial-gradient(60%_60%_at_70%_30%,var(--accent-soft-line),transparent_70%)] opacity-70" aria-hidden="true"></div>
   <div class="card overflow-hidden shadow-[0_30px_80px_-40px_rgb(13_19_34/0.45)]">
     <div class="flex items-center justify-between border-b border-line px-5 py-3">
@@ -42,27 +62,138 @@ const c = {
       </div>
       <span class="text-[0.7rem] uppercase tracking-[0.14em] text-faint">{c.label}</span>
     </div>
+
     <div class="space-y-4 p-5 sm:p-6">
-      <p class="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md bg-accent-bg px-4 py-2.5 text-sm text-accent-ink">{c.q}</p>
-      <p class="max-w-[95%] text-[0.95rem] leading-relaxed">
-        <strong class="font-semibold">{c.a1}</strong> <span class="cite">1</span>{c.a2} <span class="cite">2</span>{c.a3} <span class="cite">3</span>{c.a4}
+      <p class="demo-step ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md bg-accent-bg px-4 py-2.5 text-sm text-accent-ink" style="--d:0ms">{c.q}</p>
+
+      <p class="demo-step max-w-[97%] text-[0.95rem] leading-relaxed" style="--d:350ms">
+        {c.parts.map((p) => (
+          <>
+            {p.strong ? <strong class="font-semibold">{p.text}</strong> : p.text}
+            {p.cite && (
+              <>{' '}<button type="button" class="cite demo-cite" data-cite={p.cite} aria-label={`${c.cite} ${p.cite}`}>{p.cite}</button></>
+            )}
+          </>
+        ))}
       </p>
-      <div class="rounded-xl border border-line bg-bg p-3">
-        <p class="mb-2 text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-muted">{c.sources}</p>
-        <ol class="space-y-1.5">
-          {c.s.map(([file, loc], i) => (
-            <li class="flex items-center gap-2.5 text-[0.8rem]">
-              <span class="cite">{i + 1}</span>
-              <span class="truncate font-medium">{file}</span>
-              <span class="ml-auto whitespace-nowrap text-muted">{loc}</span>
+
+      <!-- The exact passage behind the active citation -->
+      <div class="demo-step demo-passage rounded-xl border border-accent-soft-line bg-accent-soft/50 p-3.5" style="--d:700ms" aria-live="polite">
+        {c.s.map((s, i) => (
+          <div class="demo-excerpt" data-excerpt={i + 1} hidden={i !== 0}>
+            <div class="flex items-center gap-2 text-[0.72rem]">
+              <span class="cite" aria-hidden="true">{i + 1}</span>
+              <span class="truncate font-medium">{s.file}</span>
+              <span class="text-muted whitespace-nowrap">{s.loc}</span>
+              <span class="ml-auto whitespace-nowrap font-medium text-accent">{c.open} ↗</span>
+            </div>
+            <p class="mt-2 font-serif text-[1.02rem] leading-snug text-fg/85">
+              “{s.before}<mark class="rounded-[3px] bg-[color-mix(in_srgb,var(--accent)_22%,transparent)] px-0.5 text-fg">{s.mark}</mark>{s.after}”
+            </p>
+          </div>
+        ))}
+      </div>
+
+      <div class="demo-step rounded-xl border border-line bg-bg p-3" style="--d:900ms">
+        <p class="mb-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-muted">{c.sources}</p>
+        <ul class="space-y-0.5" role="list">
+          {c.s.map((s, i) => (
+            <li class="demo-source flex items-center gap-2.5 rounded-lg px-1.5 py-1 text-[0.8rem] transition-colors" data-source={i + 1}>
+              <span class="cite" aria-hidden="true">{i + 1}</span>
+              <span class="truncate font-medium">{s.file}</span>
+              <span class="ml-auto whitespace-nowrap text-muted">{s.loc}</span>
             </li>
           ))}
-        </ol>
+        </ul>
       </div>
-      <p class="flex items-center gap-2 text-xs text-muted">
+
+      <p class="demo-step flex items-center gap-2 text-xs text-muted" style="--d:1150ms">
         <svg class="h-3.5 w-3.5 text-accent" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg>
         {c.verified}
       </p>
     </div>
   </div>
 </figure>
+
+<style>
+  .demo-cite {
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, transform 0.2s;
+  }
+  .demo-cite:hover,
+  .demo-cite[aria-pressed='true'] {
+    background: var(--accent-bg);
+    border-color: var(--accent-bg);
+    color: var(--accent-ink);
+  }
+  .demo-cite[aria-pressed='true'] { transform: translateY(-1px); }
+  .demo-source[data-active] { background: var(--accent-soft); }
+  .demo-excerpt:not([hidden]) { animation: excerpt-in 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+  @keyframes excerpt-in {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* Staged reveal: only when JS is on and motion is allowed. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .demo-step {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--d, 0ms);
+    }
+    :global(.js) .citation-demo.is-playing .demo-step { opacity: 1; transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .demo-excerpt:not([hidden]) { animation: none; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-citation-demo]').forEach((demo) => {
+    const cites = [...demo.querySelectorAll<HTMLButtonElement>('[data-cite]')];
+    const sources = [...demo.querySelectorAll<HTMLElement>('[data-source]')];
+    const excerpts = [...demo.querySelectorAll<HTMLElement>('[data-excerpt]')];
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let timer: number | undefined;
+
+    const select = (n: number) => {
+      cites.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.cite) === n)));
+      sources.forEach((s) => s.toggleAttribute('data-active', Number(s.dataset.source) === n));
+      excerpts.forEach((e) => (e.hidden = Number(e.dataset.excerpt) !== n));
+    };
+    const stopCycle = () => {
+      demo.dataset.touched = '1';
+      if (timer) { clearInterval(timer); timer = undefined; }
+    };
+
+    select(1);
+    cites.forEach((b) => {
+      const n = Number(b.dataset.cite);
+      ['mouseenter', 'focus', 'click'].forEach((ev) => b.addEventListener(ev, () => { stopCycle(); select(n); }));
+    });
+    sources.forEach((s) => s.addEventListener('mouseenter', () => { stopCycle(); select(Number(s.dataset.source)); }));
+
+    const start = () => {
+      demo.classList.add('is-playing');
+      if (reduce) return;
+      let n = 1;
+      setTimeout(() => {
+        if (timer === undefined && !demo.dataset.touched) {
+          timer = window.setInterval(() => { n = (n % cites.length) + 1; select(n); }, 2800);
+        }
+      }, 1800);
+    };
+    demo.addEventListener('pointerdown', () => { demo.dataset.touched = '1'; stopCycle(); });
+    demo.addEventListener('focusin', () => { demo.dataset.touched = '1'; stopCycle(); });
+
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) { start(); io.disconnect(); }
+      }, { threshold: 0.3 });
+      io.observe(demo);
+    } else {
+      start();
+    }
+  });
+</script>

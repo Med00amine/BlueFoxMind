@@ -1,6 +1,6 @@
 ---
 title: LLM tools with fact-checking guardrails
-tagline: Two internal tools where the AI researches and drafts — but every claim must be backed by a verified quote, and a human approves every word.
+tagline: Two internal tools where the AI researches and drafts, but every claim must be backed by a verified quote, and a human approves every word.
 kind: personal
 status: completed
 year: 2026
@@ -20,7 +20,7 @@ results:
   - value: 'Every'
     label: research finding carries a verbatim quote, source URL and date
   - value: '0'
-    label: messages sent without human approval of the exact text — by design
+    label: messages sent without human approval of the exact text, by design
   - value: '3 switches'
     label: plus a typed confirmation required before any real sending
 stack: [Python, FastAPI, Claude API, PostgreSQL, SQLAlchemy, Alembic, React, TypeScript, Playwright, Docker]
@@ -48,7 +48,7 @@ I built these tools for my own business development, and they apply the same pri
 for clients: **the AI may propose, but it must show its evidence, and a person decides.**
 
 **ClientHunt** finds companies hiring for AI and Python work from permitted sources, ranks them with a transparent
-score, researches each company from its own public pages, and drafts proposals. Every draft — template or LLM —
+score, researches each company from its own public pages, and drafts proposals. Every draft, template or LLM,
 passes an unsupported-claim checker that flags invented years, results, certifications, URLs and off-platform
 contact details. Only portfolio items marked *verified* can be cited.
 
@@ -57,7 +57,7 @@ with an exact quote that the app verifies against the page. Emails can only use 
 to the exact text: change a word and it must be approved again. Real sending needs three separate switches plus a
 typed confirmation, and opt-outs are enforced inside the database, not just in code.
 
-**Why a client should care.** The same patterns — quote verification, approved-facts-only generation, claim
-checking and human approval gates — are what make an AI assistant safe to put in front of customers or regulators.
+**Why a client should care.** The same patterns (quote verification, approved-facts-only generation, claim
+checking and human approval gates) are what make an AI assistant safe to put in front of customers or regulators.
 
 *Screenshots use synthetic demo data: fictional companies and addresses.*

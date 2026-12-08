@@ -10,14 +10,14 @@ const c = {
     name: 'Name', email: 'Work email', company: 'Company (optional)', message: 'What would you like to build?',
     placeholder: 'e.g. Our support team answers the same questions from 400 PDF manuals. We want an assistant that answers with the exact page…',
     send: 'Send message', note: 'I reply within one business day. Your message is only used to answer you.',
-    noEndpoint: 'Sending opens your email app with the message ready.', sent: 'Thank you — your message was sent. I will reply within one business day.',
+    noEndpoint: 'Sending opens your email app with the message ready.', sent: 'Thank you. Your message was sent. I will reply within one business day.',
     error: 'Something went wrong. Please email me directly at', subject: 'Project enquiry',
   },
   fr: {
     name: 'Nom', email: 'E-mail professionnel', company: 'Entreprise (facultatif)', message: 'Que souhaitez-vous construire ?',
     placeholder: 'Ex. : notre support répond aux mêmes questions à partir de 400 manuels PDF. Nous voulons un assistant qui répond avec la page exacte…',
     send: 'Envoyer', note: 'Je réponds sous un jour ouvré. Votre message sert uniquement à vous répondre.',
-    noEndpoint: 'L’envoi ouvre votre messagerie avec le message prêt.', sent: 'Merci — votre message est envoyé. Je réponds sous un jour ouvré.',
+    noEndpoint: 'L’envoi ouvre votre messagerie avec le message prêt.', sent: 'Merci ! Votre message est envoyé. Je réponds sous un jour ouvré.',
     error: 'Une erreur est survenue. Écrivez-moi directement à', subject: 'Demande de projet',
   },
 }[lang];
@@ -64,8 +64,8 @@ const field = 'mt-1.5 block w-full rounded-xl border border-line-strong bg-bg px
       if (data.get('_gotcha')) return;
       const status = form.querySelector<HTMLElement>('[data-status]')!;
       if (form.dataset.endpoint !== 'true') {
-        const body = `${data.get('message')}\n\n— ${data.get('name')}${data.get('company') ? `, ${data.get('company')}` : ''}\n${data.get('email')}`;
-        window.location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(form.dataset.subject + ' — ' + data.get('name'))}&body=${encodeURIComponent(body)}`;
+        const body = `${data.get('message')}\n\n${data.get('name')}${data.get('company') ? `, ${data.get('company')}` : ''}\n${data.get('email')}`;
+        window.location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(form.dataset.subject + ': ' + data.get('name'))}&body=${encodeURIComponent(body)}`;
         return;
       }
       try {

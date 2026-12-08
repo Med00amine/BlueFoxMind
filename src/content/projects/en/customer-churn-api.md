@@ -1,14 +1,14 @@
 ---
 title: Customer Churn API
-tagline: A churn-prediction model shipped as a tested, containerised API on AWS — with a risk level and a next action for each customer.
+tagline: A churn-prediction model shipped as a tested, containerised API on AWS, with a risk level and a next action for each customer.
 kind: personal
 status: completed
 year: 2026
 tags: [MLOps]
 featured: false
 order: 4
-cover: ../../../assets/projects/churn-prediction.png
-coverAlt: Swagger UI showing a churn prediction response with probability, risk level and a recommended retention action.
+cover: ../../../assets/projects/churn-cover.png
+coverAlt: "A customer profile sent to POST /predict and the API response: Churn, probability 0.81, high risk, with a recommended retention action."
 problem: >-
   Most churn models stay in a notebook: a data scientist gets a good score, but nobody in sales or support can use
   it, and nobody knows whether it still works after the next change.
@@ -18,7 +18,7 @@ solution: >-
   an AWS EC2 instance.
 results:
   - value: '3'
-    label: endpoints — prediction, health check, home
+    label: "endpoints: prediction, health check, home"
   - value: 'Every push'
     label: tests run automatically in CI
   - value: '1 command'
@@ -35,12 +35,15 @@ architecture:
 links:
   github: https://github.com/Med00amine/customer-churn-api
 gallery:
+  - src: ../../../assets/projects/churn-prediction.png
+    alt: "Real response in Swagger UI for the example customer."
+    caption: "The same prediction from the live API, in its interactive documentation."
   - src: ../../../assets/projects/churn-swagger.png
     alt: Interactive Swagger documentation of the churn API.
     caption: Interactive API documentation, generated from the validated request schema.
 ---
 
-<!-- TODO(amine): add the model's test metrics (accuracy, precision, recall, F1, ROC-AUC) from your notebook — the README lists the metrics but not the numbers. -->
+<!-- TODO(amine): add the model's test metrics (accuracy, precision, recall, F1, ROC-AUC) from your notebook, the README lists the metrics but not the numbers. -->
 
 **An answer a business can act on.** The API does not just return 0 or 1. For each customer it returns the churn
 probability, a risk level (High above 0.7, Medium above 0.4) and a recommended action, such as offering a retention

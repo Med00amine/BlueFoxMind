@@ -1,6 +1,6 @@
 ---
 title: Self-hosted talking-avatar pipeline
-tagline: Turns a short presenter clip and a voice track into a lip-synced video — on your own GPU, with objective quality checks.
+tagline: Turns a short presenter clip and a voice track into a lip-synced video, on your own GPU, with objective quality checks.
 kind: personal
 status: completed
 year: 2026
@@ -9,7 +9,7 @@ featured: false
 order: 7
 problem: >-
   Talking-avatar SaaS tools charge per minute, send your presenter's face and voice to a third party, and give no
-  objective measure of quality — you judge lip-sync by eye.
+  objective measure of quality: you judge lip-sync by eye.
 solution: >-
   A Dockerised pipeline built on permissively licensed models: MuseTalk 1.5 for lip-sync, RealBasicVSR applied only
   to the lower face, and automatic quality reports (sync confidence, audio-video offset, identity preservation,
@@ -18,7 +18,7 @@ results:
   - value: '8 GB'
     label: GPU is enough (tested on an RTX 4060)
   - value: '2 videos'
-    label: per run — with and without face sharpening — for side-by-side review
+    label: per run, with and without face sharpening, for side-by-side review
   - value: '4 metrics'
     label: LSE-C, LSE-D, AV offset, PSNR outside the mouth + flicker ratio
 stack: [Python, PyTorch, MuseTalk 1.5, RealBasicVSR, MMagic, SyncNet, ffmpeg, Docker, RunPod Serverless]

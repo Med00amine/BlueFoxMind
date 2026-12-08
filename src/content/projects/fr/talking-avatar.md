@@ -1,6 +1,6 @@
 ---
 title: Chaîne d’avatar parlant auto-hébergée
-tagline: Transforme un court clip de présentateur et une piste vocale en vidéo synchronisée sur les lèvres — sur votre propre GPU, avec des contrôles de qualité objectifs.
+tagline: Transforme un court clip de présentateur et une piste vocale en vidéo synchronisée sur les lèvres, sur votre propre GPU, avec des contrôles de qualité objectifs.
 kind: personal
 status: completed
 year: 2026
@@ -9,7 +9,7 @@ featured: false
 order: 7
 problem: >-
   Les services SaaS d’avatars parlants facturent à la minute, envoient le visage et la voix de votre présentateur à
-  un tiers, et ne donnent aucune mesure objective de qualité — on juge la synchronisation à l’œil.
+  un tiers, et ne donnent aucune mesure objective de qualité : on juge la synchronisation à l’œil.
 solution: >-
   Une chaîne Docker fondée sur des modèles sous licence permissive : MuseTalk 1.5 pour la synchronisation labiale,
   RealBasicVSR appliqué uniquement au bas du visage, et des rapports de qualité automatiques (confiance de synchro,
@@ -19,7 +19,7 @@ results:
   - value: '8 Go'
     label: de GPU suffisent (testé sur RTX 4060)
   - value: '2 vidéos'
-    label: par exécution — avec et sans amélioration du visage — pour comparer côte à côte
+    label: par exécution, avec et sans amélioration du visage, pour comparer côte à côte
   - value: '4 mesures'
     label: LSE-C, LSE-D, décalage AV, PSNR hors bouche + taux de scintillement
 stack: [Python, PyTorch, MuseTalk 1.5, RealBasicVSR, MMagic, SyncNet, ffmpeg, Docker, RunPod Serverless]
@@ -37,8 +37,8 @@ links:
   github: https://github.com/Med00amine/talking-avatar-pipeline
 ---
 
-**Mesuré, pas jugé à l’œil.** Chaque exécution produit un résumé — durée, facteur temps réel, coût GPU estimé par
-seconde de vidéo, scores SyncNet — et un rapport de stabilité : PSNR hors de la bouche (le reste de l’image doit
+**Mesuré, pas jugé à l’œil.** Chaque exécution produit un résumé (durée, facteur temps réel, coût GPU estimé par
+seconde de vidéo, scores SyncNet) et un rapport de stabilité : PSNR hors de la bouche (le reste de l’image doit
 rester la vidéo d’origine) et taux de scintillement du bas du visage. Les critères d’acceptation sont écrits :
 décalage audio-vidéo d’au plus une image, confiance de synchro ≥ 6, PSNR hors bouche ≥ 40 dB.
 

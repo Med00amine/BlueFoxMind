@@ -34,7 +34,7 @@ const {
   noindex = false,
 } = Astro.props;
 
-const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} — ${t(lang, 'footer.tagline')}`;
+const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} | ${t(lang, 'footer.tagline')}`;
 const site = Astro.site ?? new URL(SITE.url);
 const canonical = new URL(localePath(lang, path), site).href;
 const ogImageUrl = new URL(ogImage, site).href;

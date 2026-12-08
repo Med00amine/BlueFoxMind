@@ -1,6 +1,6 @@
 ---
 title: MedStudy AI
-tagline: Un assistant de révision privé qui répond aux étudiants en médecine à partir de leurs propres cours — et indique la diapo ou la page exacte.
+tagline: Un assistant de révision privé qui répond aux étudiants en médecine à partir de leurs propres cours, et indique la diapo ou la page exacte.
 kind: personal
 status: completed
 year: 2026
@@ -10,12 +10,12 @@ order: 1
 cover: ../../../assets/projects/medstudy-answer.png
 coverAlt: MedStudy AI répond à une question sur le traitement d’urgence de l’hyperkaliémie, avec des citations numérotées et les pages à réviser.
 problem: >-
-  Chaque année, une promotion de médecine partage des milliers de fichiers — diapos, polycopiés, notes scannées,
-  manuels — dans des Google Drive où personne ne peut chercher. Les chatbots génériques répondent avec assurance à
+  Chaque année, une promotion de médecine partage des milliers de fichiers (diapos, polycopiés, notes scannées,
+  manuels) dans des Google Drive où personne ne peut chercher. Les chatbots génériques répondent avec assurance à
   partir d’internet, pas des cours de la faculté, et sans moyen de vérifier d’où vient la réponse.
 solution: >-
   Un assistant RAG local qui indexe tous les formats (scans compris), répond en français uniquement à partir des
-  cours et cite chaque fait avec la diapo ou la page exacte — ou dit clairement quand les cours ne couvrent pas la
+  cours et cite chaque fait avec la diapo ou la page exacte, ou dit clairement quand les cours ne couvrent pas la
   question.
 results:
   - value: '180'
@@ -28,7 +28,7 @@ results:
     label: hit@1 / hit@5 sur un jeu d’évaluation de 26 questions en français
 stack: [Python, FastAPI, ChromaDB, multilingual-e5, EasyOCR, Ollama · Qwen2.5 7B, Docker, Nginx, GitHub Actions]
 architecture:
-  - title: Indexation — une fois par nouveau Drive ou nouvelle année
+  - title: Indexation (une fois par nouveau Drive ou nouvelle année)
     steps:
       - label: Google Drive de la promo
         note: sync_drive, sans re-télécharger l’existant
@@ -38,7 +38,7 @@ architecture:
         note: multilingual-e5-base
       - label: ChromaDB
         note: 35 443 passages
-  - title: Réponse — à chaque question
+  - title: Réponse (à chaque question)
     steps:
       - label: Question de l’étudiant
       - label: Recherche
@@ -60,7 +60,7 @@ suivi du numéro de sa source.
 
 **Tous les formats des Drive.** PDF, PPTX, DOCX, images, et même les anciens fichiers `.ppt` binaires lus
 directement dans le flux PowerPoint. Environ un fichier sur cinq n’avait pas de texte extractible : les pages peu
-textuelles passent par l’OCR sur GPU, mis en cache par empreinte d’image — une réindexation ne refait jamais l’OCR.
+textuelles passent par l’OCR sur GPU, mis en cache par empreinte d’image : une réindexation ne refait jamais l’OCR.
 
 **Des citations que le modèle ne peut pas inventer.** Le modèle ne voit que des extraits numérotés. La liste « Où
 réviser » est construite par l’application à partir des métadonnées des passages retrouvés : les numéros de diapo et
@@ -77,7 +77,7 @@ répondent, plus des questions hors sujet. C’est lui qui a choisi le modèle d
 | **multilingual-e5-base (retenu)** | **0,88** | **1,00** | **0,91** |
 
 Sur l’index complet de 35 000 passages, il conserve hit@1 0,88 et hit@5 0,96. C’est aussi le seul modèle dont la
-plus faible vraie question obtenait un score supérieur à toutes les questions hors sujet — ce qui permet à
+plus faible vraie question obtenait un score supérieur à toutes les questions hors sujet, ce qui permet à
 l’assistant de dire « ce n’est pas dans vos cours » au lieu d’improviser.
 
 **Privé par conception.** Tout tourne sur un seul PC avec des modèles ouverts et gratuits : aucun cours ne quitte la

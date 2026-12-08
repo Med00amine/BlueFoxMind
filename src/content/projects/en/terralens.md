@@ -1,6 +1,6 @@
 ---
 title: TerraLens
-tagline: Land-cover maps from satellite imagery, with explanations and calibrated confidence — validated on real scenes, not just a benchmark.
+tagline: Land-cover maps from satellite imagery, with explanations and calibrated confidence, validated on real scenes, not just a benchmark.
 kind: personal
 status: completed
 year: 2026
@@ -10,7 +10,7 @@ order: 3
 cover: ../../../assets/projects/terralens-map.png
 coverAlt: TerraLens mapping Friedrichshafen and Lake Constance from a real Sentinel-2 scene into ten land-cover classes.
 problem: >-
-  Planners, insurers and NGOs need to know where forests, farmland, towns and water are — and how that changes. The
+  Planners, insurers and NGOs need to know where forests, farmland, towns and water are, and how that changes. The
   satellite data is free, but turning it into numbers people trust is slow, and "black-box" models that look perfect
   on a benchmark often fail on real scenes.
 solution: >-
@@ -47,7 +47,7 @@ gallery:
 **The benchmark winner is not the real-world winner.** I fine-tuned six backbones with the same recipe and then ran
 each one on two real Sentinel-2 scenes (Lake Constance, Germany and Mantua, Italy), comparing the maps with ESA
 WorldCover. The benchmark spread was 0.8 points; the real-world spread was 17. ResNet50 topped the benchmark but
-transferred worse than ResNet18 — and one model agreed on 98.9 % of one scene but only 46.6 % of the other, so a
+transferred worse than ResNet18, and one model agreed on 98.9 % of one scene but only 46.6 % of the other, so a
 single validation site would have picked the wrong model.
 
 **Built for the inputs people actually send.** Users upload JPEG exports and screenshots. Re-compressing test tiles

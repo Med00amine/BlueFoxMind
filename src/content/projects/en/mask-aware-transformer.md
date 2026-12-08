@@ -1,20 +1,22 @@
 ---
 # TODO(amine): add the conference full name, proceedings/DOI link (links.paper) and final publication date.
 title: Mask-Aware Transformer for food-fraud detection
-tagline: Published research — a model that stays reliable when an adversary deliberately hides the data that would expose fraud.
+tagline: Published research. A model that stays reliable when an adversary deliberately hides the data that would expose fraud.
 kind: research
 status: completed
 year: 2026
 tags: [Research]
 featured: false
 order: 5
+cover: ../../../assets/projects/paper-title.png
+coverAlt: "First page of the paper: title, authors from the Faculty of Sciences of Tunis, and the abstract."
 problem: >-
-  Spectroscopy can detect adulterated food quickly and without destroying the sample — but real spectra are often
+  Spectroscopy can detect adulterated food quickly and without destroying the sample, but real spectra are often
   incomplete. Worse, a fraudster can deliberately suppress the exact wavelengths that would reveal the fraud. The
   standard fix, imputing the missing values, erases that pattern of absence, which is itself evidence.
 solution: >-
   The Learnable Mask Transformer: instead of filling the gaps, each missing wavelength is replaced by a trainable
-  mask token, and a CLS token aggregates both the measured spectrum and the structure of what is missing — so the
+  mask token, and a CLS token aggregates both the measured spectrum and the structure of what is missing, so the
   absence of data becomes a signal.
 results:
   - value: '0.925'
@@ -27,7 +29,7 @@ results:
     label: honey samples, 127 wavelengths, 3 missingness mechanisms
 stack: [Python, PyTorch, Transformers, scikit-learn, Optuna, PLS-DA, MICE / KNN imputation]
 architecture:
-  - title: Standard pipeline — the missingness pattern is destroyed
+  - title: "Standard pipeline: the missingness pattern is destroyed"
     steps:
       - label: Incomplete spectrum
       - label: Imputation
@@ -35,7 +37,7 @@ architecture:
       - label: Completed spectrum
         note: pattern erased
       - label: Classifier
-  - title: Learnable Mask Transformer — the pattern becomes a feature
+  - title: "Learnable Mask Transformer: the pattern becomes a feature"
     steps:
       - label: Incomplete spectrum
       - label: Conv1D projection + learnable [MASK] token
@@ -44,9 +46,16 @@ architecture:
       - label: Pure / adulterated
 links:
   github: https://github.com/Med00amine/Robust-classification-missing-data-study
+gallery:
+  - src: ../../../assets/projects/paper-results-curves.png
+    alt: "F1-score against missing-data rate under MNAR, MAR and MCAR: the LMT curve stays highest as data disappears."
+    caption: "Fig. 3 of the paper. The LMT (blue) keeps its score as more of the spectrum goes missing; imputation-based models fall away."
+  - src: ../../../assets/projects/paper-architecture.png
+    alt: "Architecture diagram: missing values become [MASK] tokens, a CLS token is prepended, a Transformer encoder feeds the classification head."
+    caption: "Fig. 2 of the paper. Missing positions become a shared, trainable [MASK] token instead of an imputed value."
 ---
 
-*A Mask-Aware Transformer for Spectral Food Adulteration Detection under Missing Not At Random Conditions* —
+*A Mask-Aware Transformer for Spectral Food Adulteration Detection under Missing Not At Random Conditions*.
 I. Hssouna, **M. A. Bouzoffara**, L. Ben Othman. Faculty of Sciences of Tunis, University of Tunis El Manar
 (LIPAH research lab). AIDIST 2026. <!-- TODO(amine): confirm venue name and add the link. -->
 

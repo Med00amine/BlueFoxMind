@@ -2,7 +2,7 @@
 # TODO(amine): placeholder for new project 2. Fill it in, then set draft: false to publish it.
 # Drafts appear in `npm run dev` only, never in the production build.
 title: 'TODO(amine): new project 2'
-tagline: 'TODO(amine): one line — what it does, for whom.'
+tagline: 'TODO(amine): one line, what it does, for whom.'
 kind: personal
 status: in-progress
 year: 2027
@@ -19,4 +19,4 @@ stack: [Python]
 links: {}
 ---
 
-TODO(amine): details — what was hard, how you measured it, what a client gets.
+TODO(amine): details, what was hard, how you measured it, what a client gets.

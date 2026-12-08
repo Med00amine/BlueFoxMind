@@ -1,6 +1,6 @@
 ---
 title: MedStudy AI
-tagline: A private revision assistant that answers medical students from their own courses — and shows the exact slide or page.
+tagline: A private revision assistant that answers medical students from their own courses, and shows the exact slide or page.
 kind: personal
 status: completed
 year: 2026
@@ -10,12 +10,12 @@ order: 1
 cover: ../../../assets/projects/medstudy-answer.png
 coverAlt: MedStudy AI answering a question on emergency treatment of hyperkalaemia, with numbered citations and the pages to revise.
 problem: >-
-  Every year a medical class shares thousands of files — slides, polycopiés, scanned notes, textbooks — across
+  Every year a medical class shares thousands of files (slides, polycopiés, scanned notes, textbooks) across
   Google Drives nobody can search. Generic chatbots answer confidently from the internet, not from the faculty's
   material, and give no way to check where an answer came from.
 solution: >-
   A local retrieval-augmented assistant that indexes every format (scans included), answers in French from the
-  course material only, and cites each fact with the exact slide or page — or says plainly when the courses do not
+  course material only, and cites each fact with the exact slide or page, or says plainly when the courses do not
   cover the question.
 results:
   - value: '180'
@@ -28,7 +28,7 @@ results:
     label: hit@1 / hit@5 on a 26-question French evaluation set
 stack: [Python, FastAPI, ChromaDB, multilingual-e5, EasyOCR, Ollama · Qwen2.5 7B, Docker, Nginx, GitHub Actions]
 architecture:
-  - title: Indexing — once per new drive or year
+  - title: Indexing (once per new drive or year)
     steps:
       - label: Class Google Drives
         note: sync_drive, re-runs skip existing files
@@ -38,7 +38,7 @@ architecture:
         note: multilingual-e5-base
       - label: ChromaDB
         note: 35,443 passages
-  - title: Answering — every question
+  - title: Answering (every question)
     steps:
       - label: Student question
       - label: Retriever
@@ -60,7 +60,7 @@ followed by the number of its source.
 
 **Every format in the drives.** PDF, PPTX, DOCX, images, and even legacy binary `.ppt` files read straight from the
 PowerPoint record stream. About one file in five had no extractable text, so pages with little text are OCR'd on the
-GPU and cached by image hash — re-indexing never redoes OCR.
+GPU and cached by image hash, so re-indexing never redoes OCR.
 
 **Citations the model cannot invent.** The model only sees numbered excerpts. The "Where to revise" list is built by
 the application from the retrieved passages' metadata, so slide and page numbers never come from the language model.
@@ -76,7 +76,7 @@ answer them, plus off-topic questions. It chose the embedding model:
 | **multilingual-e5-base (used)** | **0.88** | **1.00** | **0.91** |
 
 On the full 35k-passage index it keeps hit@1 0.88 and hit@5 0.96. It was also the only model whose weakest real
-question still scored above every off-topic question — which is what lets the assistant say "this is not in your
+question still scored above every off-topic question, which is what lets the assistant say "this is not in your
 courses" instead of improvising.
 
 **Private by design.** Everything runs on one PC with free, open models: no course material leaves the machine.

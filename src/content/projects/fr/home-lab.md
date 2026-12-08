@@ -1,7 +1,7 @@
 ---
 # TODO(amine): une fois le site déployé sur le serveur, passer le statut à "live" et confirmer les détails.
 title: Un serveur maison qui héberge ce site
-tagline: Un portable de 2011 sous Ubuntu Server et Docker sert ce site et un agent IA personnel — derrière un CGNAT, sans aucun port ouvert.
+tagline: Un portable de 2011 sous Ubuntu Server et Docker sert ce site et un agent IA personnel, derrière un CGNAT, sans aucun port ouvert.
 kind: personal
 status: in-progress
 year: 2026
@@ -14,7 +14,7 @@ problem: >-
   risque de sécurité.
 solution: >-
   Un vieux portable transformé en hôte Docker. Ce site est servi par nginx dans un conteneur et publié via un
-  Cloudflare Tunnel — une connexion uniquement sortante — sans ouvrir de port sur le routeur. L’administration passe
+  Cloudflare Tunnel, une connexion uniquement sortante, sans ouvrir de port sur le routeur. L’administration passe
   par Tailscale. Le même hôte fait tourner un agent IA Telegram qui utilise le long polling pour la même raison.
 results:
   - value: '0'
@@ -25,7 +25,7 @@ results:
     label: par mois d’API LLM pour l’agent IA personnel
 stack: [Ubuntu Server, Docker Compose, nginx, Cloudflare Tunnel, Tailscale, GitHub Actions, Cloudflare Pages (miroir)]
 architecture:
-  - title: Trafic public — uniquement sortant
+  - title: Trafic public (uniquement sortant)
     steps:
       - label: Visiteur
       - label: Réseau Cloudflare
@@ -45,7 +45,7 @@ links:
 ---
 
 **La machine.** Un Dell Inspiron de 2011 (Core i de 2e génération, 8 Go de RAM, un vieux disque dur) sous Ubuntu
-Server et Docker Compose. Trop faible pour un modèle de langage — ce n’est pas un problème : ce qui a besoin d’un
+Server et Docker Compose. Trop faible pour un modèle de langage, mais ce n’est pas un problème : ce qui a besoin d’un
 modèle appelle une API peu coûteuse, et tout le reste, bases de données comprises, reste en local.
 
 **Publier sans ouvrir de port.** La connexion est un routeur 5G derrière un CGNAT. Le site est un build Astro statique
@@ -58,9 +58,9 @@ Cloudflare Pages en miroir : le site reste en ligne si le portable est éteint.
 
 **Ce qui tourne aussi dessus.** Un agent IA Telegram avec appels d’outils qui planifie ma journée autour de mon
 agenda, suit mes dépenses, résume mes e-mails (il prépare les réponses, n’envoie jamais) et répond à des questions
-sur les PDF que je lui envoie. Il utilise le long polling — uniquement des connexions sortantes — et son conteneur ne
+sur les PDF que je lui envoie. Il utilise le long polling (uniquement des connexions sortantes), et son conteneur ne
 publie lui non plus aucun port. 44 tests, SQLite, licence MIT.
 
-**Pourquoi c’est sur un site client.** Cette même configuration — Docker Compose, tunnels sortants, réseau
-d’administration privé — est celle que j’utilise pour déployer des assistants IA privés sur le matériel d’un client
+**Pourquoi c’est sur un site client.** Cette même configuration (Docker Compose, tunnels sortants, réseau
+d’administration privé) est celle que j’utilise pour déployer des assistants IA privés sur le matériel d’un client
 quand ses documents ne doivent pas quitter ses locaux.

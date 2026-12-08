@@ -1,6 +1,6 @@
 ---
 title: Des outils LLM avec garde-fous de vérification
-tagline: Deux outils internes où l’IA recherche et rédige — mais chaque affirmation doit s’appuyer sur une citation vérifiée, et une personne approuve chaque mot.
+tagline: Deux outils internes où l’IA recherche et rédige, mais chaque affirmation doit s’appuyer sur une citation vérifiée, et une personne approuve chaque mot.
 kind: personal
 status: completed
 year: 2026
@@ -21,7 +21,7 @@ results:
   - value: 'Chaque'
     label: information de recherche porte une citation exacte, son URL et sa date
   - value: '0'
-    label: message envoyé sans approbation humaine du texte exact — par conception
+    label: message envoyé sans approbation humaine du texte exact, par conception
   - value: '3 interrupteurs'
     label: plus une confirmation saisie avant tout envoi réel
 stack: [Python, FastAPI, Claude API, PostgreSQL, SQLAlchemy, Alembic, React, TypeScript, Playwright, Docker]
@@ -51,7 +51,7 @@ personne qui décide.**
 
 **ClientHunt** repère les entreprises qui recrutent en IA et Python à partir de sources autorisées, les classe avec
 un score transparent, étudie chaque entreprise à partir de ses propres pages publiques et rédige des propositions.
-Chaque brouillon — modèle ou LLM — passe par un vérificateur qui signale années, résultats, certifications, URL et
+Chaque brouillon, modèle ou LLM, passe par un vérificateur qui signale années, résultats, certifications, URL et
 coordonnées inventés. Seules les réalisations marquées *vérifiées* peuvent être citées.
 
 **Neurogrid** est un espace de recherche et de prospection B2B. Un modèle d’IA lit les pages d’une entreprise et en
@@ -60,8 +60,8 @@ utiliser que des faits approuvés, et l’approbation est liée au texte exact :
 L’envoi réel exige trois interrupteurs distincts et une confirmation saisie ; les désinscriptions sont garanties par
 la base de données elle-même, pas seulement par le code.
 
-**Pourquoi c’est important pour un client.** Ces mêmes mécanismes — vérification des citations, génération à partir
-de faits approuvés uniquement, contrôle des affirmations, validation humaine — rendent un assistant IA sûr face aux
+**Pourquoi c’est important pour un client.** Ces mêmes mécanismes (vérification des citations, génération à partir
+de faits approuvés uniquement, contrôle des affirmations, validation humaine) rendent un assistant IA sûr face aux
 clients comme aux régulateurs.
 
 *Les captures d’écran utilisent des données de démonstration fictives.*
