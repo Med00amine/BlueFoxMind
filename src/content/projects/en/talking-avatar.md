@@ -7,6 +7,8 @@ year: 2026
 tags: [Speech]
 featured: false
 order: 7
+cover: ../../../assets/projects/avatar-cover.png
+coverAlt: "Illustration: the founder as the presenter, with the mouth region the pipeline redraws, next to the quality report: lip-sync confidence 6.24, audio-video offset 1 frame, about $0.06 per video minute on a cloud RTX 4090."
 problem: >-
   Talking-avatar SaaS tools charge per minute, send your presenter's face and voice to a third party, and give no
   objective measure of quality: you judge lip-sync by eye.

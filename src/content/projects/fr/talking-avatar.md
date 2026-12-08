@@ -7,6 +7,8 @@ year: 2026
 tags: [Speech]
 featured: false
 order: 7
+cover: ../../../assets/projects/avatar-cover.png
+coverAlt: "Illustration : le fondateur en présentateur, avec la zone de la bouche que la chaîne redessine, à côté du rapport qualité : confiance de synchronisation 6,24, décalage audio-vidéo d’une image, environ 0,06 $ par minute de vidéo sur une RTX 4090 dans le cloud."
 problem: >-
   Les services SaaS d’avatars parlants facturent à la minute, envoient le visage et la voix de votre présentateur à
   un tiers, et ne donnent aucune mesure objective de qualité : on juge la synchronisation à l’œil.

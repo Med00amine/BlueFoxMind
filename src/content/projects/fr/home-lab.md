@@ -1,13 +1,14 @@
 ---
-# TODO(amine): une fois le site déployé sur le serveur, passer le statut à "live" et confirmer les détails.
 title: Un serveur maison qui héberge ce site
 tagline: Un portable de 2011 sous Ubuntu Server et Docker sert ce site et un agent IA personnel, derrière un CGNAT, sans aucun port ouvert.
 kind: personal
-status: in-progress
+status: live
 year: 2026
 tags: [Tools, MLOps]
 featured: false
 order: 9
+cover: ../../../assets/projects/homelab-cover.png
+coverAlt: "Couverture : sortie réelle du terminal du serveur maison (un Dell Inspiron N7110 de 2011) avec le conteneur du site en bonne santé, 8,7 Mo de RAM et le tunnel Cloudflare actif, à côté du chemin d’une visite, sans aucun port ouvert."
 problem: >-
   Les petits services n’ont pas besoin d’une facture cloud. Mais une connexion domestique derrière un CGNAT n’a pas
   d’IP publique et ne peut pas recevoir de connexions entrantes, et exposer une machine domestique à internet est un

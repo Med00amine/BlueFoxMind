@@ -1,13 +1,14 @@
 ---
-# TODO(amine): once this site is deployed on the server, change status to "live" and confirm the details below.
 title: A home server that hosts this site
 tagline: A 2011 laptop running Ubuntu Server and Docker serves this website and a personal AI agent, behind CGNAT, with zero open ports.
 kind: personal
-status: in-progress
+status: live
 year: 2026
 tags: [Tools, MLOps]
 featured: false
 order: 9
+cover: ../../../assets/projects/homelab-cover.png
+coverAlt: "Cover: real terminal output from the home server (a 2011 Dell Inspiron N7110) showing the healthy site container using 8.7 MB of RAM and an active Cloudflare Tunnel, next to how a visit reaches it with zero open ports."
 problem: >-
   Small services do not need a cloud bill. But a home connection behind CGNAT has no public IP and cannot accept
   incoming connections, and exposing a home machine to the internet is a security risk.

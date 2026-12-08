@@ -18,8 +18,8 @@ export const CONTACT = {
   email: 'hello@bluefoxmind.com',
   linkedin: 'https://www.linkedin.com/in/amine-bsf/',
   github: 'https://github.com/Med00amine',
-  whatsappNumber: '+216 23 189 776',
-  whatsappLink: 'https://wa.me/21623189776',
+  whatsappNumber: '+216 27 537 943',
+  whatsappLink: 'https://wa.me/21627537943',
 };
 
 /**
