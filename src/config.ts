@@ -48,7 +48,6 @@ export const PRICES: Record<'docs' | 'mlops' | 'speech' | 'workshop', string | n
 };
 
 /**
- * Founder photo. Put a square-ish JPG/PNG at src/assets/founder.jpg and set this to true.
- * TODO(amine): add a real photo (natural light, plain background, shoulders up).
+ * Founder photo at src/assets/founder.jpg (4:5 crop). Set to false to show the fox placeholder instead.
  */
-export const HAS_FOUNDER_PHOTO = false;
+export const HAS_FOUNDER_PHOTO = true;

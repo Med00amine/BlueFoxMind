@@ -262,7 +262,7 @@ const c = {
           <Image src={founderPhoto} alt="Mohamed Amine Bouzoffara, founder of BlueFox Mind" widths={[400, 720]} sizes="(min-width:1024px) 420px, 90vw" class="aspect-[4/5] w-full max-w-sm rounded-3xl object-cover border border-line" />
         ) : (
           <div class="relative grid aspect-[4/5] w-full max-w-sm place-items-center overflow-hidden rounded-3xl border border-line bg-accent-soft">
-            <!-- TODO(amine): replace with your photo: add src/assets/founder.jpg and set HAS_FOUNDER_PHOTO = true in src/config.ts -->
+            <!-- Fallback when HAS_FOUNDER_PHOTO is false -->
             <FoxMark class="h-24 w-24 opacity-90" />
             <span class="absolute bottom-5 left-5 font-serif text-2xl">Mohamed Amine</span>
           </div>

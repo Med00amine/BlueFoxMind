@@ -60,6 +60,7 @@ const person = {
   '@id': `${site.origin}/#founder`,
   name: SITE.founder,
   jobTitle: 'AI Engineer',
+  image: new URL('/founder.jpg', site).href,
   url: new URL('/about', site).href,
   email: `mailto:${CONTACT.email}`,
   worksFor: { '@id': `${site.origin}/#studio` },

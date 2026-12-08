@@ -84,7 +84,7 @@ const c = {
         <Image src={founderPhoto} alt="Mohamed Amine Bouzoffara" widths={[400, 720]} sizes="(min-width:1024px) 380px, 90vw" loading="eager" class="aspect-[4/5] w-full rounded-3xl object-cover border border-line" />
       ) : (
         <div class="grid aspect-[4/5] w-full place-items-center rounded-3xl border border-line bg-accent-soft">
-          <!-- TODO(amine): add src/assets/founder.jpg and set HAS_FOUNDER_PHOTO = true -->
+          <!-- Fallback when HAS_FOUNDER_PHOTO is false -->
           <FoxMark class="h-24 w-24" />
         </div>
       )}
