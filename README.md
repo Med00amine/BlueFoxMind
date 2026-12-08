@@ -1,6 +1,6 @@
 # BlueFox Mind — bluefoxmind.com
 
-The website of **BlueFox Mind**, the founder-led AI studio of Mohamed Amine Bouzoffara.
+The website of **BlueFox Mind**, the founder-led AI studio of Amine Bouzoffara.
 *AI assistants that cite their sources.*
 
 Static site built with **Astro + Tailwind CSS + TypeScript**, in **English** (`/`) and **French** (`/fr/`),

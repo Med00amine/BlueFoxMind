@@ -59,6 +59,8 @@ const person = {
   '@type': 'Person',
   '@id': `${site.origin}/#founder`,
   name: SITE.founder,
+  // Full name as it appears on the published paper, so search engines link the two.
+  alternateName: 'Mohamed Amine Bouzoffara',
   jobTitle: 'AI Engineer',
   image: new URL('/founder.jpg', site).href,
   url: new URL('/about', site).href,

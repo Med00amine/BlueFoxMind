@@ -7,8 +7,8 @@ export const SITE = {
   name: 'BlueFox Mind',
   // TODO(amine): confirm once bluefoxmind.com is bought (also update astro.config.mjs and public/robots.txt).
   url: 'https://bluefoxmind.com',
-  founder: 'Mohamed Amine Bouzoffara',
-  founderShort: 'Mohamed Amine',
+  founder: 'Amine Bouzoffara',
+  founderShort: 'Amine',
   location: 'Tunis, Tunisia',
   timezone: 'UTC+1',
 };
