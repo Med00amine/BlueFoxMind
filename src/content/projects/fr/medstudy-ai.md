@@ -6,7 +6,7 @@ status: completed
 year: 2026
 tags: [RAG]
 featured: true
-order: 1
+order: 2
 cover: ../../../assets/projects/medstudy-answer.png
 coverAlt: MedStudy AI répond à une question sur le traitement d’urgence de l’hyperkaliémie, avec des citations numérotées et les pages à réviser.
 problem: >-

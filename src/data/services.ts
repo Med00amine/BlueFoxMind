@@ -67,7 +67,7 @@ const en: Service[] = [
     ],
     timeline: 'Typically 4–8 weeks',
     price: PRICES.speech,
-    proof: { label: 'Soni2', slug: 'accessible-audiobooks' },
+    proof: { label: 'Soni2 × ONCE', slug: 'accessible-audiobooks' },
   },
 ];
 
@@ -138,7 +138,7 @@ const fr: Service[] = [
     ],
     timeline: 'En général 4 à 8 semaines',
     price: PRICES.speech,
-    proof: { label: 'Soni2', slug: 'accessible-audiobooks' },
+    proof: { label: 'Soni2 × ONCE', slug: 'accessible-audiobooks' },
   },
 ];
 

@@ -1,16 +1,20 @@
 ---
-# TODO(amine): mêmes questions que la version anglaise (projet client ? client nommable ? dépôt public ?).
-title: "Soni2 : livres audio accessibles en espagnol"
-tagline: Une chaîne de production qui transforme des livres en livres audio DAISY en espagnol pour les lecteurs aveugles et malvoyants, chaque phrase vérifiée par la machine.
+# TODO(amine): voir la version anglaise (dépôt public ? extrait audio de la page d'accueil ?).
+title: "Soni2 × ONCE : livres audio accessibles en espagnol"
+tagline: Une chaîne de production qui transforme des livres en livres audio DAISY en espagnol pour les lecteurs aveugles et malvoyants de l’ONCE, chaque phrase vérifiée par la machine.
 kind: client
-status: in-progress
+status: live
 year: 2026
 tags: [Speech]
 featured: true
-order: 2
+order: 1
+cover: ../../../assets/projects/soni2-cover.png
+coverAlt: "L’éditeur Soni2 lisant un chapitre dont chaque phrase est marquée correcte, à côté du rapport qualité : toutes les vérifications automatiques réussies, 26 correctes, 0 à revoir."
 problem: >-
-  Une organisation d’accessibilité en Espagne a besoin de livres audio au standard DAISY 3 : narration synchronisée
-  avec le texte, navigation par chapitre et par page, en espagnol péninsulaire. La narration en studio est lente et
+  L’ONCE, l’organisation nationale des aveugles d’Espagne, fournit à ses lecteurs des livres audio au standard
+  DAISY 3 : narration synchronisée avec le texte, navigation par chapitre et par page, en espagnol péninsulaire.
+  Soni2 (Sonidos S-2 Productions), studio audio espagnol qui enregistre des livres pour le service bibliographique
+  de l’ONCE, devait les produire plus vite sans perdre en qualité. La narration en studio est lente et
   coûteuse, et les voix de synthèse échouent en silence : une ligne sautée ou un nombre mal lu passe inaperçu
   jusqu’à ce qu’un lecteur tombe dessus.
 solution: >-
@@ -50,6 +54,13 @@ architecture:
         note: PASSED seulement si tout est vérifié
 links:
   github: https://github.com/Med00amine/Soni2
+gallery:
+  - src: ../../../assets/projects/soni2-editor.png
+    alt: L’éditeur Soni2 sur le livre d’exemple El faro de la isla Almendra, avec la structure du livre, la phrase en lecture et sa vérification.
+    caption: L’écran de révision. Chaque phrase a son audio, son minutage et son statut de vérification (Correcta), et le pied de page indique la structure ONCE et la qualité validée.
+  - src: ../../../assets/projects/soni2-report.png
+    alt: Rapport qualité du livre audio d’exemple. Toutes les vérifications automatiques réussies, 26 correctes, 1 acceptée automatiquement, 0 à revoir.
+    caption: Le rapport qualité livré avec chaque livre. Il dit aussi ce que la machine ne peut pas garantir, pour qu’une personne écoute les paragraphes signalés.
 ---
 
 **Le plus difficile n’est pas la voix, c’est prouver que le livre est complet et juste.** Synthèse et

@@ -1,0 +1,172 @@
+---
+/**
+ * Hero demo: real output from the Soni2 pipeline (sample book "El faro de la isla Almendra", chapter 1).
+ * Audio, timings (SMIL clipBegin/clipEnd) and recogniser transcripts come from the real DAISY package and
+ * quality report. Press play: each sentence lights up while it is read, then shows what the recogniser heard.
+ */
+import { localePath, type Lang } from '@/i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const segments = [
+  { b: 0, e: 2.262, heading: true, text: 'Capítulo 1. La llegada' },
+  { b: 2.612, e: 15.715, text: 'La barca dejó a Clara en el muelle de la isla Almendra cuando el sol ya rozaba el agua. Traía una maleta de cartón y una carta del ayuntamiento que la nombraba farera durante todo el invierno.' },
+  { b: 16.065, e: 28.16, text: 'El faro se alzaba al final de un camino de piedras sueltas. Desde la puerta se oía el mar golpear las rocas, despacio, como si alguien llamara sin prisa.' },
+];
+
+const c = {
+  en: {
+    live: 'In production · Soni2 × ONCE',
+    format: 'DAISY 3 · es-ES',
+    book: 'Sample book · El faro de la isla Almendra',
+    note: 'Real pipeline output. Spanish narration, synthesised, then checked by speech recognition.',
+    play: 'Play the sample', pause: 'Pause',
+    verified: 'Recogniser heard the exact text',
+    stats: ['27 / 27 sentences verified', 'WER 0.21 %', 'DAISY package valid'],
+    more: 'How it works',
+  },
+  fr: {
+    live: 'En production · Soni2 × ONCE',
+    format: 'DAISY 3 · es-ES',
+    book: 'Livre d’exemple · El faro de la isla Almendra',
+    note: 'Sortie réelle de la chaîne. Narration espagnole synthétisée, puis vérifiée par reconnaissance vocale.',
+    play: 'Écouter l’extrait', pause: 'Pause',
+    verified: 'Le système a entendu le texte exact',
+    stats: ['27 / 27 phrases vérifiées', 'WER 0,21 %', 'Paquet DAISY valide'],
+    more: 'Comment ça marche',
+  },
+}[lang];
+const total = segments[segments.length - 1].e;
+const fmt = (s: number) => `0:${String(Math.floor(s)).padStart(2, '0')}`;
+---
+<figure class="audiobook-demo relative" aria-label={c.live} data-audiobook-demo>
+  <div class="absolute -inset-6 -z-10 rounded-[2rem] bg-[radial-gradient(60%_60%_at_70%_30%,var(--accent-soft-line),transparent_70%)] opacity-70" aria-hidden="true"></div>
+  <div class="card overflow-hidden shadow-[0_30px_80px_-40px_rgb(13_19_34/0.45)]">
+    <div class="flex items-center justify-between gap-3 border-b border-line px-5 py-3">
+      <span class="flex items-center gap-2 whitespace-nowrap text-[0.72rem] font-semibold uppercase tracking-[0.12em] text-fg">
+        <span class="live-dot relative h-2 w-2 rounded-full bg-[#1f9d63]" aria-hidden="true"></span>{c.live}
+      </span>
+      <span class="hidden whitespace-nowrap text-[0.7rem] uppercase tracking-[0.14em] text-faint sm:inline">{c.format}</span>
+    </div>
+
+    <div class="space-y-4 p-5 sm:p-6">
+      <div>
+        <p class="text-[0.72rem] font-medium uppercase tracking-[0.12em] text-muted">{c.book}</p>
+        <p class="mt-1 text-xs text-faint">{c.note}</p>
+      </div>
+
+      <!-- Player -->
+      <div class="flex items-center gap-3">
+        <button type="button" class="play-btn grid h-11 w-11 flex-none place-items-center rounded-full bg-accent-bg text-accent-ink transition-transform hover:scale-105"
+                data-play aria-label={c.play} data-label-play={c.play} data-label-pause={c.pause}>
+          <svg class="icon-play h-4 w-4 translate-x-[1px]" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>
+          <svg class="icon-pause hidden h-4 w-4" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z"/></svg>
+        </button>
+        <div class="flex-1">
+          <div class="h-1.5 overflow-hidden rounded-full bg-line" aria-hidden="true">
+            <div class="h-full w-0 rounded-full bg-accent transition-[width] duration-150 ease-linear" data-progress></div>
+          </div>
+        </div>
+        <span class="w-[5.5rem] text-right text-xs tabular-nums text-muted" data-time>0:00 / {fmt(total)}</span>
+        <audio preload="none" src="/audio/soni2-faro-capitulo-1.mp3" data-audio></audio>
+      </div>
+
+      <!-- Text, synchronised with the audio -->
+      <ol class="space-y-2.5" lang="es">
+        {segments.map((s, i) => (
+          <li class="seg cursor-pointer rounded-xl border border-transparent px-3 py-2.5 transition-colors" data-seg={i} data-b={s.b} data-e={s.e}>
+            <p class:list={['leading-snug', s.heading ? 'text-sm font-semibold' : 'font-serif text-[1.02rem] text-fg/85']}>{s.text}</p>
+            <p class="seg-check mt-1.5 flex items-center gap-1.5 text-[0.72rem] font-medium text-[#1f7a52] dark:text-[#4ade80]" lang={lang}>
+              <svg class="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg>
+              {c.verified}
+            </p>
+          </li>
+        ))}
+      </ol>
+
+      <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-line pt-3.5 text-xs text-muted">
+        <ul class="flex flex-wrap gap-x-3 gap-y-1">
+          {c.stats.map((s, i) => <li class:list={[i === 0 && 'font-medium text-fg']}>{s}</li>)}
+        </ul>
+        <a href={localePath(lang, '/projects/accessible-audiobooks')} class="link font-medium">{c.more} →</a>
+      </div>
+    </div>
+  </div>
+</figure>
+
+<style>
+  .seg[data-active] {
+    background: var(--accent-soft);
+    border-color: var(--accent-soft-line);
+  }
+  /* With JS, a check appears once its sentence has been heard; without JS, all checks show. */
+  :global(.js) .audiobook-demo.is-started .seg:not([data-done]) .seg-check { opacity: 0; transform: translateY(-2px); }
+  .seg-check { transition: opacity 0.35s, transform 0.35s; }
+  .live-dot::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 9999px;
+    background: #1f9d63;
+    opacity: 0.35;
+    animation: live 2s ease-out infinite;
+  }
+  @keyframes live {
+    from { transform: scale(0.5); opacity: 0.45; }
+    to { transform: scale(1.6); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .live-dot::after { animation: none; }
+    .seg-check { transition: none; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-audiobook-demo]').forEach((demo) => {
+    const audio = demo.querySelector<HTMLAudioElement>('[data-audio]')!;
+    const btn = demo.querySelector<HTMLButtonElement>('[data-play]')!;
+    const bar = demo.querySelector<HTMLElement>('[data-progress]')!;
+    const time = demo.querySelector<HTMLElement>('[data-time]')!;
+    const segs = [...demo.querySelectorAll<HTMLElement>('[data-seg]')];
+    const total = Number(segs[segs.length - 1].dataset.e);
+    const fmt = (s: number) => `0:${String(Math.floor(s)).padStart(2, '0')}`;
+
+    const setPlaying = (on: boolean) => {
+      btn.querySelector('.icon-play')!.classList.toggle('hidden', on);
+      btn.querySelector('.icon-pause')!.classList.toggle('hidden', !on);
+      btn.setAttribute('aria-label', (on ? btn.dataset.labelPause : btn.dataset.labelPlay) ?? '');
+    };
+    const sync = () => {
+      const t = audio.currentTime;
+      bar.style.width = `${Math.min(100, (t / total) * 100)}%`;
+      time.textContent = `${fmt(t)} / ${fmt(total)}`;
+      segs.forEach((s) => {
+        const b = Number(s.dataset.b), e = Number(s.dataset.e);
+        s.toggleAttribute('data-active', t >= b && t < e);
+        s.toggleAttribute('data-done', t >= e);
+      });
+    };
+
+    btn.addEventListener('click', () => {
+      demo.classList.add('is-started');
+      if (audio.paused) {
+        if (audio.ended || audio.currentTime >= total) audio.currentTime = 0;
+        audio.play().catch(() => setPlaying(false));
+      } else {
+        audio.pause();
+      }
+    });
+    // Click a sentence to hear it.
+    segs.forEach((s) => s.addEventListener('click', () => {
+      demo.classList.add('is-started');
+      audio.currentTime = Number(s.dataset.b);
+      audio.play().catch(() => setPlaying(false));
+    }));
+    audio.addEventListener('play', () => setPlaying(true));
+    audio.addEventListener('pause', () => setPlaying(false));
+    audio.addEventListener('timeupdate', sync);
+    audio.addEventListener('ended', () => { setPlaying(false); sync(); segs.forEach((s) => s.removeAttribute('data-active')); });
+    // Other components (the hero tabs) can ask the player to stop.
+    demo.addEventListener('demo:pause', () => audio.pause());
+  });
+</script>

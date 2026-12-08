@@ -1,18 +1,22 @@
 ---
-# TODO(amine): confirm (1) this can be shown as a client project, (2) whether the client can be named,
-# (3) whether the GitHub link should stay public. Until then the client is described, not named.
-title: "Soni2: accessible Spanish audiobooks"
-tagline: A production pipeline that turns books into Spanish DAISY audiobooks for blind and low-vision readers, with every sentence checked by machine.
+# Client and end client named with Amine's OK (Dec 2026).
+# TODO(amine): confirm the GitHub link should stay public, and that the sample audio on the home page can be shown.
+title: "Soni2 × ONCE: accessible Spanish audiobooks"
+tagline: A production pipeline that turns books into Spanish DAISY audiobooks for ONCE's blind and low-vision readers, with every sentence checked by machine.
 kind: client
-status: in-progress
+status: live
 year: 2026
 tags: [Speech]
 featured: true
-order: 2
+order: 1
+cover: ../../../assets/projects/soni2-cover.png
+coverAlt: "The Soni2 editor playing a chapter with every sentence marked correct, next to the quality report: passed all automatic checks, 26 correct, 0 to review."
 problem: >-
-  An accessibility organisation in Spain needs audiobooks in the DAISY 3 standard: narration synchronised with the
-  text, navigable by chapter and page, in Peninsular Spanish. Studio narration is slow and expensive, and synthetic
-  voices fail silently: a skipped line or a misread number goes unnoticed until a reader hits it.
+  ONCE, Spain's national organisation of blind people, gives its readers books as DAISY 3 audiobooks: narration
+  synchronised with the text, navigable by chapter and page, in Peninsular Spanish. Soni2 (Sonidos S-2 Productions),
+  a Spanish audio studio that records books for ONCE's library service, needed to produce them faster without losing
+  quality. Studio narration is slow and expensive, and synthetic voices fail silently: a skipped line or a misread
+  number goes unnoticed until a reader hits it.
 solution: >-
   An end-to-end pipeline (extraction, Spanish text normalisation, neural narration, two independent speech
   recognisers to verify every sentence, automatic repair, DAISY packaging and a release gate that refuses to ship a
@@ -49,6 +53,13 @@ architecture:
         note: PASSED only when every check passes
 links:
   github: https://github.com/Med00amine/Soni2
+gallery:
+  - src: ../../../assets/projects/soni2-editor.png
+    alt: The Soni2 editor on the sample book El faro de la isla Almendra, with the book structure, the sentence being played and its verification.
+    caption: The review screen. Every sentence has its own audio, timing and verification status (Correcta), and the footer shows the ONCE structure and validated quality.
+  - src: ../../../assets/projects/soni2-report.png
+    alt: Quality report of the sample audiobook. Passed all automatic checks, 26 correct, 1 accepted automatically, 0 requiring review.
+    caption: The quality report delivered with each book. It also says what the machine cannot guarantee, so a person listens to the flagged paragraphs.
 ---
 
 **The hard part is not the voice. It is proving the book is complete and correct.** Speech synthesis and speech

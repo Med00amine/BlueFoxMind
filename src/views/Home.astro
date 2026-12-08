@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import CitationDemo from '@/components/CitationDemo.astro';
+import HeroShowcase from '@/components/HeroShowcase.astro';
 import ProjectCover from '@/components/ProjectCover.astro';
 import ServiceIcon from '@/components/ServiceIcon.astro';
 import BookCall from '@/components/BookCall.astro';
@@ -24,17 +24,20 @@ const founderPhoto = HAS_FOUNDER_PHOTO ? Object.values(founderPhotos)[0]?.defaul
 const c = {
   en: {
     metaTitle: undefined,
-    description: 'BlueFox Mind builds private AI assistants that answer from your documents and cite the exact page, ML models in production, and speech AI pipelines. Founder-led studio working with Europe and the USA.',
+    description: 'BlueFox Mind designs, builds and runs AI systems that prove they work: verified DAISY audiobooks in production for ONCE in Spain, document assistants that cite the exact page, and ML models in production. Founder-led studio working with Europe and the USA.',
     eyebrow: 'Founder-led AI studio · Europe & USA',
-    h1a: 'AI assistants that',
-    h1b: 'cite their sources.',
-    offer: 'BlueFox Mind builds private AI assistants that answer from your company’s documents, and show the exact page each answer comes from. Plus production ML APIs and speech AI, built to be checked.',
-    trust: ['Runs on your servers or your cloud', 'English · French · Arabic', 'Measured before go-live'],
+    h1a: 'AI that works,',
+    h1b: 'and proves it.',
+    offer: 'BlueFox Mind designs, builds and runs AI systems for companies, and each one ships with its proof: every sentence of an audiobook checked, every answer linked to its source, every model measured on your real data.',
+    trust: ['In production in Spain, for ONCE', 'Runs on your servers or your cloud', 'A proof report with every delivery'],
+    // TODO(amine): confirm the proof sprint offer (length, price or free, what is delivered) before going live.
+    sprint: 'Not ready to commit? Start with a two-week proof sprint on your own data.',
+    sprintCta: 'Ask for one',
     proofTitle: 'Measured on real projects',
     proof: [
+      { v: '61 / 61', l: 'narrated segments verified by speech recognition, WER 0.26 %', s: 'Soni2 × ONCE' },
       { v: '35,443', l: 'passages searched in ~30 ms, each answer cited to the page', s: 'MedStudy AI' },
       { v: '98.4 %', l: 'accuracy, validated on real satellite scenes, not just a benchmark', s: 'TerraLens' },
-      { v: '61 / 61', l: 'narrated segments verified by speech recognition, WER 0.26 %', s: 'Soni2' },
       { v: 'Published', l: 'research on models that stay reliable when data is missing', s: 'AIDIST 2026' },
     ],
     servicesEyebrow: 'What BlueFox Mind builds',
@@ -65,18 +68,20 @@ const c = {
   },
   fr: {
     metaTitle: undefined,
-    description: 'BlueFox Mind conçoit des assistants IA privés qui répondent à partir de vos documents en citant la page exacte, des modèles ML en production et des pipelines IA vocaux. Studio dirigé par son fondateur, clients en Europe et aux États-Unis.',
+    description: 'BlueFox Mind conçoit, construit et fait tourner des systèmes d’IA qui prouvent qu’ils fonctionnent : des livres audio DAISY vérifiés, en production pour l’ONCE en Espagne, des assistants documentaires qui citent la page exacte, et des modèles ML en production. Studio dirigé par son fondateur, clients en Europe et aux États-Unis.',
     eyebrow: 'Studio IA dirigé par son fondateur · Europe & États-Unis',
-    h1a: 'Des assistants IA qui',
-    h1b: 'citent leurs sources.',
-    offer: 'BlueFox Mind conçoit des assistants IA privés qui répondent à partir des documents de votre entreprise, et montrent la page exacte de chaque réponse. Ainsi que des API ML en production et de l’IA vocale, conçues pour être vérifiées.',
-    trust: ['Sur vos serveurs ou votre cloud', 'Français · anglais · arabe', 'Mesuré avant la mise en service'],
+    h1a: 'Une IA qui fonctionne,',
+    h1b: 'et qui le prouve.',
+    offer: 'BlueFox Mind conçoit, construit et fait tourner des systèmes d’IA pour les entreprises, et chacun est livré avec sa preuve : chaque phrase d’un livre audio vérifiée, chaque réponse reliée à sa source, chaque modèle mesuré sur vos vraies données.',
+    trust: ['En production en Espagne, pour l’ONCE', 'Sur vos serveurs ou votre cloud', 'Un rapport de preuve à chaque livraison'],
+    sprint: 'Pas encore prêt à vous engager ? Commencez par un sprint de preuve de deux semaines sur vos propres données.',
+    sprintCta: 'En demander un',
     proofTitle: 'Mesuré sur de vrais projets',
     proof: [
+      { v: '61 / 61', l: 'segments narrés vérifiés par reconnaissance vocale, WER 0,26 %', s: 'Soni2 × ONCE' },
       { v: '35 443', l: 'passages interrogés en ~30 ms, chaque réponse citée à la page', s: 'MedStudy AI' },
       { v: '98,4 %', l: 'de précision, validée sur de vraies scènes satellite, pas seulement un benchmark', s: 'TerraLens' },
-      { v: '61 / 61', l: 'segments narrés vérifiés par reconnaissance vocale, WER 0,26 %', s: 'Soni2' },
-      { v: 'Publié', l: 'recherche évaluée par les pairs sur des modèles fiables malgré des données manquantes', s: 'AIDIST 2026' },
+      { v: 'Publié', l: 'recherche sur des modèles qui restent fiables malgré des données manquantes', s: 'AIDIST 2026' },
     ],
     servicesEyebrow: 'Ce que construit BlueFox Mind',
     servicesTitle: 'Trois choses, bien faites.',
@@ -111,7 +116,7 @@ const c = {
   <section class="relative overflow-hidden">
     <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[620px] bg-[radial-gradient(50%_60%_at_20%_0%,var(--accent-soft),transparent_70%)]" aria-hidden="true"></div>
     <div class="container-x grid gap-14 pt-14 pb-20 sm:pt-20 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-16 lg:pb-28">
-      <div>
+      <div class="min-w-0">
         <p class="eyebrow" data-reveal>{c.eyebrow}</p>
         <h1 class="display mt-5 text-[3.1rem] sm:text-7xl lg:text-[5.4rem]" data-reveal style="--reveal-delay:60ms">
           {c.h1a} <em class="italic text-accent">{c.h1b}</em>
@@ -121,7 +126,10 @@ const c = {
           <a href={localePath(lang, '/contact#book')} class="btn btn-primary !px-6 !py-3 text-[0.95rem]">{t(lang, 'cta.book')}</a>
           <a href={localePath(lang, '/projects')} class="btn btn-ghost !px-6 !py-3 text-[0.95rem]">{t(lang, 'cta.work')} <span aria-hidden="true">→</span></a>
         </div>
-        <ul class="mt-9 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted" data-reveal style="--reveal-delay:240ms">
+        <p class="mt-5 text-sm text-muted" data-reveal style="--reveal-delay:210ms">
+          {c.sprint} <a href={localePath(lang, '/contact#book')} class="link whitespace-nowrap font-medium text-fg">{c.sprintCta} →</a>
+        </p>
+        <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted" data-reveal style="--reveal-delay:240ms">
           {c.trust.map((x) => (
             <li class="flex items-center gap-2">
               <svg class="h-4 w-4 text-accent" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg>{x}
@@ -129,8 +137,8 @@ const c = {
           ))}
         </ul>
       </div>
-      <div data-reveal style="--reveal-delay:200ms">
-        <CitationDemo lang={lang} />
+      <div class="min-w-0" data-reveal style="--reveal-delay:200ms">
+        <HeroShowcase lang={lang} />
       </div>
     </div>
   </section>

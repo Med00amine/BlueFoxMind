@@ -6,7 +6,7 @@ status: completed
 year: 2026
 tags: [RAG]
 featured: true
-order: 1
+order: 2
 cover: ../../../assets/projects/medstudy-answer.png
 coverAlt: MedStudy AI answering a question on emergency treatment of hyperkalaemia, with numbered citations and the pages to revise.
 problem: >-

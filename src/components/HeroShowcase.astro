@@ -1,0 +1,67 @@
+---
+/**
+ * Hero: two things BlueFox Mind built, side by side in tabs.
+ * 1) Soni2 audiobook pipeline (real, in production). 2) Document assistant with citations (illustrative).
+ */
+import AudiobookDemo from '@/components/AudiobookDemo.astro';
+import CitationDemo from '@/components/CitationDemo.astro';
+import type { Lang } from '@/i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const tabs = {
+  en: [{ id: 'audio', label: 'Audiobooks', tag: 'In production' }, { id: 'docs', label: 'Document assistant', tag: 'Demo' }],
+  fr: [{ id: 'audio', label: 'Livres audio', tag: 'En production' }, { id: 'docs', label: 'Documents', tag: 'Démo' }],
+}[lang];
+const label = lang === 'fr' ? 'Exemples de systèmes construits' : 'Examples of systems built';
+---
+<div data-showcase>
+  <div role="tablist" aria-label={label} class="mb-4 inline-flex gap-1 rounded-full border border-line bg-elev p-1">
+    {tabs.map((tab, i) => (
+      <button type="button" role="tab" id={`sc-tab-${tab.id}`} aria-controls={`sc-panel-${tab.id}`}
+              aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}
+              class="sc-tab flex items-center gap-2 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[0.82rem] font-medium text-muted transition-colors hover:text-fg">
+        {tab.label}
+        <span class="sc-tag hidden rounded-full px-1.5 py-px sm:inline-block text-[0.62rem] font-semibold uppercase tracking-[0.08em]">{tab.tag}</span>
+      </button>
+    ))}
+  </div>
+  <div role="tabpanel" id="sc-panel-audio" aria-labelledby="sc-tab-audio">
+    <AudiobookDemo lang={lang} />
+  </div>
+  <div role="tabpanel" id="sc-panel-docs" aria-labelledby="sc-tab-docs" hidden>
+    <CitationDemo lang={lang} />
+  </div>
+</div>
+
+<style>
+  .sc-tab[aria-selected='true'] { background: var(--bg); color: var(--fg); box-shadow: 0 1px 2px rgb(13 19 34 / 0.12); }
+  .sc-tag { background: var(--line); color: var(--muted); }
+  #sc-tab-audio .sc-tag { background: color-mix(in srgb, #1f9d63 16%, transparent); color: #1f7a52; }
+  :global(.dark) #sc-tab-audio .sc-tag { color: #4ade80; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-showcase]').forEach((root) => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panels = tabs.map((t) => root.querySelector<HTMLElement>(`#${t.getAttribute('aria-controls')}`)!);
+    const select = (i: number, focus = false) => {
+      tabs.forEach((t, j) => {
+        t.setAttribute('aria-selected', String(i === j));
+        t.tabIndex = i === j ? 0 : -1;
+        panels[j].hidden = i !== j;
+      });
+      if (i !== 0) root.querySelector('[data-audiobook-demo]')?.dispatchEvent(new Event('demo:pause'));
+      if (focus) tabs[i].focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(i));
+      t.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          select((i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length, true);
+        }
+      });
+    });
+  });
+</script>

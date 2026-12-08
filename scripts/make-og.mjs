@@ -19,9 +19,9 @@ const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" vi
   <rect width="1200" height="630" fill="url(#p)"/>
   ${fox(80, 72, 2.2)}
   <text x="160" y="118" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="34" font-weight="600" fill="#e8ebf1">BlueFox <tspan fill="#9aa3b4" font-weight="500">Mind</tspan></text>
-  <text x="80" y="330" font-family="Georgia, 'Times New Roman', serif" font-size="92" fill="#e8ebf1">AI assistants that</text>
-  <text x="80" y="432" font-family="Georgia, 'Times New Roman', serif" font-size="92" font-style="italic" fill="#8ea6ff">cite their sources.</text>
-  <text x="80" y="540" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="28" fill="#9aa3b4">Private document AI · ML in production · Speech AI — bluefoxmind.com</text>
+  <text x="80" y="330" font-family="Georgia, 'Times New Roman', serif" font-size="92" fill="#e8ebf1">AI that works,</text>
+  <text x="80" y="432" font-family="Georgia, 'Times New Roman', serif" font-size="92" font-style="italic" fill="#8ea6ff">and proves it.</text>
+  <text x="80" y="540" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="28" fill="#9aa3b4">Speech AI in production · Document AI · ML · bluefoxmind.com</text>
 </svg>`;
 
 const icon = `<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180">
