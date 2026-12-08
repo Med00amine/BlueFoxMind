@@ -1,0 +1,279 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CitationDemo from '@/components/CitationDemo.astro';
+import ProjectCover from '@/components/ProjectCover.astro';
+import ServiceIcon from '@/components/ServiceIcon.astro';
+import BookCall from '@/components/BookCall.astro';
+import FoxMark from '@/components/FoxMark.astro';
+import { getProjects } from '@/lib/projects';
+import { getServices } from '@/data/services';
+import { HAS_FOUNDER_PHOTO } from '@/config';
+import { type Lang, localePath, t } from '@/i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const projects = await getProjects(lang);
+const featured = projects.filter((p) => p.data.featured).slice(0, 3);
+const { core } = getServices(lang);
+
+const founderPhotos = import.meta.glob<{ default: ImageMetadata }>('/src/assets/founder.{jpg,jpeg,png,webp}', { eager: true });
+const founderPhoto = HAS_FOUNDER_PHOTO ? Object.values(founderPhotos)[0]?.default : undefined;
+
+const c = {
+  en: {
+    metaTitle: undefined,
+    description: 'BlueFox Mind builds private AI assistants that answer from your documents and cite the exact page, ML models in production, and speech AI pipelines. Founder-led studio working with Europe and the USA.',
+    eyebrow: 'Founder-led AI studio · Europe & USA',
+    h1a: 'AI assistants that',
+    h1b: 'cite their sources.',
+    offer: 'BlueFox Mind builds private AI assistants that answer from your company’s documents — and show the exact page each answer comes from. Plus production ML APIs and speech AI, built to be checked.',
+    trust: ['Runs on your servers or your cloud', 'English · French · Arabic', 'Measured before go-live'],
+    proofTitle: 'Measured on real projects',
+    proof: [
+      { v: '35,443', l: 'passages searched in ~30 ms, each answer cited to the page', s: 'MedStudy AI' },
+      { v: '98.4 %', l: 'accuracy, validated on real satellite scenes — not just a benchmark', s: 'TerraLens' },
+      { v: '61 / 61', l: 'narrated segments verified by speech recognition, WER 0.26 %', s: 'Soni2' },
+      { v: 'Published', l: 'research on models that stay reliable when data is missing', s: 'AIDIST 2026' },
+    ],
+    servicesEyebrow: 'What BlueFox Mind builds',
+    servicesTitle: 'Three things, done properly.',
+    servicesLead: 'Each project starts from your problem and ends with something your team uses — with the numbers to show it works.',
+    seeServices: 'Services, timelines and what you get',
+    workshopLine: 'Also: AI workshops for teams — prompting, and checking AI answers before you rely on them.',
+    workEyebrow: 'Selected work',
+    workTitle: 'Problems, solutions, results.',
+    allWork: 'All work',
+    problem: 'Problem', solution: 'Solution', result: 'Result',
+    howEyebrow: 'How it works',
+    howTitle: 'From first call to delivery, in four steps.',
+    steps: [
+      { t: 'Call', d: '30 minutes on your problem, your data and what success looks like. No slides, no jargon.' },
+      { t: 'Plan', d: 'A fixed-scope proposal within 48 hours: deliverables, timeline, price, and the metric we will judge it by.' },
+      { t: 'Build', d: 'Weekly demos on your real data. An evaluation set from your real questions measures progress, not impressions.' },
+      { t: 'Deliver', d: 'Deployed on your infrastructure or cloud, documented, with a handover session and support after launch.' },
+    ],
+    founderEyebrow: 'The founder',
+    founderTitle: 'Hi, I’m Amine.',
+    founderText: [
+      'I’m an AI engineer based in Tunis, and I build every BlueFox Mind project myself — from the first call to the deployed system. No account managers, no hand-offs to a junior team.',
+      'I started BlueFox Mind because I kept seeing the same gap: AI demos that impress in a meeting and fail on real documents. My research is on models that stay reliable when data is incomplete, and I bring that habit to client work — measure it, show the evidence, say plainly what it cannot do.',
+    ],
+    founderMore: 'More about me',
+    founderMeta: 'Tunis · UTC+1 — a full working-day overlap with Europe, mornings with the US East Coast',
+  },
+  fr: {
+    metaTitle: undefined,
+    description: 'BlueFox Mind conçoit des assistants IA privés qui répondent à partir de vos documents en citant la page exacte, des modèles ML en production et des pipelines IA vocaux. Studio dirigé par son fondateur, clients en Europe et aux États-Unis.',
+    eyebrow: 'Studio IA dirigé par son fondateur · Europe & États-Unis',
+    h1a: 'Des assistants IA qui',
+    h1b: 'citent leurs sources.',
+    offer: 'BlueFox Mind conçoit des assistants IA privés qui répondent à partir des documents de votre entreprise — et montrent la page exacte de chaque réponse. Ainsi que des API ML en production et de l’IA vocale, conçues pour être vérifiées.',
+    trust: ['Sur vos serveurs ou votre cloud', 'Français · anglais · arabe', 'Mesuré avant la mise en service'],
+    proofTitle: 'Mesuré sur de vrais projets',
+    proof: [
+      { v: '35 443', l: 'passages interrogés en ~30 ms, chaque réponse citée à la page', s: 'MedStudy AI' },
+      { v: '98,4 %', l: 'de précision, validée sur de vraies scènes satellite — pas seulement un benchmark', s: 'TerraLens' },
+      { v: '61 / 61', l: 'segments narrés vérifiés par reconnaissance vocale, WER 0,26 %', s: 'Soni2' },
+      { v: 'Publié', l: 'recherche évaluée par les pairs sur des modèles fiables malgré des données manquantes', s: 'AIDIST 2026' },
+    ],
+    servicesEyebrow: 'Ce que construit BlueFox Mind',
+    servicesTitle: 'Trois choses, bien faites.',
+    servicesLead: 'Chaque projet part de votre problème et aboutit à un outil que votre équipe utilise — avec les chiffres qui prouvent qu’il fonctionne.',
+    seeServices: 'Services, délais et livrables',
+    workshopLine: 'Aussi : des ateliers IA pour les équipes — bien formuler ses demandes, et vérifier une réponse avant de s’y fier.',
+    workEyebrow: 'Réalisations choisies',
+    workTitle: 'Problèmes, solutions, résultats.',
+    allWork: 'Toutes les réalisations',
+    problem: 'Problème', solution: 'Solution', result: 'Résultat',
+    howEyebrow: 'Méthode',
+    howTitle: 'Du premier appel à la livraison, en quatre étapes.',
+    steps: [
+      { t: 'Appel', d: '30 minutes sur votre problème, vos données et ce que serait un succès. Sans slides ni jargon.' },
+      { t: 'Plan', d: 'Une proposition au périmètre fixe sous 48 heures : livrables, délai, prix, et l’indicateur qui servira à juger le résultat.' },
+      { t: 'Construction', d: 'Des démos chaque semaine sur vos vraies données. Un jeu d’évaluation tiré de vos vraies questions mesure les progrès.' },
+      { t: 'Livraison', d: 'Déployé sur votre infrastructure ou votre cloud, documenté, avec une passation et un suivi après le lancement.' },
+    ],
+    founderEyebrow: 'Le fondateur',
+    founderTitle: 'Bonjour, je suis Amine.',
+    founderText: [
+      'Je suis ingénieur IA à Tunis, et je réalise moi-même chaque projet BlueFox Mind — du premier appel au système déployé. Pas de commercial, pas de sous-traitance à une équipe junior.',
+      'J’ai créé BlueFox Mind parce que je voyais toujours le même écart : des démos d’IA qui impressionnent en réunion et échouent sur de vrais documents. Mes recherches portent sur des modèles qui restent fiables quand les données sont incomplètes, et j’applique la même rigueur aux projets clients : mesurer, montrer les preuves, dire clairement ce que l’outil ne sait pas faire.',
+    ],
+    founderMore: 'En savoir plus',
+    founderMeta: 'Tunis · UTC+1 — une journée de travail commune avec l’Europe, les matinées avec la côte Est américaine',
+  },
+}[lang];
+---
+<BaseLayout lang={lang} description={c.description} path="/">
+  <!-- HERO -->
+  <section class="relative overflow-hidden">
+    <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[620px] bg-[radial-gradient(50%_60%_at_20%_0%,var(--accent-soft),transparent_70%)]" aria-hidden="true"></div>
+    <div class="container-x grid gap-14 pt-14 pb-20 sm:pt-20 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-16 lg:pb-28">
+      <div>
+        <p class="eyebrow" data-reveal>{c.eyebrow}</p>
+        <h1 class="display mt-5 text-[3.1rem] sm:text-7xl lg:text-[5.4rem]" data-reveal style="--reveal-delay:60ms">
+          {c.h1a} <em class="italic text-accent">{c.h1b}</em>
+        </h1>
+        <p class="lead mt-7 max-w-xl text-[1.13rem]" data-reveal style="--reveal-delay:120ms">{c.offer}</p>
+        <div class="mt-9 flex flex-wrap gap-3" data-reveal style="--reveal-delay:180ms">
+          <a href={localePath(lang, '/contact#book')} class="btn btn-primary !px-6 !py-3 text-[0.95rem]">{t(lang, 'cta.book')}</a>
+          <a href={localePath(lang, '/projects')} class="btn btn-ghost !px-6 !py-3 text-[0.95rem]">{t(lang, 'cta.work')} <span aria-hidden="true">→</span></a>
+        </div>
+        <ul class="mt-9 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted" data-reveal style="--reveal-delay:240ms">
+          {c.trust.map((x) => (
+            <li class="flex items-center gap-2">
+              <svg class="h-4 w-4 text-accent" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg>{x}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div data-reveal style="--reveal-delay:200ms">
+        <CitationDemo lang={lang} />
+      </div>
+    </div>
+  </section>
+
+  <!-- PROOF -->
+  <section aria-labelledby="proof-title" class="border-y border-line bg-elev/60">
+    <div class="container-x py-10">
+      <h2 id="proof-title" class="sr-only">{c.proofTitle}</h2>
+      <dl class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        {c.proof.map((p, i) => (
+          <div data-reveal style={`--reveal-delay:${i * 70}ms`}>
+            <dt class="sr-only">{p.s}</dt>
+            <dd>
+              <p class="font-serif text-4xl leading-none">{p.v}</p>
+              <p class="mt-2 text-sm text-muted leading-snug">{p.l}</p>
+              <p class="mt-2 text-xs font-medium text-accent">{p.s}</p>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section" aria-labelledby="services-title">
+    <div class="container-x">
+      <div class="max-w-2xl" data-reveal>
+        <p class="eyebrow">{c.servicesEyebrow}</p>
+        <h2 id="services-title" class="section-title mt-3">{c.servicesTitle}</h2>
+        <p class="lead mt-4">{c.servicesLead}</p>
+      </div>
+      <div class="mt-12 grid gap-5 md:grid-cols-3">
+        {core.map((s, i) => (
+          <a href={localePath(lang, `/services#${s.id}`)}
+             class="group card flex flex-col p-7 transition-[border-color,transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-line-strong hover:shadow-[0_18px_40px_-24px_rgb(13_19_34/0.35)]"
+             data-reveal style={`--reveal-delay:${i * 90}ms`}>
+            <span class="grid h-11 w-11 place-items-center rounded-xl bg-accent-soft text-accent border border-accent-soft-line">
+              <ServiceIcon name={s.icon} />
+            </span>
+            <h3 class="mt-6 text-lg font-semibold leading-snug">{s.name}</h3>
+            <p class="mt-3 text-[0.95rem] text-muted leading-relaxed">{s.short}</p>
+            <p class="mt-auto pt-6 text-sm font-medium text-accent">{s.timeline} <span class="inline-block transition-transform group-hover:translate-x-1" aria-hidden="true">→</span></p>
+          </a>
+        ))}
+      </div>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between" data-reveal>
+        <p class="text-sm text-muted">{c.workshopLine}</p>
+        <a href={localePath(lang, '/services')} class="link text-sm font-medium">{c.seeServices}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SELECTED WORK -->
+  <section class="section border-t border-line" aria-labelledby="work-title">
+    <div class="container-x">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between" data-reveal>
+        <div>
+          <p class="eyebrow">{c.workEyebrow}</p>
+          <h2 id="work-title" class="section-title mt-3">{c.workTitle}</h2>
+        </div>
+        <a href={localePath(lang, '/projects')} class="btn btn-ghost">{c.allWork} <span aria-hidden="true">→</span></a>
+      </div>
+
+      <div class="mt-14 space-y-8">
+        {featured.map((p, i) => (
+          <article class="group card relative grid overflow-hidden lg:grid-cols-2" data-reveal>
+            <ProjectCover project={p} class:list={['min-h-64 lg:min-h-[26rem] border-b border-line lg:border-b-0', i % 2 ? 'lg:order-2 lg:border-l' : 'lg:border-r']} />
+            <div class="flex flex-col p-7 sm:p-10">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="chip-accent">{t(lang, `kind.${p.data.kind}`)}</span>
+                {p.data.tags.filter((tag) => !(p.data.kind === 'research' && tag === 'Research')).map((tag) => <span class="chip">{tag}</span>)}
+              </div>
+              <h3 class="mt-5 text-2xl font-semibold leading-tight">
+                <a href={localePath(lang, `/projects/${p.slug}`)} class="after:absolute after:inset-0">{p.data.title}</a>
+              </h3>
+              <dl class="mt-6 space-y-4 text-[0.95rem]">
+                <div><dt class="text-xs font-semibold uppercase tracking-[0.12em] text-faint">{c.problem}</dt><dd class="mt-1 text-muted leading-relaxed line-clamp-4">{p.data.problem}</dd></div>
+                <div><dt class="text-xs font-semibold uppercase tracking-[0.12em] text-faint">{c.solution}</dt><dd class="mt-1 leading-relaxed line-clamp-4">{p.data.solution}</dd></div>
+              </dl>
+              {p.data.results[0] && (
+                <div class="mt-6 rounded-xl bg-accent-soft border border-accent-soft-line p-4">
+                  <p class="text-xs font-semibold uppercase tracking-[0.12em] text-accent">{c.result}</p>
+                  <p class="mt-1"><span class="font-serif text-3xl">{p.data.results[0].value}</span> <span class="text-sm text-muted">{p.data.results[0].label}</span></p>
+                </div>
+              )}
+              <p class="mt-auto pt-6 text-sm font-medium text-accent">{t(lang, 'case.read')} <span class="inline-block transition-transform group-hover:translate-x-1" aria-hidden="true">→</span></p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section border-t border-line bg-elev/50" aria-labelledby="how-title">
+    <div class="container-x">
+      <div class="max-w-2xl" data-reveal>
+        <p class="eyebrow">{c.howEyebrow}</p>
+        <h2 id="how-title" class="section-title mt-3">{c.howTitle}</h2>
+      </div>
+      <ol class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {c.steps.map((s, i) => (
+          <li class="relative" data-reveal style={`--reveal-delay:${i * 90}ms`}>
+            <div class="flex items-center gap-3">
+              <span class="grid h-9 w-9 place-items-center rounded-full border border-accent-soft-line bg-accent-soft font-serif text-lg text-accent">{i + 1}</span>
+              <span class="hidden h-px flex-1 bg-line lg:block" aria-hidden="true"></span>
+            </div>
+            <h3 class="mt-5 text-lg font-semibold">{s.t}</h3>
+            <p class="mt-2 text-[0.95rem] text-muted leading-relaxed">{s.d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- FOUNDER -->
+  <section class="section border-t border-line" aria-labelledby="founder-title">
+    <div class="container-x grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
+      <div data-reveal>
+        {founderPhoto ? (
+          <Image src={founderPhoto} alt="Mohamed Amine Bouzoffara, founder of BlueFox Mind" widths={[400, 720]} sizes="(min-width:1024px) 420px, 90vw" class="aspect-[4/5] w-full max-w-sm rounded-3xl object-cover border border-line" />
+        ) : (
+          <div class="relative grid aspect-[4/5] w-full max-w-sm place-items-center overflow-hidden rounded-3xl border border-line bg-accent-soft">
+            <!-- TODO(amine): replace with your photo: add src/assets/founder.jpg and set HAS_FOUNDER_PHOTO = true in src/config.ts -->
+            <FoxMark class="h-24 w-24 opacity-90" />
+            <span class="absolute bottom-5 left-5 font-serif text-2xl">Mohamed Amine</span>
+          </div>
+        )}
+      </div>
+      <div data-reveal style="--reveal-delay:100ms">
+        <p class="eyebrow">{c.founderEyebrow}</p>
+        <h2 id="founder-title" class="display mt-3 text-5xl sm:text-6xl">{c.founderTitle}</h2>
+        {c.founderText.map((p) => <p class="mt-5 text-lg text-muted leading-relaxed">{p}</p>)}
+        <p class="mt-6 text-sm text-faint">{c.founderMeta}</p>
+        <a href={localePath(lang, '/about')} class="btn btn-ghost mt-8">{c.founderMore} <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOK -->
+  <section id="book" class="section border-t border-line bg-elev/50 scroll-mt-16">
+    <div class="container-x">
+      <BookCall lang={lang} />
+    </div>
+  </section>
+</BaseLayout>

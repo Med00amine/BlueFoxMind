@@ -1,0 +1,145 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ServiceIcon from '@/components/ServiceIcon.astro';
+import { getServices, type Service } from '@/data/services';
+import { type Lang, localePath, t } from '@/i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { core, workshop } = getServices(lang);
+
+// TODO(amine): confirm the commitments written on this page and on Home: NDA before data, proposal within 48 hours,
+// weekly demos, reply within one business day, 30 days of post-delivery support, optional monthly maintenance, timelines.
+const c = {
+  en: {
+    title: 'Services',
+    description: 'Private document assistants with citations, ML models to production APIs, speech and audio AI pipelines, and AI workshops for teams. Fixed scope, fixed price.',
+    eyebrow: 'Services',
+    h1: 'Fixed scope. Fixed price. Measured results.',
+    lead: 'Every engagement starts with a free 30-minute call and a written proposal. You know what you get, when, and how we will judge it before any work starts.',
+    youGet: 'What you get',
+    timeline: 'Timeline',
+    price: 'Price',
+    proof: 'See it in practice',
+    bonus: 'Also available',
+    faqTitle: 'Questions CEOs ask',
+    faq: [
+      { q: 'Where does our data go?', a: 'Wherever you decide. Assistants can run fully on your own servers with an open model, so documents never leave your network — or use a cloud model under your own account when that is acceptable. I sign an NDA before seeing any data.' },
+      { q: 'How do we know the AI is right?', a: 'Before go-live, I build an evaluation set from your real questions and measure the answers. In production, every answer links to its source so your team can check it in one click, and the assistant says when the documents do not contain the answer.' },
+      { q: 'Who will actually do the work?', a: 'Me. BlueFox Mind is a founder-led studio: the person on the first call is the person who designs, builds and deploys the system.' },
+      { q: 'We are in Europe / the US. How does working remotely go?', a: 'I am in Tunis (UTC+1): the same working day as most of Europe, and mornings with the US East Coast. You get a weekly demo, a shared progress board and replies within one business day.' },
+      { q: 'What happens after delivery?', a: 'You own the code and the deployment. You get documentation, a handover session, and 30 days of support for fixes. Ongoing maintenance is available as a monthly plan if you want it.' },
+    ],
+    ctaTitle: 'Not sure which one fits?',
+    ctaText: 'Describe the problem in a call. If BlueFox Mind is not the right fit, I will tell you — and who might be.',
+  },
+  fr: {
+    title: 'Services',
+    description: 'Assistants documentaires privés avec citations, modèles ML en API de production, pipelines IA voix et audio, et ateliers IA pour les équipes. Périmètre et prix fixes.',
+    eyebrow: 'Services',
+    h1: 'Périmètre fixe. Prix fixe. Résultats mesurés.',
+    lead: 'Chaque mission commence par un appel gratuit de 30 minutes et une proposition écrite. Vous savez ce que vous obtenez, quand, et comment le juger avant le début des travaux.',
+    youGet: 'Ce que vous obtenez',
+    timeline: 'Délai',
+    price: 'Prix',
+    proof: 'Voir un exemple',
+    bonus: 'Également',
+    faqTitle: 'Les questions des dirigeants',
+    faq: [
+      { q: 'Où vont nos données ?', a: 'Là où vous le décidez. Les assistants peuvent tourner entièrement sur vos serveurs avec un modèle ouvert, sans que les documents quittent votre réseau — ou utiliser un modèle cloud sous votre propre compte si c’est acceptable. Je signe un accord de confidentialité avant de voir la moindre donnée.' },
+      { q: 'Comment savoir si l’IA a raison ?', a: 'Avant la mise en service, je construis un jeu d’évaluation à partir de vos vraies questions et je mesure les réponses. En production, chaque réponse renvoie à sa source pour être vérifiée en un clic, et l’assistant signale quand les documents ne contiennent pas la réponse.' },
+      { q: 'Qui fait réellement le travail ?', a: 'Moi. BlueFox Mind est un studio dirigé par son fondateur : la personne du premier appel est celle qui conçoit, construit et déploie le système.' },
+      { q: 'Nous sommes en Europe / aux États-Unis. Comment se passe le travail à distance ?', a: 'Je suis à Tunis (UTC+1) : la même journée de travail que la plupart de l’Europe, et les matinées avec la côte Est américaine. Démo chaque semaine, tableau de suivi partagé, réponse sous un jour ouvré.' },
+      { q: 'Et après la livraison ?', a: 'Le code et le déploiement vous appartiennent. Vous recevez la documentation, une séance de passation et 30 jours de support pour les corrections. Une maintenance mensuelle est possible si vous le souhaitez.' },
+    ],
+    ctaTitle: 'Vous hésitez ?',
+    ctaText: 'Décrivez le problème lors d’un appel. Si BlueFox Mind n’est pas le bon choix, je vous le dirai — et vers qui vous tourner.',
+  },
+}[lang];
+
+const priceText = (s: Service) => (s.price ? `${t(lang, 'price.from')} ${s.price}` : t(lang, 'price.quote'));
+---
+<BaseLayout lang={lang} title={c.title} description={c.description} path="/services">
+  <section class="container-x pt-16 pb-12 sm:pt-24">
+    <p class="eyebrow" data-reveal>{c.eyebrow}</p>
+    <h1 class="display mt-4 max-w-4xl text-5xl sm:text-7xl" data-reveal style="--reveal-delay:60ms">{c.h1}</h1>
+    <p class="lead mt-6 max-w-2xl" data-reveal style="--reveal-delay:120ms">{c.lead}</p>
+  </section>
+
+  <section class="container-x space-y-6 pb-20">
+    {core.map((s) => (
+      <article id={s.id} class="card scroll-mt-24 grid gap-8 p-7 sm:p-10 lg:grid-cols-[1fr_1.15fr]" data-reveal>
+        <div class="flex flex-col">
+          <span class="grid h-12 w-12 place-items-center rounded-xl bg-accent-soft text-accent border border-accent-soft-line">
+            <ServiceIcon name={s.icon} class="h-6 w-6" />
+          </span>
+          <h2 class="mt-6 text-2xl sm:text-3xl font-semibold leading-tight">{s.name}</h2>
+          <p class="mt-4 text-muted leading-relaxed">{s.forWho}</p>
+          <dl class="mt-8 grid grid-cols-2 gap-4 border-t border-line pt-6 text-sm">
+            <div><dt class="text-xs font-semibold uppercase tracking-[0.12em] text-faint">{c.timeline}</dt><dd class="mt-1 font-medium">{s.timeline}</dd></div>
+            <div><dt class="text-xs font-semibold uppercase tracking-[0.12em] text-faint">{c.price}</dt><dd class="mt-1 font-medium">{priceText(s)}</dd></div>
+          </dl>
+          {s.proof && (
+            <a href={localePath(lang, `/projects/${s.proof.slug}`)} class="link mt-6 text-sm font-medium">{c.proof}: {s.proof.label} →</a>
+          )}
+        </div>
+        <div class="rounded-2xl bg-bg border border-line p-6 sm:p-8">
+          <h3 class="text-xs font-semibold uppercase tracking-[0.12em] text-muted">{c.youGet}</h3>
+          <ul class="mt-5 space-y-3.5">
+            {s.getList.map((item) => (
+              <li class="flex gap-3 text-[0.97rem] leading-relaxed">
+                <svg class="mt-1 h-4 w-4 flex-none text-accent" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </article>
+    ))}
+
+    <article id={workshop.id} class="scroll-mt-24 rounded-2xl border border-dashed border-line-strong p-7 sm:p-10" data-reveal>
+      <div class="grid gap-8 lg:grid-cols-[1fr_1.15fr]">
+        <div>
+          <p class="eyebrow">{c.bonus}</p>
+          <h2 class="mt-3 text-2xl font-semibold">{workshop.name}</h2>
+          <p class="mt-3 text-muted leading-relaxed">{workshop.short}</p>
+          <p class="mt-6 text-sm"><span class="font-medium">{workshop.timeline}</span> · <span class="text-muted">{priceText(workshop)}</span></p>
+        </div>
+        <ul class="space-y-3 self-center">
+          {workshop.getList.map((item) => (
+            <li class="flex gap-3 text-[0.97rem]">
+              <span class="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-accent" aria-hidden="true"></span><span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <section class="section border-t border-line bg-elev/50" aria-labelledby="faq-title">
+    <div class="container-x grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+      <h2 id="faq-title" class="section-title" data-reveal>{c.faqTitle}</h2>
+      <div class="divide-y divide-line border-y border-line" data-reveal>
+        {c.faq.map((f) => (
+          <details class="group py-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 text-[1.05rem] font-medium [&::-webkit-details-marker]:hidden">
+              {f.q}
+              <span class="grid h-7 w-7 flex-none place-items-center rounded-full border border-line-strong text-muted transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-3 max-w-2xl text-muted leading-relaxed">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-x">
+      <div class="rounded-3xl bg-accent-bg p-10 text-accent-ink sm:p-14" data-reveal>
+        <h2 class="display text-4xl sm:text-5xl">{c.ctaTitle}</h2>
+        <p class="mt-4 max-w-xl text-lg opacity-85">{c.ctaText}</p>
+        <a href={localePath(lang, '/contact#book')} class="btn mt-8 bg-white text-[#0d1322] hover:bg-white/90 !px-6 !py-3">{t(lang, 'cta.book')}</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

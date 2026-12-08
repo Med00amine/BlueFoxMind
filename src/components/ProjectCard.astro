@@ -1,0 +1,35 @@
+---
+import ProjectCover from './ProjectCover.astro';
+import type { Project } from '@/lib/projects';
+import { type Lang, localePath, t } from '@/i18n/ui';
+
+interface Props { project: Project; lang: Lang; delay?: number }
+const { project, lang, delay = 0 } = Astro.props;
+const { title, tagline, tags, kind, status, results } = project.data;
+const href = localePath(lang, `/projects/${project.slug}`);
+---
+<article
+  class="group card relative flex flex-col overflow-hidden transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:border-line-strong hover:shadow-[0_18px_40px_-24px_rgb(13_19_34/0.35)]"
+  data-reveal
+  data-tags={tags.join(',')}
+  style={`--reveal-delay:${delay}ms`}
+>
+  <ProjectCover project={project} class="aspect-[16/10] border-b border-line" sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw" />
+  <div class="flex flex-1 flex-col gap-3 p-6">
+    <div class="flex flex-wrap items-center gap-1.5">
+      <span class="chip-accent">{t(lang, `kind.${kind}`)}</span>
+      {status === 'in-progress' && <span class="chip">{t(lang, 'status.in-progress')}</span>}
+      {tags.filter((tag) => !(kind === 'research' && tag === 'Research')).map((tag) => <span class="chip">{tag}</span>)}
+    </div>
+    <h3 class="text-lg font-semibold leading-snug">
+      <a href={href} class="after:absolute after:inset-0 focus-visible:outline-none">{title}</a>
+    </h3>
+    <p class="text-sm text-muted leading-relaxed">{tagline}</p>
+    {results[0] && (
+      <p class="mt-auto pt-3 border-t border-line text-sm">
+        <span class="font-semibold text-fg">{results[0].value}</span>
+        <span class="text-muted"> — {results[0].label}</span>
+      </p>
+    )}
+  </div>
+</article>

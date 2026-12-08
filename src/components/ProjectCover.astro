@@ -1,0 +1,37 @@
+---
+import { Image } from 'astro:assets';
+import type { Project } from '@/lib/projects';
+
+interface Props { project: Project; class?: string; sizes?: string; eager?: boolean }
+const { project, class: cls = '', sizes = '(min-width: 1024px) 560px, 100vw', eager = false } = Astro.props;
+const { cover, coverAlt, results, tags } = project.data;
+const headline = results[0];
+---
+<div class:list={['relative overflow-hidden bg-accent-soft', cls]}>
+  {cover ? (
+    <Image
+      src={cover}
+      alt={coverAlt ?? ''}
+      widths={[480, 800, 1200]}
+      sizes={sizes}
+      loading={eager ? 'eager' : 'lazy'}
+      fetchpriority={eager ? 'high' : 'auto'}
+      class="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+    />
+  ) : (
+    <div class="absolute inset-0 grid place-items-center p-8" aria-hidden="true">
+      <svg class="absolute inset-0 h-full w-full text-accent opacity-[0.10]" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id={`grid-${project.slug}`} width="28" height="28" patternUnits="userSpaceOnUse">
+            <path d="M28 0H0v28" fill="none" stroke="currentColor" stroke-width="1" />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill={`url(#grid-${project.slug})`} />
+      </svg>
+      <div class="relative text-center">
+        {headline && <p class="font-serif text-5xl sm:text-6xl text-accent leading-none">{headline.value}</p>}
+        <p class="mt-3 text-xs font-semibold uppercase tracking-[0.16em] text-accent/80">{tags.join(' · ')}</p>
+      </div>
+    </div>
+  )}
+</div>

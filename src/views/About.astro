@@ -1,0 +1,135 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import FoxMark from '@/components/FoxMark.astro';
+import { CONTACT, HAS_FOUNDER_PHOTO } from '@/config';
+import { type Lang, localePath, t } from '@/i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const founderPhotos = import.meta.glob<{ default: ImageMetadata }>('/src/assets/founder.{jpg,jpeg,png,webp}', { eager: true });
+const founderPhoto = HAS_FOUNDER_PHOTO ? Object.values(founderPhotos)[0]?.default : undefined;
+
+const skills = [
+  { k: 'LLM & RAG', v: ['Retrieval-augmented generation', 'Embeddings & vector search (ChromaDB)', 'Local LLMs (Ollama, Qwen)', 'Claude / OpenAI APIs', 'Evaluation sets & guardrails', 'OCR (EasyOCR, Tesseract)'] },
+  { k: 'Machine learning', v: ['PyTorch', 'scikit-learn', 'Transformers & ViT', 'Calibration & explainability (Grad-CAM)', 'Missing-data robustness', 'Optuna'] },
+  { k: 'Speech & audio', v: ['Text-to-speech pipelines', 'Speech recognition for QA', 'Lip-sync & video models', 'ffmpeg', 'DAISY 3 accessible audio'] },
+  { k: 'Engineering & MLOps', v: ['Python', 'FastAPI & Pydantic', 'Docker & Compose', 'GitHub Actions CI', 'AWS (EC2, S3)', 'PostgreSQL, SQLite', 'React & TypeScript'] },
+];
+
+const c = {
+  en: {
+    title: 'About',
+    description: 'Mohamed Amine Bouzoffara — AI engineer in Tunis and founder of BlueFox Mind. RAG assistants with citations, ML in production, speech AI, and research on robust machine learning.',
+    eyebrow: 'About the founder',
+    h1: 'I build AI you can check.',
+    story: [
+      'I’m Mohamed Amine Bouzoffara, an AI engineer based in Tunis, Tunisia. BlueFox Mind is my studio: a small, deliberate way to work directly with companies that want AI they can trust — without an agency between us.',
+      'My path started in research. At the Faculty of Sciences of Tunis I worked on a hard, unglamorous problem: how machine-learning models behave when data is missing — and what happens when it is missing on purpose. That work became a published paper on a transformer that learns from the pattern of what is absent, instead of papering over it.',
+      'The habit stayed with me: measure the thing, show the evidence, and say plainly what is not verified yet. Today I apply it to systems people use every day — an assistant that answers medical students from their own courses with the exact slide, a pipeline that narrates and machine-checks accessible audiobooks, a satellite land-cover service chosen by how it performs on real scenes rather than a leaderboard.',
+      'I work best with teams that have a concrete problem and real data: documents nobody can search, a model stuck in a notebook, audio that must be produced at scale without errors. You talk to me from the first call to the last deployment.',
+    ],
+    skillsTitle: 'Skills',
+    eduTitle: 'Education',
+    langTitle: 'Languages',
+    // TODO(amine): check the language levels (EN + FR versions).
+    langs: [['Arabic', 'Native'], ['French', 'Fluent — professional'], ['English', 'Fluent — professional']],
+    whereTitle: 'Where & when',
+    where: 'Tunis, Tunisia · UTC+1. Same working day as most of Europe; mornings overlap with the US East Coast. Remote-first, on-site in Europe on request.',
+    researchTitle: 'Research',
+    researchText: 'Published work on robust classification under missing data.',
+    researchCta: 'See research',
+    cta: 'Let’s talk about your project',
+  },
+  fr: {
+    title: 'À propos',
+    description: 'Mohamed Amine Bouzoffara — ingénieur IA à Tunis et fondateur de BlueFox Mind. Assistants RAG avec citations, ML en production, IA vocale et recherche en apprentissage robuste.',
+    eyebrow: 'Le fondateur',
+    h1: 'Je construis une IA que l’on peut vérifier.',
+    story: [
+      'Je suis Mohamed Amine Bouzoffara, ingénieur IA à Tunis. BlueFox Mind est mon studio : une façon délibérément simple de travailler directement avec les entreprises qui veulent une IA digne de confiance — sans agence entre nous.',
+      'Mon parcours a commencé par la recherche. À la Faculté des Sciences de Tunis, j’ai travaillé sur un problème difficile et peu spectaculaire : le comportement des modèles d’apprentissage quand des données manquent — et quand elles manquent volontairement. Ce travail a donné un article publié sur un transformer qui apprend de la structure de l’absence, au lieu de la masquer.',
+      'J’en ai gardé une habitude : mesurer, montrer les preuves, et dire clairement ce qui n’est pas encore vérifié. Je l’applique aujourd’hui à des systèmes utilisés au quotidien — un assistant qui répond aux étudiants en médecine à partir de leurs cours avec la diapo exacte, une chaîne qui narre et vérifie automatiquement des livres audio accessibles, un service de cartographie satellite choisi pour ses performances sur des scènes réelles plutôt que sur un classement.',
+      'Je travaille au mieux avec des équipes qui ont un problème concret et de vraies données : des documents introuvables, un modèle bloqué dans un notebook, de l’audio à produire à grande échelle sans erreur. Vous me parlez du premier appel au dernier déploiement.',
+    ],
+    skillsTitle: 'Compétences',
+    eduTitle: 'Formation',
+    langTitle: 'Langues',
+    langs: [['Arabe', 'Langue maternelle'], ['Français', 'Courant — professionnel'], ['Anglais', 'Courant — professionnel']],
+    whereTitle: 'Où et quand',
+    where: 'Tunis, Tunisie · UTC+1. Même journée de travail que la plupart de l’Europe ; matinées communes avec la côte Est américaine. À distance en priorité, sur site en Europe sur demande.',
+    researchTitle: 'Recherche',
+    researchText: 'Travaux publiés sur la classification robuste en présence de données manquantes.',
+    researchCta: 'Voir la recherche',
+    cta: 'Parlons de votre projet',
+  },
+}[lang];
+---
+<BaseLayout lang={lang} title={c.title} description={c.description} path="/about">
+  <section class="container-x grid gap-12 pt-16 pb-16 sm:pt-24 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
+    <div>
+      <p class="eyebrow" data-reveal>{c.eyebrow}</p>
+      <h1 class="display mt-4 text-5xl sm:text-7xl" data-reveal style="--reveal-delay:60ms">{c.h1}</h1>
+      <div class="mt-10 space-y-5 text-lg leading-relaxed text-muted" data-reveal style="--reveal-delay:120ms">
+        {c.story.map((p, i) => <p class:list={[i === 0 && 'text-fg']}>{p}</p>)}
+      </div>
+      <div class="mt-10 flex flex-wrap gap-3" data-reveal>
+        <a href={localePath(lang, '/contact#book')} class="btn btn-primary">{t(lang, 'cta.book')}</a>
+        <a href={CONTACT.linkedin} target="_blank" rel="me noopener" class="btn btn-ghost">LinkedIn ↗</a>
+        <a href={CONTACT.github} target="_blank" rel="me noopener" class="btn btn-ghost">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="lg:pt-24" data-reveal style="--reveal-delay:140ms">
+      {founderPhoto ? (
+        <Image src={founderPhoto} alt="Mohamed Amine Bouzoffara" widths={[400, 720]} sizes="(min-width:1024px) 380px, 90vw" loading="eager" class="aspect-[4/5] w-full rounded-3xl object-cover border border-line" />
+      ) : (
+        <div class="grid aspect-[4/5] w-full place-items-center rounded-3xl border border-line bg-accent-soft">
+          <!-- TODO(amine): add src/assets/founder.jpg and set HAS_FOUNDER_PHOTO = true -->
+          <FoxMark class="h-24 w-24" />
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="section border-t border-line" aria-labelledby="skills-title">
+    <div class="container-x">
+      <h2 id="skills-title" class="section-title" data-reveal>{c.skillsTitle}</h2>
+      <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {skills.map((s, i) => (
+          <div class="card p-6" data-reveal style={`--reveal-delay:${i * 70}ms`}>
+            <h3 class="font-semibold">{s.k}</h3>
+            <ul class="mt-4 space-y-2 text-sm text-muted">
+              {s.v.map((x) => <li>{x}</li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section border-t border-line bg-elev/50">
+    <div class="container-x grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+      <div data-reveal>
+        <h2 class="text-xs font-semibold uppercase tracking-[0.12em] text-muted">{c.eduTitle}</h2>
+        <!-- TODO(amine): EDUCATION_TBD — exact degree name(s) and years (e.g. "BSc Computer Science, 2025 · MSc Data Science, in progress"). -->
+        <p class="mt-4 font-medium">Faculty of Sciences of Tunis</p>
+        <p class="text-sm text-muted">University of Tunis El Manar · Department of Computer Science</p>
+      </div>
+      <div data-reveal style="--reveal-delay:70ms">
+        <h2 class="text-xs font-semibold uppercase tracking-[0.12em] text-muted">{c.langTitle}</h2>
+        <ul class="mt-4 space-y-2">
+          {c.langs.map(([l, lvl]) => <li class="flex justify-between gap-4 text-sm"><span class="font-medium">{l}</span><span class="text-muted">{lvl}</span></li>)}
+        </ul>
+      </div>
+      <div data-reveal style="--reveal-delay:140ms">
+        <h2 class="text-xs font-semibold uppercase tracking-[0.12em] text-muted">{c.whereTitle}</h2>
+        <p class="mt-4 text-sm text-muted leading-relaxed">{c.where}</p>
+      </div>
+      <div data-reveal style="--reveal-delay:210ms">
+        <h2 class="text-xs font-semibold uppercase tracking-[0.12em] text-muted">{c.researchTitle}</h2>
+        <p class="mt-4 text-sm text-muted leading-relaxed">{c.researchText}</p>
+        <a href={localePath(lang, '/research')} class="link mt-3 inline-block text-sm font-medium">{c.researchCta} →</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

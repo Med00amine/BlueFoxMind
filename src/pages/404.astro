@@ -1,0 +1,17 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import FoxMark from '@/components/FoxMark.astro';
+---
+<BaseLayout lang="en" title="Page not found" description="This page does not exist." path="/404" alternates={false} noindex>
+  <section class="container-x grid min-h-[60vh] place-items-center py-24 text-center">
+    <div>
+      <FoxMark class="mx-auto h-14 w-14" />
+      <h1 class="display mt-8 text-6xl">This page went missing.</h1>
+      <p class="lead mt-4">Even a fox loses the trail sometimes. · <span lang="fr">Cette page n’existe pas.</span></p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <a href="/" class="btn btn-primary">Home</a>
+        <a href="/fr/" class="btn btn-ghost" lang="fr">Accueil (FR)</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

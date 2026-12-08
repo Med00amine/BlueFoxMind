@@ -1,0 +1,19 @@
+---
+/** The BlueFox Mind mark: a geometric fox head. Inherits the accent colour. */
+interface Props { class?: string; title?: string }
+const { class: cls = 'h-7 w-7', title } = Astro.props;
+---
+<svg
+  class={cls}
+  viewBox="0 0 32 32"
+  role={title ? 'img' : undefined}
+  aria-hidden={title ? undefined : 'true'}
+  xmlns="http://www.w3.org/2000/svg"
+>
+  {title && <title>{title}</title>}
+  <path d="M4 3 12.6 10.6h6.8L28 3l-1 14.2L16 29 5 17.2 4 3Z" fill="var(--accent)" />
+  <path d="M6.6 7.4 11 11.2l-3.3 2.2-1.1-6Z M25.4 7.4 21 11.2l3.3 2.2 1.1-6Z" fill="var(--bg)" opacity=".35" />
+  <path d="M9.4 17.6 16 29l6.6-11.4L16 21.1l-6.6-3.5Z" fill="var(--bg)" opacity=".92" />
+  <circle cx="11.6" cy="15.2" r="1.15" fill="var(--bg)" />
+  <circle cx="20.4" cy="15.2" r="1.15" fill="var(--bg)" />
+</svg>

@@ -1,0 +1,159 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ArchFlow from '@/components/ArchFlow.astro';
+import { getProjects, type Project } from '@/lib/projects';
+import { SITE } from '@/config';
+import { type Lang, localePath, t } from '@/i18n/ui';
+
+interface Props { lang: Lang; project: Project }
+const { lang, project } = Astro.props;
+const all = await getProjects(lang);
+const idx = all.findIndex((p) => p.slug === project.slug);
+const next = all[(idx + 1) % all.length];
+const { Content } = await render(project);
+const d = project.data;
+
+const linkDefs = [
+  { key: 'github', label: t(lang, 'case.github') },
+  { key: 'demo', label: t(lang, 'case.demo') },
+  { key: 'video', label: t(lang, 'case.video') },
+  { key: 'paper', label: t(lang, 'case.paper') },
+] as const;
+const links = linkDefs.filter((l) => d.links[l.key]).map((l) => ({ ...l, href: d.links[l.key]! }));
+
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': d.kind === 'research' ? 'ScholarlyArticle' : 'CreativeWork',
+  name: d.title,
+  headline: d.title,
+  description: d.tagline,
+  inLanguage: project.lang,
+  dateCreated: String(d.year),
+  author: { '@type': 'Person', name: SITE.founder },
+  keywords: [...d.tags, ...d.stack].join(', '),
+  ...(d.links.github ? { codeRepository: d.links.github } : {}),
+}];
+const n = (i: number) => String(i).padStart(2, '0');
+---
+<BaseLayout lang={lang} title={d.title} description={d.tagline} path={`/projects/${project.slug}`} ogType="article" jsonLd={jsonLd}>
+  <article>
+    <header class="container-x pt-12 sm:pt-16">
+      <a href={localePath(lang, '/projects')} class="inline-flex items-center gap-2 text-sm text-muted hover:text-fg transition-colors">
+        <span aria-hidden="true">←</span> {t(lang, 'case.back')}
+      </a>
+      {project.isFallback && (
+        <p class="mt-6 rounded-xl border border-line bg-elev px-4 py-3 text-sm text-muted" lang={lang}>{t(lang, 'case.fallback')}</p>
+      )}
+      <div class="mt-8 flex flex-wrap items-center gap-1.5" data-reveal>
+        <span class="chip-accent">{t(lang, `kind.${d.kind}`)}</span>
+        <span class="chip">{t(lang, `status.${d.status}`)}</span>
+        <span class="chip">{d.year}</span>
+        {d.tags.filter((tag) => !(d.kind === 'research' && tag === 'Research')).map((tag) => <a href={`${localePath(lang, '/projects')}?tag=${tag}`} class="chip hover:text-fg hover:border-line-strong">{tag}</a>)}
+      </div>
+      <h1 class="display mt-6 max-w-4xl text-5xl sm:text-6xl lg:text-7xl" data-reveal style="--reveal-delay:60ms" lang={project.lang}>{d.title}</h1>
+      <p class="lead mt-6 max-w-3xl text-xl" data-reveal style="--reveal-delay:120ms" lang={project.lang}>{d.tagline}</p>
+      {links.length > 0 && (
+        <div class="mt-8 flex flex-wrap gap-3" data-reveal style="--reveal-delay:160ms">
+          {links.map((l, i) => (
+            <a href={l.href} target="_blank" rel="noopener" class:list={['btn', i === 0 ? 'btn-primary' : 'btn-ghost']}>{l.label} <span aria-hidden="true">↗</span></a>
+          ))}
+        </div>
+      )}
+    </header>
+
+    {d.cover && (
+      <figure class="container-x mt-12" data-reveal>
+        <Image src={d.cover} alt={d.coverAlt ?? ''} widths={[640, 1024, 1600]} sizes="(min-width: 1152px) 1088px, 100vw" loading="eager" fetchpriority="high"
+               class="w-full rounded-2xl border border-line" />
+      </figure>
+    )}
+
+    <div class="container-x mt-16 grid gap-14 pb-10 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-16" lang={project.lang}>
+      <div class="min-w-0 space-y-16">
+        <section aria-labelledby="problem" data-reveal>
+          <p class="eyebrow">{n(1)}</p>
+          <h2 id="problem" class="mt-2 text-2xl font-semibold">{t(lang, 'case.problem')}</h2>
+          <p class="mt-4 text-lg leading-relaxed text-muted">{d.problem}</p>
+        </section>
+
+        <section aria-labelledby="built" data-reveal>
+          <p class="eyebrow">{n(2)}</p>
+          <h2 id="built" class="mt-2 text-2xl font-semibold">{t(lang, 'case.built')}</h2>
+          <p class="mt-4 text-lg leading-relaxed">{d.solution}</p>
+          <div class="prose-fox mt-8"><Content /></div>
+          {d.gallery.length > 0 && (
+            <div class="mt-10 space-y-8">
+              {d.gallery.map((g) => (
+                <figure>
+                  <Image src={g.src} alt={g.alt} widths={[640, 1024, 1400]} sizes="(min-width: 1024px) 760px, 100vw" class="w-full rounded-2xl border border-line" />
+                  {g.caption && <figcaption class="mt-3 text-sm text-muted">{g.caption}</figcaption>}
+                </figure>
+              ))}
+            </div>
+          )}
+        </section>
+
+        {d.architecture && (
+          <section aria-labelledby="arch" data-reveal>
+            <p class="eyebrow">{n(3)}</p>
+            <h2 id="arch" class="mt-2 mb-6 text-2xl font-semibold">{t(lang, 'case.architecture')}</h2>
+            <ArchFlow lanes={d.architecture} />
+          </section>
+        )}
+
+        {d.results.length > 0 && (
+          <section aria-labelledby="results" data-reveal>
+            <p class="eyebrow">{n(d.architecture ? 4 : 3)}</p>
+            <h2 id="results" class="mt-2 text-2xl font-semibold">{t(lang, 'case.results')}</h2>
+            <dl class="mt-6 grid gap-4 sm:grid-cols-2">
+              {d.results.map((r) => (
+                <div class="rounded-2xl border border-accent-soft-line bg-accent-soft p-6">
+                  <dt class="sr-only">{r.label}</dt>
+                  <dd>
+                    <p class="font-serif text-4xl leading-none text-fg">{r.value}</p>
+                    <p class="mt-3 text-sm text-muted leading-snug">{r.label}</p>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        )}
+      </div>
+
+      <aside class="lg:sticky lg:top-24 lg:self-start space-y-8">
+        <div class="card p-6">
+          <h2 class="text-xs font-semibold uppercase tracking-[0.12em] text-muted">{t(lang, 'case.stack')}</h2>
+          <ul class="mt-4 flex flex-wrap gap-1.5">
+            {d.stack.map((s) => <li class="chip">{s}</li>)}
+          </ul>
+        </div>
+        {links.length > 0 && (
+          <div class="card p-6">
+            <h2 class="text-xs font-semibold uppercase tracking-[0.12em] text-muted">{t(lang, 'case.links')}</h2>
+            <ul class="mt-4 space-y-2 text-sm">
+              {links.map((l) => <li><a class="link" href={l.href} target="_blank" rel="noopener">{l.label} ↗</a></li>)}
+            </ul>
+          </div>
+        )}
+        <div class="rounded-2xl bg-accent-bg p-6 text-accent-ink">
+          <p class="font-serif text-2xl leading-snug">{lang === 'fr' ? 'Un besoin similaire ?' : 'Need something similar?'}</p>
+          <a href={localePath(lang, '/contact#book')} class="btn mt-5 bg-white text-[#0d1322] hover:bg-white/90">{t(lang, 'cta.book')}</a>
+        </div>
+      </aside>
+    </div>
+
+    {next && next.slug !== project.slug && (
+      <nav class="border-t border-line mt-12" aria-label={t(lang, 'case.next')}>
+        <a href={localePath(lang, `/projects/${next.slug}`)} class="group container-x flex items-center justify-between gap-6 py-12">
+          <span>
+            <span class="block text-xs font-semibold uppercase tracking-[0.12em] text-muted">{t(lang, 'case.next')}</span>
+            <span class="mt-2 block font-serif text-3xl sm:text-4xl group-hover:text-accent transition-colors">{next.data.title}</span>
+          </span>
+          <span class="text-3xl text-accent transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+        </a>
+      </nav>
+    )}
+  </article>
+</BaseLayout>

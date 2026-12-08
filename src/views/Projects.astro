@@ -1,0 +1,97 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ProjectCard from '@/components/ProjectCard.astro';
+import { getProjects } from '@/lib/projects';
+import { TAGS } from '@/content.config';
+import { type Lang, t, localePath } from '@/i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const projects = await getProjects(lang);
+const used = TAGS.filter((tag) => projects.some((p) => p.data.tags.includes(tag)));
+
+const c = {
+  en: {
+    title: 'Work',
+    description: 'Case studies from BlueFox Mind: document AI assistants with citations, ML models in production, speech AI pipelines and published research.',
+    eyebrow: 'Work',
+    h1: 'Case studies, with the numbers.',
+    lead: 'Each project lists the problem, what I built, how it works and what was measured — including what is not verified yet.',
+    filter: 'Filter by topic',
+    empty: 'No project with this tag yet.',
+    cta: 'Have a similar problem?',
+  },
+  fr: {
+    title: 'Réalisations',
+    description: 'Études de cas BlueFox Mind : assistants documentaires IA avec citations, modèles ML en production, pipelines IA vocaux et recherche publiée.',
+    eyebrow: 'Réalisations',
+    h1: 'Des études de cas, chiffres à l’appui.',
+    lead: 'Chaque projet présente le problème, ce que j’ai construit, son fonctionnement et ce qui a été mesuré — y compris ce qui n’est pas encore vérifié.',
+    filter: 'Filtrer par thème',
+    empty: 'Aucun projet avec ce thème pour l’instant.',
+    cta: 'Un problème similaire ?',
+  },
+}[lang];
+---
+<BaseLayout lang={lang} title={c.title} description={c.description} path="/projects">
+  <section class="container-x pt-16 pb-10 sm:pt-24">
+    <p class="eyebrow" data-reveal>{c.eyebrow}</p>
+    <h1 class="display mt-4 text-5xl sm:text-7xl max-w-4xl" data-reveal style="--reveal-delay:60ms">{c.h1}</h1>
+    <p class="lead mt-6 max-w-2xl" data-reveal style="--reveal-delay:120ms">{c.lead}</p>
+
+    <div class="mt-10 flex flex-wrap gap-2" role="group" aria-label={c.filter} data-filters data-reveal style="--reveal-delay:160ms">
+      <button type="button" data-filter="all" aria-pressed="true" class="filter-btn">{t(lang, 'tag.all')} <span class="opacity-60">{projects.length}</span></button>
+      {used.map((tag) => (
+        <button type="button" data-filter={tag} aria-pressed="false" class="filter-btn">
+          {tag} <span class="opacity-60">{projects.filter((p) => p.data.tags.includes(tag)).length}</span>
+        </button>
+      ))}
+    </div>
+  </section>
+
+  <section class="container-x pb-24">
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-grid>
+      {projects.map((p, i) => <ProjectCard project={p} lang={lang} delay={(i % 3) * 80} />)}
+    </div>
+    <p data-empty class="hidden py-16 text-center text-muted">{c.empty}</p>
+
+    <div class="mt-20 flex flex-col items-start gap-4 rounded-3xl border border-line bg-elev p-8 sm:flex-row sm:items-center sm:justify-between sm:p-10" data-reveal>
+      <p class="font-serif text-3xl">{c.cta}</p>
+      <a href={localePath(lang, '/contact#book')} class="btn btn-primary">{t(lang, 'cta.book')}</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  @reference '../styles/global.css';
+  .filter-btn {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-line-strong px-4 py-1.5 text-sm text-muted transition-colors hover:text-fg;
+  }
+  .filter-btn[aria-pressed='true'] {
+    @apply border-accent-bg bg-accent-bg text-accent-ink;
+  }
+</style>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const cards = document.querySelectorAll<HTMLElement>('[data-grid] > [data-tags]');
+  const empty = document.querySelector<HTMLElement>('[data-empty]')!;
+
+  function apply(tag: string) {
+    let shown = 0;
+    cards.forEach((card) => {
+      const match = tag === 'all' || (card.dataset.tags ?? '').split(',').includes(tag);
+      card.hidden = !match;
+      if (match) { shown++; card.classList.add('is-in'); }
+    });
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === tag)));
+    empty.classList.toggle('hidden', shown > 0);
+    const url = new URL(location.href);
+    if (tag === 'all') url.searchParams.delete('tag'); else url.searchParams.set('tag', tag);
+    history.replaceState(null, '', url);
+  }
+
+  buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.filter!)));
+  const initial = new URL(location.href).searchParams.get('tag');
+  if (initial && [...buttons].some((b) => b.dataset.filter === initial)) apply(initial);
+</script>

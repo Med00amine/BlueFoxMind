@@ -1,0 +1,83 @@
+---
+import { CONTACT, FORM_ENDPOINT } from '@/config';
+import type { Lang } from '@/i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const hasEndpoint = /^https?:\/\//.test(FORM_ENDPOINT);
+const c = {
+  en: {
+    name: 'Name', email: 'Work email', company: 'Company (optional)', message: 'What would you like to build?',
+    placeholder: 'e.g. Our support team answers the same questions from 400 PDF manuals. We want an assistant that answers with the exact page…',
+    send: 'Send message', note: 'I reply within one business day. Your message is only used to answer you.',
+    noEndpoint: 'Sending opens your email app with the message ready.', sent: 'Thank you — your message was sent. I will reply within one business day.',
+    error: 'Something went wrong. Please email me directly at', subject: 'Project enquiry',
+  },
+  fr: {
+    name: 'Nom', email: 'E-mail professionnel', company: 'Entreprise (facultatif)', message: 'Que souhaitez-vous construire ?',
+    placeholder: 'Ex. : notre support répond aux mêmes questions à partir de 400 manuels PDF. Nous voulons un assistant qui répond avec la page exacte…',
+    send: 'Envoyer', note: 'Je réponds sous un jour ouvré. Votre message sert uniquement à vous répondre.',
+    noEndpoint: 'L’envoi ouvre votre messagerie avec le message prêt.', sent: 'Merci — votre message est envoyé. Je réponds sous un jour ouvré.',
+    error: 'Une erreur est survenue. Écrivez-moi directement à', subject: 'Demande de projet',
+  },
+}[lang];
+const field = 'mt-1.5 block w-full rounded-xl border border-line-strong bg-bg px-4 py-3 text-[0.95rem] text-fg placeholder:text-faint transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20';
+---
+<form
+  class="card space-y-5 p-6 sm:p-8"
+  method="POST"
+  action={hasEndpoint ? FORM_ENDPOINT : undefined}
+  data-contact-form
+  data-endpoint={hasEndpoint ? 'true' : 'false'}
+  data-email={CONTACT.email}
+  data-subject={c.subject}
+>
+  <div class="grid gap-5 sm:grid-cols-2">
+    <label class="block text-sm font-medium">{c.name}
+      <input class={field} type="text" name="name" autocomplete="name" required />
+    </label>
+    <label class="block text-sm font-medium">{c.email}
+      <input class={field} type="email" name="email" autocomplete="email" required />
+    </label>
+  </div>
+  <label class="block text-sm font-medium">{c.company}
+    <input class={field} type="text" name="company" autocomplete="organization" />
+  </label>
+  <label class="block text-sm font-medium">{c.message}
+    <textarea class={`${field} min-h-36 resize-y`} name="message" rows="5" required placeholder={c.placeholder}></textarea>
+  </label>
+  <!-- Honeypot for bots -->
+  <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+  <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <p class="text-xs text-muted">{c.note}{!hasEndpoint && <> {c.noEndpoint}</>}</p>
+    <button type="submit" class="btn btn-primary">{c.send}</button>
+  </div>
+  <p data-status class="hidden text-sm" role="status" aria-live="polite"
+     data-sent={c.sent} data-error={`${c.error} ${CONTACT.email}.`}></p>
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach((form) => {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      if (data.get('_gotcha')) return;
+      const status = form.querySelector<HTMLElement>('[data-status]')!;
+      if (form.dataset.endpoint !== 'true') {
+        const body = `${data.get('message')}\n\n— ${data.get('name')}${data.get('company') ? `, ${data.get('company')}` : ''}\n${data.get('email')}`;
+        window.location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(form.dataset.subject + ' — ' + data.get('name'))}&body=${encodeURIComponent(body)}`;
+        return;
+      }
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset();
+        status.textContent = status.dataset.sent!;
+        status.className = 'text-sm text-accent';
+      } catch {
+        status.textContent = status.dataset.error!;
+        status.className = 'text-sm text-red-600 dark:text-red-400';
+      }
+    });
+  });
+</script>

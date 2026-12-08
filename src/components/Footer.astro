@@ -1,0 +1,49 @@
+---
+import FoxMark from './FoxMark.astro';
+import { CONTACT, SITE } from '@/config';
+import { type Lang, localePath, t } from '@/i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const year = new Date().getFullYear();
+const links = [
+  { href: '/projects', label: t(lang, 'nav.work') },
+  { href: '/services', label: t(lang, 'nav.services') },
+  { href: '/research', label: t(lang, 'nav.research') },
+  { href: '/about', label: t(lang, 'nav.about') },
+  { href: '/contact', label: t(lang, 'nav.contact') },
+];
+---
+<footer class="border-t border-line mt-auto">
+  <div class="container-x grid gap-10 py-14 sm:grid-cols-[1.4fr_1fr_1fr]">
+    <div class="space-y-4">
+      <a href={localePath(lang, '/')} class="inline-flex items-center gap-2.5">
+        <FoxMark class="h-7 w-7" />
+        <span class="font-semibold tracking-tight">BlueFox<span class="text-muted font-medium"> Mind</span></span>
+      </a>
+      <p class="font-serif text-2xl leading-snug">{t(lang, 'footer.tagline')}</p>
+      <p class="text-sm text-muted max-w-sm">{t(lang, 'footer.based')}</p>
+    </div>
+
+    <nav aria-label="Footer">
+      <ul class="space-y-2.5 text-sm">
+        {links.map((l) => <li><a class="text-muted hover:text-fg transition-colors" href={localePath(lang, l.href)}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div>
+      <ul class="space-y-2.5 text-sm">
+        <li><a class="text-fg font-medium hover:text-accent transition-colors" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
+        <li><a class="text-muted hover:text-fg transition-colors" href={CONTACT.linkedin} rel="me noopener" target="_blank">LinkedIn ↗</a></li>
+        <li><a class="text-muted hover:text-fg transition-colors" href={CONTACT.github} rel="me noopener" target="_blank">GitHub ↗</a></li>
+        <li><a class="text-muted hover:text-fg transition-colors" href={CONTACT.whatsappLink} rel="noopener" target="_blank">WhatsApp ↗</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-line">
+    <div class="container-x flex flex-col gap-2 py-6 text-xs text-faint sm:flex-row sm:items-center sm:justify-between">
+      <p>© {year} {SITE.name} · {SITE.founder}. {t(lang, 'footer.rights')}</p>
+      <p>Built with Astro · Self-hosted on a home server via Cloudflare Tunnel</p>
+    </div>
+  </div>
+</footer>

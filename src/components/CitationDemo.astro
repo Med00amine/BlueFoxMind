@@ -1,0 +1,68 @@
+---
+import type { Lang } from '@/i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = {
+  en: {
+    label: 'Illustrative example',
+    q: 'What notice do we need to give to end a supplier contract?',
+    a1: '30 days’ written notice', a2: ', reduced to 7 days if the supplier commits a material breach',
+    a3: '. Notice must be sent to the address in Schedule 2', a4: '.',
+    sources: 'Sources',
+    s: [
+      ['Supplier_Framework_2025.pdf', 'p. 12 · §8.1'],
+      ['Supplier_Framework_2025.pdf', 'p. 13 · §8.4'],
+      ['Schedule_2_Contacts.docx', 'p. 2'],
+    ],
+    verified: '3 of 3 claims linked to a source',
+  },
+  fr: {
+    label: 'Exemple illustratif',
+    q: 'Quel préavis faut-il pour résilier un contrat fournisseur ?',
+    a1: 'Un préavis écrit de 30 jours', a2: ', réduit à 7 jours en cas de manquement grave du fournisseur',
+    a3: '. La notification est envoyée à l’adresse de l’annexe 2', a4: '.',
+    sources: 'Sources',
+    s: [
+      ['Contrat_cadre_fournisseurs_2025.pdf', 'p. 12 · §8.1'],
+      ['Contrat_cadre_fournisseurs_2025.pdf', 'p. 13 · §8.4'],
+      ['Annexe_2_Contacts.docx', 'p. 2'],
+    ],
+    verified: '3 affirmations sur 3 reliées à une source',
+  },
+}[lang];
+---
+<figure class="relative" aria-label={c.label}>
+  <div class="absolute -inset-6 -z-10 rounded-[2rem] bg-[radial-gradient(60%_60%_at_70%_30%,var(--accent-soft-line),transparent_70%)] opacity-70" aria-hidden="true"></div>
+  <div class="card overflow-hidden shadow-[0_30px_80px_-40px_rgb(13_19_34/0.45)]">
+    <div class="flex items-center justify-between border-b border-line px-5 py-3">
+      <div class="flex gap-1.5" aria-hidden="true">
+        <span class="h-2.5 w-2.5 rounded-full bg-line-strong"></span>
+        <span class="h-2.5 w-2.5 rounded-full bg-line-strong"></span>
+        <span class="h-2.5 w-2.5 rounded-full bg-line-strong"></span>
+      </div>
+      <span class="text-[0.7rem] uppercase tracking-[0.14em] text-faint">{c.label}</span>
+    </div>
+    <div class="space-y-4 p-5 sm:p-6">
+      <p class="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md bg-accent-bg px-4 py-2.5 text-sm text-accent-ink">{c.q}</p>
+      <p class="max-w-[95%] text-[0.95rem] leading-relaxed">
+        <strong class="font-semibold">{c.a1}</strong> <span class="cite">1</span>{c.a2} <span class="cite">2</span>{c.a3} <span class="cite">3</span>{c.a4}
+      </p>
+      <div class="rounded-xl border border-line bg-bg p-3">
+        <p class="mb-2 text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-muted">{c.sources}</p>
+        <ol class="space-y-1.5">
+          {c.s.map(([file, loc], i) => (
+            <li class="flex items-center gap-2.5 text-[0.8rem]">
+              <span class="cite">{i + 1}</span>
+              <span class="truncate font-medium">{file}</span>
+              <span class="ml-auto whitespace-nowrap text-muted">{loc}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <p class="flex items-center gap-2 text-xs text-muted">
+        <svg class="h-3.5 w-3.5 text-accent" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg>
+        {c.verified}
+      </p>
+    </div>
+  </div>
+</figure>

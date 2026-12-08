@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# TODO(amine): update if the domain changes.
+Sitemap: https://bluefoxmind.com/sitemap-index.xml

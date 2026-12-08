@@ -1,0 +1,71 @@
+---
+import { BOOKING_URL, CONTACT } from '@/config';
+import type { Lang } from '@/i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = {
+  en: {
+    title: 'Book a 30-minute call',
+    sub: 'Tell me about the problem. You leave with a clear next step — whether or not we work together.',
+    points: ['Your use case and data, in plain words', 'What is realistic, what is not, and why', 'A fixed-scope proposal within 48 hours if it is a fit'],
+    fallbackTitle: 'The calendar is coming soon',
+    fallbackText: 'Until then, email me with two or three times that suit you (any time zone) and I will send an invite.',
+    emailCta: 'Email to book',
+    whatsapp: 'WhatsApp',
+    iframeTitle: 'Booking calendar',
+    subject: 'Intro call',
+  },
+  fr: {
+    title: 'Réserver un appel de 30 minutes',
+    sub: 'Parlez-moi du problème. Vous repartez avec une prochaine étape claire — que nous travaillions ensemble ou non.',
+    points: ['Votre cas d’usage et vos données, en mots simples', 'Ce qui est réaliste, ce qui ne l’est pas, et pourquoi', 'Une proposition au périmètre fixe sous 48 heures si le projet s’y prête'],
+    fallbackTitle: 'Le calendrier arrive bientôt',
+    fallbackText: 'En attendant, écrivez-moi avec deux ou trois créneaux qui vous conviennent (tout fuseau horaire) et je vous envoie une invitation.',
+    emailCta: 'Réserver par e-mail',
+    whatsapp: 'WhatsApp',
+    iframeTitle: 'Calendrier de réservation',
+    subject: 'Appel de découverte',
+  },
+}[lang];
+const mailto = `mailto:${CONTACT.email}?subject=${encodeURIComponent(`${c.subject} — BlueFox Mind`)}`;
+---
+<div class="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+  <div data-reveal>
+    <p class="eyebrow">BlueFox Mind</p>
+    <h2 class="section-title mt-3">{c.title}</h2>
+    <p class="lead mt-4">{c.sub}</p>
+    <ul class="mt-8 space-y-3">
+      {c.points.map((p) => (
+        <li class="flex gap-3 text-[0.97rem]">
+          <svg class="mt-1 h-4 w-4 flex-none text-accent" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg>
+          <span>{p}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <div data-reveal style="--reveal-delay:120ms">
+    {BOOKING_URL ? (
+      <div class="card overflow-hidden">
+        <iframe
+          src={BOOKING_URL}
+          title={c.iframeTitle}
+          loading="lazy"
+          class="block h-[640px] w-full border-0 bg-elev"
+          referrerpolicy="strict-origin-when-cross-origin"
+        ></iframe>
+      </div>
+    ) : (
+      <div class="card p-8 sm:p-10">
+        <p class="text-lg font-semibold">{c.fallbackTitle}</p>
+        <p class="mt-2 text-muted">{c.fallbackText}</p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a class="btn btn-primary" href={mailto}>{c.emailCta}</a>
+          <a class="btn btn-ghost" href={CONTACT.whatsappLink} target="_blank" rel="noopener">{c.whatsapp} ↗</a>
+        </div>
+        <p class="mt-6 text-sm text-muted"><a class="link" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></p>
+      </div>
+    )}
+  </div>
+</div>

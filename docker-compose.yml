@@ -1,0 +1,40 @@
+# BlueFox Mind — production on the home server.
+#   cp .env.example .env   # paste the Cloudflare Tunnel token
+#   docker compose up -d --build
+#
+# No port is published to the host or the router: Cloudflare reaches the site through the
+# outbound tunnel opened by the `cloudflared` container.
+services:
+  web:
+    build: .
+    image: bluefoxmind/web:latest
+    container_name: bluefox-web
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx
+      - /var/run
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    # Optional: uncomment to check the site from the server itself at http://127.0.0.1:8080
+    # ports:
+    #   - "127.0.0.1:8080:80"
+    networks: [web]
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: bluefox-tunnel
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      - TUNNEL_TOKEN=${TUNNEL_TOKEN:?Set TUNNEL_TOKEN in .env}
+    security_opt:
+      - no-new-privileges:true
+    depends_on:
+      web:
+        condition: service_healthy
+    networks: [web]
+
+networks:
+  web:
