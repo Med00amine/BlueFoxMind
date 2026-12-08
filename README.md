@@ -92,30 +92,57 @@ Set `draft: true` to keep a project out of the production build while you write 
 
 ## Deploy on the home server
 
-One-time setup on the Ubuntu server:
+The live site runs on the home server (Ubuntu, behind 5G CGNAT, reached over Tailscale). No router port is
+open: Cloudflare reaches the site through an **outbound** tunnel.
 
-1. Install Docker and the compose plugin.
-2. In **Cloudflare Zero Trust → Networks → Tunnels**, create a tunnel (type *cloudflared*) and copy its token.
-3. Add a **Public hostname** to the tunnel: `bluefoxmind.com` → Service **HTTP** → `web:80`
-   (and `www.bluefoxmind.com` → same, or a redirect rule to the apex).
-4. Clone the repo and start it:
+### Current setup: tunnel on the host
 
-   ```bash
-   git clone https://github.com/Med00amine/BlueFoxMind.git && cd BlueFoxMind
-   cp .env.example .env        # paste TUNNEL_TOKEN=…
-   docker compose up -d --build
-   ```
+`cloudflared` already runs on the host as a systemd service (locally-managed, `/etc/cloudflared/config.yml`)
+and routes `bluefoxmind.com → http://localhost:8080`. The compose stack only has to publish the site on the
+loopback port 8080, and the bundled `cloudflared` container stays off.
 
-Update after a change:
+One-time setup on the server:
 
 ```bash
-git pull && docker compose up -d --build
+cd ~ && git clone https://github.com/Med00amine/BlueFoxMind.git && cd BlueFoxMind
+echo "TUNNEL_TOKEN=unused-host-tunnel" > .env     # compose requires the variable; the host tunnel ignores it
+cat > docker-compose.override.yml <<'YAML'
+services:
+  web:
+    ports: ["127.0.0.1:8080:80"]     # loopback only: reachable by the host tunnel, not from the network
+  cloudflared:
+    profiles: ["token-tunnel"]       # never started unless that profile is asked for
+YAML
+docker compose up -d --build
 ```
 
-Nothing is published on the host or the router: `cloudflared` opens an **outbound** connection to Cloudflare,
-which works behind CGNAT. To check the site from the server itself, uncomment the `127.0.0.1:8080:80` port in
-`docker-compose.yml`. The `web` container runs read-only with a health check (`/healthz`); the tunnel starts
-only once the site is healthy.
+`.env` and `docker-compose.override.yml` stay on the server and are not committed.
+
+Update after a change (run on the server):
+
+```bash
+cd ~/BlueFoxMind && git pull && docker compose up -d --build
+```
+
+Check it:
+
+```bash
+docker compose ps                          # web should be "healthy"
+curl -s http://127.0.0.1:8080/healthz      # ok
+curl -sI http://127.0.0.1:8080/ | head -1  # HTTP/1.1 200 OK
+```
+
+The `web` container runs read-only, with a health check on `/healthz`.
+
+### Alternative: tunnel in Docker (token)
+
+On a server without a host tunnel, let compose run `cloudflared` itself:
+
+1. In **Cloudflare Zero Trust → Networks → Tunnels**, create a tunnel (type *cloudflared*) and copy its token.
+2. Add a **Public hostname**: `bluefoxmind.com` → Service **HTTP** → `web:80`
+   (and `www.bluefoxmind.com` → same, or a redirect rule to the apex).
+3. `cp .env.example .env`, paste `TUNNEL_TOKEN=…`, then `docker compose up -d --build`
+   (no override file needed). The tunnel starts only once the site is healthy.
 
 ### Backup mirror on Cloudflare Pages (optional)
 

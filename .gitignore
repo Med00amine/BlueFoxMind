@@ -22,3 +22,6 @@ Thumbs.db
 !.vscode/extensions.json
 .idea/
 .claude/settings.local.json
+
+# Server-only compose override (host tunnel port)
+docker-compose.override.yml
