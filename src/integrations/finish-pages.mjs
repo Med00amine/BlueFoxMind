@@ -11,6 +11,8 @@ import { fileURLToPath } from 'node:url';
  *    or the sign lands alone on the next line. The texts in the repo keep ordinary spaces (easy to type and to
  *    edit); they are swapped here, in visible text and in the attributes that visitors see or hear, never in
  *    scripts, styles or addresses.
+ * 3. Cloudflare replaces email addresses with a script that reveals them. Without that script a visitor would read
+ *    "[email protected]" and the link would lead to an error page. Its own marks around each email link prevent this.
  */
 const NB = '\u00a0';
 const PARTS = /(<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<pre[\s\S]*?<\/pre>|<code[\s\S]*?<\/code>|<!--[\s\S]*?-->|<[^>]+>)/;
@@ -35,6 +37,9 @@ export const frenchPage = (html) => html
   })
   .join('');
 
+/** @param {string} html */
+export const openEmail = (html) => html.replace(/<a\b[^>]*\bhref="mailto:[^>]*>[\s\S]*?<\/a>/g, '<!--email_off-->$&<!--/email_off-->');
+
 /** @param {string} dir @returns {Promise<string[]>} */
 async function pages(dir) {
   const entries = await readdir(dir, { withFileTypes: true });
@@ -54,7 +59,7 @@ export default function finishPages() {
         await Promise.all(files.map(async (f) => {
           let html = withoutNotes(await readFile(f, 'utf8'));
           if (relative(root, f).startsWith(`fr${sep}`)) { html = frenchPage(html); french++; }
-          await writeFile(f, html);
+          await writeFile(f, openEmail(html));
         }));
         logger.info(`${files.length} pages without notes, ${french} with French spacing`);
       },

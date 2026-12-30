@@ -72,7 +72,7 @@ once.
 - Text contrast of 4.5 to 1 or better, in light and in dark.
 - Keyboard only: every control can be reached, and the focus is visible.
 - 320 px wide, and in French, which is longer.
-- JavaScript off: everything can still be read (`.needs-js` hides what cannot work).
+- JavaScript off: everything can still be read (`.needs-js` hides what cannot work), the email address included.
 
 ## The research behind it
 
