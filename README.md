@@ -4,7 +4,7 @@ The website of **BlueFox Mind**, an AI company in Tunis founded by Amine Bouzoff
 *AI that works, and proves it.*
 
 Static site built with **Astro + Tailwind CSS + TypeScript**, in **English** (`/`) and **French** (`/fr/`),
-with dark/light mode, no client framework, and 1 to 7 KB of JavaScript in a page.
+with dark/light mode, no client framework, and 3 to 10 KB of JavaScript in a page.
 It is served by **nginx** in Docker on a home server and published through a **Cloudflare Tunnel**.
 
 ---
