@@ -1,0 +1,374 @@
+---
+/**
+ * "Right or wrong?": three real AI mistakes the visitor can try to catch, one at a time.
+ *
+ * 1. Read    A real court case: Moffatt v. Air Canada, 2024 BCCRT 149 (the chatbot's answer is shortened, not quoted).
+ * 2. Listen  A real misreading measured in the Soni2 tests: "2,5 metros" narrated as "veinticinco metros"
+ *            (github.com/Med00amine/Soni2, docs/pipeline-and-output.md, 2b). The visitor's own device repeats it.
+ * 3. Look    Two EuroSAT test pictures with TerraLens's real answers: river 99.6 % (right), highway 100 % (wrong, and
+ *            shown in the project's own figure of its most confident mistakes).
+ *
+ * Without JavaScript the three cases and their answers are simply all visible.
+ */
+import { Image } from 'astro:assets';
+import island from '@/assets/cases/satellite-island.png';
+import river from '@/assets/cases/satellite-river.png';
+import Icon from './Icon.astro';
+import { localePath, t, type Lang } from '@/i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const RULING = 'https://businesslawtoday.org/2024/02/bc-tribunal-confirms-companies-remain-liable-for-information-provided-by-ai-chatbot/';
+
+const c = {
+  en: {
+    title: 'AI sounds just as sure when it is wrong.',
+    lead: 'Here are three real cases. Can you tell?',
+    steps: { read: 'Read', listen: 'Listen', look: 'Look' },
+    caught: 'caught', missed: 'missed', wrongTag: 'Wrong', rightTag: 'Right',
+    does: 'What we do about it',
+    next: 'Next case', finish: 'See how you did',
+    read: {
+      h: 'A chatbot answers a customer',
+      intro: 'After a death in the family, a passenger asks an airline’s chatbot about its reduced fare. The answer, in short:',
+      bubble: 'You can travel now and ask for the reduced fare afterwards, within 90 days.',
+      q: 'Would you trust this answer?', yes: 'Yes, I would', no: 'No, I would check',
+      won: 'Good call. This answer was wrong.', lost: 'This answer was wrong. It sounded fine, though.',
+      truth: ['The airline’s own website said that ', 'the reduced fare cannot be claimed after the trip', '. The passenger had already paid full price and flown. In 2024 a Canadian tribunal ordered the airline to pay 812 Canadian dollars.'],
+      source: 'Read about the ruling',
+      do: 'Our assistants show the page behind every answer, so a mistake like this is seen before it costs you.', see: 'See MedStudy AI',
+    },
+    listen: {
+      h: 'A voice reads a book',
+      intro: 'A computer voice reads this line to someone who cannot see the page.',
+      page: ['The water here is ', '2.5 metres', ' deep.'], said: ['The water here is ', 'twenty-five metres', ' deep.'],
+      play: 'Play the voice', playing: 'Reading…', noSound: 'No sound? Read what it says', saidLabel: 'The voice says', pageLabel: 'The page says',
+      q: 'Did it read the line correctly?', yes: 'Yes', no: 'No',
+      won: 'Well caught. It said twenty-five, not two and a half.', lost: 'It said twenty-five, not two and a half.',
+      truth: ['This is a real mistake from our tests in Spanish: “2,5 metros” came out as “veinticinco metros”. ', 'Someone who cannot see the page has no way to notice', '. (What you heard was your own device, repeating it.)'],
+      do: 'A second system listens to every passage and compares it with the book. It caught this one. Numbers like this are now written out in words before the voice reads them.', see: 'See the audiobooks',
+    },
+    look: {
+      h: 'A tool looks at the ground from space',
+      intro: 'Our own mapping tool names what it sees in satellite pictures. One of these two answers is wrong.',
+      q: 'Which one?',
+      a: { name: '“A river.”', sure: '99.6% sure', alt: 'Satellite picture: a green-blue band of water beside a strip of bare ground, with darker water on the other side.' },
+      b: { name: '“A highway.”', sure: '100% sure', alt: 'Satellite picture: a wide dark band curving between fields and buildings, crossed by a narrow road.' },
+      won: 'Yes, that one. It was also the one the AI was most sure about.', lost: 'It was the other one: the one the AI was most sure about.',
+      truth: ['The second picture shows ', 'a river with a bridge across it', '. Our tool called it a highway, without a trace of doubt.'],
+      do: 'We test on pictures the AI has never seen, count every mistake and publish the worst ones, this one included. It got 3,986 of 4,050 right.', see: 'See TerraLens',
+      credit: 'Pictures: EuroSAT, Copernicus Sentinel-2. Each shows 640 metres of ground.',
+    },
+    end: {
+      score: ['You caught ', ' of 3.'],
+      h: 'All three sounded fine.',
+      p: 'That is the problem, and it is our job. Everything we build checks its own work and shows you the proof, so you do not have to guess.',
+      build: 'See what we build', again: 'Start again',
+    },
+  },
+  fr: {
+    title: 'Une IA a l’air tout aussi sûre d’elle quand elle se trompe.',
+    lead: 'Voici trois cas réels. À vous de juger.',
+    steps: { read: 'Lire', listen: 'Écouter', look: 'Regarder' },
+    caught: 'repéré', missed: 'manqué', wrongTag: 'Faux', rightTag: 'Juste',
+    does: 'Ce que nous faisons',
+    next: 'Cas suivant', finish: 'Voir le résultat',
+    read: {
+      h: 'Un chatbot répond à un client',
+      intro: 'Après un décès dans sa famille, un passager interroge le chatbot d’une compagnie aérienne sur le tarif réduit. La réponse, en résumé :',
+      bubble: 'Vous pouvez voyager maintenant et demander le tarif réduit ensuite, dans les 90 jours.',
+      q: 'Lui feriez-vous confiance ?', yes: 'Oui', no: 'Non, je vérifierais',
+      won: 'Bien vu. Cette réponse était fausse.', lost: 'Cette réponse était fausse. Elle sonnait juste, pourtant.',
+      truth: ['Le site de la compagnie disait que ', 'le tarif réduit ne peut pas être demandé après le voyage', '. Le passager avait déjà payé le plein tarif et voyagé. En 2024, un tribunal canadien a condamné la compagnie à lui verser 812 dollars canadiens.'],
+      source: 'Lire à propos de la décision (en anglais)',
+      do: 'Nos assistants montrent la page d’où vient chaque réponse : une erreur comme celle-ci se voit avant de vous coûter cher.', see: 'Voir MedStudy AI',
+    },
+    listen: {
+      h: 'Une voix lit un livre',
+      intro: 'Une voix de synthèse lit cette ligne à une personne qui ne voit pas la page.',
+      page: ['L’eau fait ici ', '2,5 mètres', ' de profondeur.'], said: ['L’eau fait ici ', 'vingt-cinq mètres', ' de profondeur.'],
+      play: 'Écouter la voix', playing: 'Lecture…', noSound: 'Pas de son ? Lire ce qu’elle dit', saidLabel: 'La voix dit', pageLabel: 'La page dit',
+      q: 'A-t-elle bien lu la ligne ?', yes: 'Oui', no: 'Non',
+      won: 'Bien vu. Elle a dit vingt-cinq, pas deux et demi.', lost: 'Elle a dit vingt-cinq, pas deux et demi.',
+      truth: ['C’est une vraie erreur, relevée pendant nos essais en espagnol : « 2,5 metros » est devenu « veinticinco metros ». ', 'Une personne qui ne voit pas la page ne peut pas s’en apercevoir', '. (Vous avez entendu la voix de votre propre appareil, qui la répète.)'],
+      do: 'Un second système écoute chaque passage et le compare au livre. Il a repéré cette erreur. Depuis, ces nombres sont écrits en toutes lettres avant la lecture.', see: 'Voir les livres audio',
+    },
+    look: {
+      h: 'Un outil regarde la Terre depuis l’espace',
+      intro: 'Notre propre outil de cartographie nomme ce qu’il voit sur des images satellite. L’une de ces deux réponses est fausse.',
+      q: 'Laquelle ?',
+      a: { name: '« Une rivière. »', sure: 'sûr à 99,6 %', alt: 'Image satellite : une bande d’eau bleu-vert le long d’une bande de terre nue, avec de l’eau plus sombre de l’autre côté.' },
+      b: { name: '« Une autoroute. »', sure: 'sûr à 100 %', alt: 'Image satellite : une large bande sombre et courbe entre des champs et des bâtiments, traversée par une route étroite.' },
+      won: 'Exact. Et c’est celle dont l’IA était la plus sûre.', lost: 'C’était l’autre : celle dont l’IA était la plus sûre.',
+      truth: ['La seconde image montre ', 'une rivière traversée par un pont', '. Notre outil a répondu « autoroute », sans le moindre doute.'],
+      do: 'Nous testons sur des images que l’IA n’a jamais vues, nous comptons chaque erreur et nous publions les pires, celle-ci comprise. Sur 4 050 images, 3 986 réponses étaient justes.', see: 'Voir TerraLens',
+      credit: 'Images : EuroSAT, Copernicus Sentinel-2. Chacune montre 640 mètres de terrain.',
+    },
+    end: {
+      score: ['Vous en avez repéré ', ' sur 3.'],
+      h: 'Les trois réponses semblaient correctes.',
+      p: 'C’est tout le problème, et c’est notre métier. Tout ce que nous construisons vérifie son propre travail et vous en montre la preuve. Vous n’avez pas à deviner.',
+      build: 'Voir nos services', again: 'Recommencer',
+    },
+  },
+}[lang];
+
+const order = ['read', 'listen', 'look'] as const;
+const slugs = { read: 'medstudy-ai', listen: 'accessible-audiobooks', look: 'terralens' } as const;
+---
+<section class="room" aria-labelledby="cases-title" data-cases>
+  <div class="container-x grid gap-9 py-16 sm:py-22 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+    <div class="min-w-0 lg:pt-6">
+      <h2 id="cases-title" class="section-title">{c.title}</h2>
+      <p class="mt-4 text-[1.2rem] text-white/85">{c.lead}</p>
+      <ol class="steps mt-7 flex gap-2 lg:mt-12 lg:flex-col lg:gap-1" data-steps>
+        {order.map((k) => (
+          <li class="step" data-for={k}>
+            <Icon name={k} class="mb-1 h-6 w-6 flex-none sm:mb-0" />
+            <span class="font-semibold">{c.steps[k]}</span>
+            <span class="result" data-result data-caught={c.caught} data-missed={c.missed}></span>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <div class="paper min-w-0" data-paper>
+      {order.map((k, i) => (
+        <article class="case" data-case={k} data-current={i === 0 ? '' : undefined}>
+          <h3 class="text-[1.45rem] leading-tight font-bold sm:text-[1.7rem]" tabindex="-1" data-heading>{c[k].h}</h3>
+          <p class="mt-3 text-muted">{c[k].intro}</p>
+
+          {k === 'read' && (
+            <p class="bubble">
+              {c.read.bubble}
+              <span class="tag bad"><Icon name="cross" class="h-4 w-4" />{c.wrongTag}</span>
+            </p>
+          )}
+
+          {k === 'listen' && (
+            <div class="mt-6">
+              <div class="page">
+                <p class="label">{c.listen.pageLabel}</p>
+                <p class="line">{c.listen.page[0]}<strong>{c.listen.page[1]}</strong>{c.listen.page[2]}</p>
+              </div>
+              <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2" data-voice data-lang={lang} data-say={c.listen.said.join('')}>
+                <button type="button" class="btn btn-primary needs-js" data-play data-idle={c.listen.play} data-busy={c.listen.playing}><Icon name="play" class="h-4 w-4" /><span data-play-text>{c.listen.play}</span></button>
+                <button type="button" class="link needs-js min-h-11 text-[1rem]" data-transcript-toggle aria-expanded="false" aria-controls="voice-transcript">{c.listen.noSound}</button>
+              </div>
+              <div class="page said" id="voice-transcript" data-transcript>
+                <p class="label">{c.listen.saidLabel}</p>
+                <p class="line">{c.listen.said[0]}<strong class="misread">{c.listen.said[1]}</strong>{c.listen.said[2]}</p>
+              </div>
+            </div>
+          )}
+
+          <p class:list={['question', k !== 'look' && 'needs-js']}>{c[k].q}</p>
+
+          {k === 'look' ? (
+            <div class="grid grid-cols-2 gap-3 sm:gap-5">
+              {([['a', island], ['b', river]] as const).map(([id, img]) => (
+                <button type="button" class="picture" data-answer data-right={id === 'b' ? '' : undefined}>
+                  <Image src={img} alt={c.look[id].alt} widths={[320, 560]} sizes="(min-width: 1024px) 270px, 44vw" class="aspect-square w-full object-cover" />
+                  <span class="block px-3 py-2.5 text-left leading-snug"><strong class="block">{c.look[id].name}</strong><span class="text-muted">{c.look[id].sure}</span></span>
+                  <span class:list={['tag', id === 'b' ? 'bad' : 'good']}><Icon name={id === 'b' ? 'cross' : 'check'} class="h-4 w-4" />{id === 'b' ? c.wrongTag : c.rightTag}</span>
+                </button>
+              ))}
+            </div>
+          ) : (
+            <div class="choices needs-js flex flex-wrap gap-3">
+              <button type="button" class="btn btn-ghost btn-lg" data-answer>{c[k].yes}</button>
+              <button type="button" class="btn btn-ghost btn-lg" data-answer data-right>{c[k].no}</button>
+            </div>
+          )}
+          {k === 'look' && <p class="mt-2.5 text-[0.9rem] text-faint">{c.look.credit}</p>}
+
+          <div class="reveal">
+            <p class="verdict" tabindex="-1" data-verdict data-won={c[k].won} data-lost={c[k].lost}>{k === 'look' ? c[k].won : c[k].lost}</p>
+            <p class="mt-2">{c[k].truth[0]}<mark class="marker">{c[k].truth[1]}</mark>{c[k].truth[2]}{k === 'read' && <> <a class="link" href={RULING} target="_blank" rel="noopener">{c.read.source}</a></>}</p>
+            <div class="does">
+              <p class="font-bold">{c.does}</p>
+              <p class="mt-1">{c[k].do} <a class="link font-semibold" href={localePath(lang, `/projects/${slugs[k]}`)}>{c[k].see}</a></p>
+            </div>
+            <button type="button" class="btn btn-primary btn-lg needs-js mt-6" data-next>{i < 2 ? c.next : c.finish}<Icon name="next" class="h-5 w-5" /></button>
+          </div>
+        </article>
+      ))}
+
+      <article class="case" data-case="end">
+        <p class="display needs-js text-[2.6rem] text-accent sm:text-[3.4rem]" tabindex="-1" data-heading>{c.end.score[0]}<span data-score>0</span>{c.end.score[1]}</p>
+        <h3 class="mt-4 text-[1.45rem] font-bold sm:text-[1.7rem]">{c.end.h}</h3>
+        <p class="mt-3 max-w-[52ch] text-[1.12rem] leading-relaxed text-muted">{c.end.p}</p>
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <a href={localePath(lang, '/contact#book')} class="btn btn-primary btn-lg">{t(lang, 'cta.book')}</a>
+          <a href="#build" class="btn btn-ghost btn-lg">{c.end.build}</a>
+          <button type="button" class="link needs-js min-h-11 px-2" data-again>{c.end.again}</button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  @reference '../styles/global.css';
+
+  .paper { @apply rounded-[1.5rem] bg-elev p-6 text-fg sm:p-10; }
+
+  .step { @apply flex min-h-12 flex-1 flex-col items-center rounded-xl px-1 py-2.5 leading-tight text-white/75 transition-colors duration-200 sm:flex-row sm:gap-2.5 sm:px-4 lg:flex-none; }
+  .step[data-now] { @apply bg-white/14 text-white; }
+  .step[data-done] { @apply text-white; }
+  .result { @apply text-[0.95rem] text-white/85 empty:hidden sm:ml-auto; }
+
+  .bubble {
+    @apply relative mt-6 w-fit max-w-[34ch] rounded-2xl rounded-bl-md bg-accent-soft px-5 py-4 text-[1.18rem] leading-snug;
+  }
+  .page { @apply rounded-xl border border-line bg-bg px-5 py-4; }
+  .said { @apply mt-4; }
+  .line { @apply mt-0.5 text-[1.3rem] leading-snug sm:text-[1.45rem]; }
+  .question { @apply mt-7 mb-3.5 text-[1.18rem] font-bold; }
+
+  .picture {
+    @apply relative overflow-hidden rounded-2xl border-2 border-line bg-elev transition-[border-color,transform] duration-150;
+  }
+  .picture:not(:disabled):hover { @apply border-accent; }
+  .picture:not(:disabled):active { transform: scale(0.985); }
+
+  /* "Wrong" and "Right" labels: word and icon, never colour alone. */
+  .tag { @apply absolute -top-3.5 right-3 inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[0.95rem] leading-none font-bold; }
+  .picture .tag { @apply top-3 right-3; }
+  .bad { @apply bg-bad text-white; }
+  .good { @apply bg-good text-white; }
+  :global(.dark) .bad, :global(.dark) .good { @apply text-[#0a1028]; }
+
+  .verdict { @apply text-[1.3rem] leading-snug font-bold; }
+  .reveal { @apply mt-7; }
+  .does { @apply mt-5 rounded-xl bg-accent-soft px-5 py-4; }
+
+  /* With JavaScript: one case at a time, and answers stay hidden until the visitor has chosen. */
+  :global(html:not(.js)) .case + .case { @apply mt-10 border-t border-line pt-10; }
+  :global(html:not(.js)) .picture { pointer-events: none; }
+  :global(.js) .case { display: none; }
+  :global(.js) .case[data-current] { display: block; }
+  :global(.js) .case:not([data-answered]) .reveal,
+  :global(.js) .case:not([data-answered]) .tag,
+  :global(.js) .said:not([data-open]) { display: none; }
+  .case[data-answered] .choices { display: none; }
+  .case[data-answered] .question { display: none; }
+  .case[data-case='look'][data-answered] .question { display: block; }
+  .case[data-answered] .misread {
+    @apply text-bad; text-decoration: underline wavy; text-decoration-thickness: 2px; text-underline-offset: 6px;
+  }
+  .picture[data-chosen] { @apply border-accent; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .case[data-answered] .reveal { animation: rise 0.38s var(--ease-out-soft) both; }
+    :global(.js) .case[data-answered] .marker { animation: marker-sweep 0.85s 0.3s cubic-bezier(0.4, 0, 0.2, 1) backwards; }
+    :global(.js) .case[data-answered] .tag { animation: stamp 0.26s var(--ease-out-soft) both; }
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+  @keyframes stamp { from { opacity: 0; transform: scale(1.35); } }
+</style>
+
+<script>
+  /** Say a sentence with the device's own voice. Resolves to false when that is not possible. */
+  function say(text: string, lang: string): Promise<boolean> {
+    return new Promise((done) => {
+      const synth = window.speechSynthesis;
+      if (!synth || typeof SpeechSynthesisUtterance === 'undefined') return done(false);
+      const voices = synth.getVoices();
+      const mine = voices.filter((v) => v.lang.toLowerCase().startsWith(lang));
+      if (voices.length && !mine.length) return done(false);
+      synth.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = lang === 'fr' ? 'fr-FR' : 'en-GB';
+      const voice = mine.find((v) => v.localService) ?? mine[0];
+      if (voice) u.voice = voice;
+      u.rate = 0.92;
+      // Some browsers accept the call and stay silent: they "end" at once, or never start.
+      const asked = performance.now();
+      const spoke = () => performance.now() - asked > 900;
+      let started = false;
+      u.onstart = () => { started = true; };
+      u.onend = () => done(spoke());
+      u.onerror = () => done(false);
+      synth.speak(u);
+      setTimeout(() => { if (!started && !synth.speaking) { synth.cancel(); done(false); } }, 2600);
+      setTimeout(() => done(started), 9000);
+    });
+  }
+  window.speechSynthesis?.getVoices();
+
+  document.querySelectorAll<HTMLElement>('[data-cases]').forEach((root) => {
+    const cases = [...root.querySelectorAll<HTMLElement>('[data-case]')];
+    const steps = [...root.querySelectorAll<HTMLElement>('[data-steps] > [data-for]')];
+    const paper = root.querySelector<HTMLElement>('[data-paper]')!;
+    const score = root.querySelector<HTMLElement>('[data-score]')!;
+    let caught = 0;
+
+    const markStep = (key?: string) => steps.forEach((s) => {
+      const now = s.dataset.for === key;
+      s.toggleAttribute('data-now', now);
+      if (now) s.setAttribute('aria-current', 'step'); else s.removeAttribute('aria-current');
+    });
+    const show = (i: number, move = true) => {
+      window.speechSynthesis?.cancel();
+      cases.forEach((el, j) => el.toggleAttribute('data-current', i === j));
+      markStep(cases[i].dataset.case);
+      if (!move) return;
+      cases[i].querySelector<HTMLElement>('[data-heading]')?.focus({ preventScroll: true });
+      if (paper.getBoundingClientRect().top < 72) paper.scrollIntoView({ block: 'start' });
+    };
+
+    cases.forEach((el, i) => {
+      const answers = [...el.querySelectorAll<HTMLButtonElement>('[data-answer]')];
+      answers.forEach((b) => b.addEventListener('click', () => {
+        if (el.hasAttribute('data-answered')) return;
+        const won = b.hasAttribute('data-right');
+        if (won) caught++;
+        window.speechSynthesis?.cancel();
+        b.setAttribute('data-chosen', '');
+        answers.forEach((x) => (x.disabled = true));
+        el.setAttribute('data-answered', won ? 'won' : 'lost');
+        el.querySelector('[data-transcript]')?.setAttribute('data-open', '');
+        const verdict = el.querySelector<HTMLElement>('[data-verdict]')!;
+        verdict.textContent = (won ? verdict.dataset.won : verdict.dataset.lost)!;
+        verdict.focus({ preventScroll: true });
+        const step = steps[i], result = step.querySelector<HTMLElement>('[data-result]')!;
+        step.setAttribute('data-done', '');
+        result.textContent = (won ? result.dataset.caught : result.dataset.missed)!;
+        score.textContent = String(caught);
+      }));
+      el.querySelector('[data-next]')?.addEventListener('click', () => show(i + 1));
+    });
+
+    root.querySelector('[data-again]')!.addEventListener('click', () => {
+      caught = 0;
+      cases.forEach((el) => {
+        el.removeAttribute('data-answered');
+        el.querySelectorAll<HTMLButtonElement>('[data-answer]').forEach((b) => { b.disabled = false; b.removeAttribute('data-chosen'); });
+        el.querySelector('[data-transcript]')?.removeAttribute('data-open');
+      });
+      steps.forEach((s) => { s.removeAttribute('data-done'); s.querySelector('[data-result]')!.textContent = ''; });
+      show(0);
+    });
+
+    // The voice, with the written version always one press away.
+    const voice = root.querySelector<HTMLElement>('[data-voice]')!;
+    const play = voice.querySelector<HTMLButtonElement>('[data-play]')!;
+    const label = voice.querySelector<HTMLElement>('[data-play-text]')!;
+    const toggle = voice.querySelector<HTMLButtonElement>('[data-transcript-toggle]')!;
+    const transcript = root.querySelector<HTMLElement>('[data-transcript]')!;
+    const open = (on: boolean) => { transcript.toggleAttribute('data-open', on); toggle.setAttribute('aria-expanded', String(on)); };
+    toggle.addEventListener('click', () => open(!transcript.hasAttribute('data-open')));
+    let turn = 0;
+    play.addEventListener('click', async () => {
+      const mine = ++turn;
+      label.textContent = play.dataset.busy!;
+      const heard = await say(voice.dataset.say!, voice.dataset.lang!);
+      if (mine !== turn) return; // pressed again meanwhile
+      label.textContent = play.dataset.idle!;
+      if (!heard) open(true);
+    });
+
+    show(0, false);
+  });
+</script>

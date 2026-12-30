@@ -2,13 +2,15 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import HeroShowcase from '@/components/HeroShowcase.astro';
-import ProjectCover from '@/components/ProjectCover.astro';
+import Cases from '@/components/Cases.astro';
+import CompareSlider from '@/components/CompareSlider.astro';
+import CountGrid from '@/components/CountGrid.astro';
 import ServiceIcon from '@/components/ServiceIcon.astro';
 import BookCall from '@/components/BookCall.astro';
-import FoxMark from '@/components/FoxMark.astro';
+import Icon from '@/components/Icon.astro';
 import { getProjects } from '@/lib/projects';
 import { getServices } from '@/data/services';
-import { HAS_FOUNDER_PHOTO } from '@/config';
+import founderPhoto from '@/assets/founder.jpg';
 import { type Lang, localePath, t } from '@/i18n/ui';
 
 interface Props { lang: Lang }
@@ -16,272 +18,225 @@ const { lang } = Astro.props;
 
 const projects = await getProjects(lang);
 const featured = projects.filter((p) => p.data.featured).slice(0, 3);
-const { core } = getServices(lang);
-
-const founderPhotos = import.meta.glob<{ default: ImageMetadata }>('/src/assets/founder.{jpg,jpeg,png,webp}', { eager: true });
-const founderPhoto = HAS_FOUNDER_PHOTO ? Object.values(founderPhotos)[0]?.default : undefined;
+const { core, workshop } = getServices(lang);
 
 const c = {
   en: {
-    metaTitle: undefined,
-    description: 'BlueFox Mind designs, builds and runs AI systems that prove they work: verified DAISY audiobooks in production for ONCE in Spain, document assistants that cite the exact page, and ML models in production. Founder-led studio working with Europe and the USA.',
-    eyebrow: 'Founder-led AI studio · Europe & USA',
-    h1a: 'AI that works,',
-    h1b: 'and proves it.',
-    offer: 'BlueFox Mind designs, builds and runs AI systems for companies, and each one ships with its proof: every sentence of an audiobook checked, every answer linked to its source, every model measured on your real data.',
-    trust: ['In production in Spain, for ONCE', 'Runs on your servers or your cloud', 'A proof report with every delivery'],
-    // TODO(amine): confirm the proof sprint offer (length, price or free, what is delivered) before going live.
-    sprint: 'Not ready to commit? Start with a two-week proof sprint on your own data.',
-    sprintCta: 'Ask for one',
-    proofTitle: 'Measured on real projects',
-    proof: [
-      { v: '61 / 61', l: 'narrated segments verified by speech recognition, WER 0.26 %', s: 'Soni2 × ONCE' },
-      { v: '35,443', l: 'passages searched in ~30 ms, each answer cited to the page', s: 'MedStudy AI' },
-      { v: '98.4 %', l: 'accuracy, validated on real satellite scenes, not just a benchmark', s: 'TerraLens' },
-      { v: 'Published', l: 'research on models that stay reliable when data is missing', s: 'AIDIST 2026' },
+    description: 'AI tools for companies: assistants that answer from your documents, voices that read whole books, useful predictions. Each comes with a report of our checks.',
+    h1: 'AI that works, and proves it.',
+    offer: 'We build AI tools for companies: assistants that answer from your own documents, voices that read whole books aloud, warnings before a customer leaves. Each one comes with a report of what we checked.',
+    trust: 'Our audiobooks are made with a Spanish studio for ONCE, Spain’s national organisation of blind people.',
+    countTitle: 'We count the mistakes too.',
+    countLead: 'Each square is one test.',
+    legend: ['right', 'needed a second look', 'wrong'],
+    counts: [
+      { v: '660 of 660', l: 'passages of a full audiobook match the text. The system was unsure about one, so a person listened to it.', s: 'Soni2 × ONCE', slug: 'accessible-audiobooks', total: 660, cols: 60, second: 1, wrong: 0, alt: '660 squares: 659 right, 1 that a person listened to, none wrong.' },
+      { v: '3,986 of 4,050', l: 'satellite pictures named correctly, none of them seen before. The last line shows the 64 mistakes.', s: 'TerraLens', slug: 'terralens', total: 4050, cols: 90, second: 0, wrong: 64, alt: '4,050 squares: 3,986 right and 64 wrong.' },
+      { v: '23 of 26', l: 'student questions where the right lecture came up first. Twice it was a little lower in the list. Once it was missed.', s: 'MedStudy AI', slug: 'medstudy-ai', total: 26, cols: 26, second: 2, wrong: 1, alt: '26 squares: 23 right, 2 a little lower in the list, 1 missed.' },
     ],
-    servicesEyebrow: 'What BlueFox Mind builds',
-    servicesTitle: 'Three things, done properly.',
-    servicesLead: 'Each project starts from your problem and ends with something your team uses, with the numbers to show it works.',
-    seeServices: 'Services, timelines and what you get',
-    workshopLine: 'Also: AI workshops that teach teams to prompt well and to check AI answers before you rely on them.',
-    workEyebrow: 'Selected work',
-    workTitle: 'Problems, solutions, results.',
-    allWork: 'All work',
-    problem: 'Problem', solution: 'Solution', result: 'Result',
-    howEyebrow: 'How it works',
-    howTitle: 'From first call to delivery, in four steps.',
+    buildTitle: 'Does one of these sound familiar?',
+    buildLead: 'This is what we build.',
+    seeServices: 'What you get, how long it takes, what it costs',
+    workTitle: 'Things we have built',
+    allWork: (n: number) => `See all ${n} projects`,
+    howTitle: 'From the first call to a tool that works',
     steps: [
-      { t: 'Call', d: '30 minutes on your problem, your data and what success looks like. No slides, no jargon.' },
-      { t: 'Plan', d: 'A fixed-scope proposal within 48 hours: deliverables, timeline, price, and the metric we will judge it by.' },
-      { t: 'Build', d: 'Weekly demos on your real data. An evaluation set from your real questions measures progress, not impressions.' },
-      { t: 'Deliver', d: 'Deployed on your infrastructure or cloud, documented, with a handover session and support after launch.' },
+      { t: 'We talk', d: '30 minutes about your problem and your data. No slides, no jargon.' },
+      { t: 'You get a plan', d: 'Within 48 hours: what we will deliver, when, at what price, and how we will both know it works.' },
+      { t: 'We build', d: 'Every week you see it working on your own data.' },
+      { t: 'We hand it over', d: 'It runs where you want it, with a guide, a training session and help after the launch.' },
     ],
-    founderEyebrow: 'The founder',
-    founderTitle: 'Hi, I’m Amine.',
-    founderText: [
-      'I’m an AI engineer based in Tunis, and I build every BlueFox Mind project myself, from the first call to the deployed system. No account managers, no hand-offs to a junior team.',
-      'I started BlueFox Mind because I kept seeing the same gap: AI demos that impress in a meeting and fail on real documents. My research is on models that stay reliable when data is incomplete, and I bring that habit to client work, measure it, show the evidence, say plainly what it cannot do.',
+    whoTitle: 'Who you will work with',
+    who: [
+      'BlueFox Mind is an AI company in Tunis, founded and led by Amine Bouzoffara. The person you meet on the first call is the one who designs and builds your tool, and stays until it works.',
+      'It began with a research question: what should an AI do when part of the information is missing? That left us with a habit. We measure, we show the evidence, and we say plainly what a tool cannot do.',
     ],
-    founderMore: 'More about me',
-    founderMeta: 'Tunis · UTC+1. A full working-day overlap with Europe, and mornings with the US East Coast',
+    whoRole: 'Amine Bouzoffara, founder',
+    whoMore: 'About the company',
+    whoWhere: 'Tunis shares its working day with most of Europe, and its afternoon with the US East Coast.',
   },
   fr: {
-    metaTitle: undefined,
-    description: 'BlueFox Mind conçoit, construit et fait tourner des systèmes d’IA qui prouvent qu’ils fonctionnent : des livres audio DAISY vérifiés, en production pour l’ONCE en Espagne, des assistants documentaires qui citent la page exacte, et des modèles ML en production. Studio dirigé par son fondateur, clients en Europe et aux États-Unis.',
-    eyebrow: 'Studio IA dirigé par son fondateur · Europe & États-Unis',
-    h1a: 'Une IA qui fonctionne,',
-    h1b: 'et qui le prouve.',
-    offer: 'BlueFox Mind conçoit, construit et fait tourner des systèmes d’IA pour les entreprises, et chacun est livré avec sa preuve : chaque phrase d’un livre audio vérifiée, chaque réponse reliée à sa source, chaque modèle mesuré sur vos vraies données.',
-    trust: ['En production en Espagne, pour l’ONCE', 'Sur vos serveurs ou votre cloud', 'Un rapport de preuve à chaque livraison'],
-    sprint: 'Pas encore prêt à vous engager ? Commencez par un sprint de preuve de deux semaines sur vos propres données.',
-    sprintCta: 'En demander un',
-    proofTitle: 'Mesuré sur de vrais projets',
-    proof: [
-      { v: '61 / 61', l: 'segments narrés vérifiés par reconnaissance vocale, WER 0,26 %', s: 'Soni2 × ONCE' },
-      { v: '35 443', l: 'passages interrogés en ~30 ms, chaque réponse citée à la page', s: 'MedStudy AI' },
-      { v: '98,4 %', l: 'de précision, validée sur de vraies scènes satellite, pas seulement un benchmark', s: 'TerraLens' },
-      { v: 'Publié', l: 'recherche sur des modèles qui restent fiables malgré des données manquantes', s: 'AIDIST 2026' },
+    description: 'Des outils d’IA pour les entreprises : assistants qui répondent à partir de vos documents, livres lus à voix haute, prévisions utiles. Toujours vérifiés.',
+    h1: 'Une IA qui fonctionne, et qui le prouve.',
+    offer: 'Nous construisons des outils d’IA pour les entreprises : des assistants qui répondent à partir de vos documents, des voix qui lisent des livres entiers, des alertes avant qu’un client ne parte. Chacun est livré avec un rapport de ce que nous avons vérifié.',
+    trust: 'Nos livres audio sont faits avec un studio espagnol pour l’ONCE, l’organisation nationale des aveugles d’Espagne.',
+    countTitle: 'Nous comptons aussi les erreurs.',
+    countLead: 'Chaque carré est un test.',
+    legend: ['juste', 'à regarder de plus près', 'faux'],
+    counts: [
+      { v: '660 sur 660', l: 'passages d’un livre audio complet correspondent au texte. Le système hésitait sur un passage : une personne l’a écouté.', s: 'Soni2 × ONCE', slug: 'accessible-audiobooks', total: 660, cols: 60, second: 1, wrong: 0, alt: '660 carrés : 659 justes, 1 écouté par une personne, aucun faux.' },
+      { v: '3 986 sur 4 050', l: 'images satellite bien reconnues, sans en avoir jamais vu aucune. La dernière ligne montre les 64 erreurs.', s: 'TerraLens', slug: 'terralens', total: 4050, cols: 90, second: 0, wrong: 64, alt: '4 050 carrés : 3 986 justes et 64 faux.' },
+      { v: '23 sur 26', l: 'questions d’étudiants où le bon cours est arrivé en premier. Deux fois, il était un peu plus bas dans la liste. Une fois, il a été manqué.', s: 'MedStudy AI', slug: 'medstudy-ai', total: 26, cols: 26, second: 2, wrong: 1, alt: '26 carrés : 23 justes, 2 un peu plus bas dans la liste, 1 manqué.' },
     ],
-    servicesEyebrow: 'Ce que construit BlueFox Mind',
-    servicesTitle: 'Trois choses, bien faites.',
-    servicesLead: 'Chaque projet part de votre problème et aboutit à un outil que votre équipe utilise, avec les chiffres qui prouvent qu’il fonctionne.',
-    seeServices: 'Services, délais et livrables',
-    workshopLine: 'Aussi : des ateliers IA pour apprendre aux équipes à bien formuler leurs demandes et à vérifier une réponse avant de s’y fier.',
-    workEyebrow: 'Réalisations choisies',
-    workTitle: 'Problèmes, solutions, résultats.',
-    allWork: 'Toutes les réalisations',
-    problem: 'Problème', solution: 'Solution', result: 'Résultat',
-    howEyebrow: 'Méthode',
-    howTitle: 'Du premier appel à la livraison, en quatre étapes.',
+    buildTitle: 'L’une de ces phrases vous dit quelque chose ?',
+    buildLead: 'Voici ce que nous construisons.',
+    seeServices: 'Ce que vous obtenez, en combien de temps, à quel prix',
+    workTitle: 'Ce que nous avons construit',
+    allWork: (n: number) => `Voir les ${n} projets`,
+    howTitle: 'Du premier appel à un outil qui marche',
     steps: [
-      { t: 'Appel', d: '30 minutes sur votre problème, vos données et ce que serait un succès. Sans slides ni jargon.' },
-      { t: 'Plan', d: 'Une proposition au périmètre fixe sous 48 heures : livrables, délai, prix, et l’indicateur qui servira à juger le résultat.' },
-      { t: 'Construction', d: 'Des démos chaque semaine sur vos vraies données. Un jeu d’évaluation tiré de vos vraies questions mesure les progrès.' },
-      { t: 'Livraison', d: 'Déployé sur votre infrastructure ou votre cloud, documenté, avec une passation et un suivi après le lancement.' },
+      { t: 'On en parle', d: '30 minutes sur votre problème et vos données. Sans diapos ni jargon.' },
+      { t: 'Vous recevez un plan', d: 'Sous 48 heures : ce que nous livrons, quand, à quel prix, et comment nous saurons tous que ça marche.' },
+      { t: 'Nous construisons', d: 'Chaque semaine, vous le voyez fonctionner sur vos propres données.' },
+      { t: 'Nous vous le remettons', d: 'Il tourne là où vous le voulez, avec un guide, une formation et de l’aide après le lancement.' },
     ],
-    founderEyebrow: 'Le fondateur',
-    founderTitle: 'Bonjour, je suis Amine.',
-    founderText: [
-      'Je suis ingénieur IA à Tunis, et je réalise moi-même chaque projet BlueFox Mind, du premier appel au système déployé. Pas de commercial, pas de sous-traitance à une équipe junior.',
-      'J’ai créé BlueFox Mind parce que je voyais toujours le même écart : des démos d’IA qui impressionnent en réunion et échouent sur de vrais documents. Mes recherches portent sur des modèles qui restent fiables quand les données sont incomplètes, et j’applique la même rigueur aux projets clients : mesurer, montrer les preuves, dire clairement ce que l’outil ne sait pas faire.',
+    whoTitle: 'Avec qui vous travaillerez',
+    who: [
+      'BlueFox Mind est une entreprise d’IA à Tunis, fondée et dirigée par Amine Bouzoffara. La personne que vous rencontrez au premier appel est celle qui conçoit et construit votre outil, et qui reste jusqu’à ce qu’il marche.',
+      'Tout est parti d’une question de recherche : que doit faire une IA quand une partie de l’information manque ? Nous en avons gardé une habitude. Nous mesurons, nous montrons les preuves, et nous disons clairement ce qu’un outil ne sait pas faire.',
     ],
-    founderMore: 'En savoir plus',
-    founderMeta: 'Tunis · UTC+1. Une journée de travail commune avec l’Europe, et les matinées avec la côte Est américaine',
+    whoRole: 'Amine Bouzoffara, fondateur',
+    whoMore: 'À propos de l’entreprise',
+    whoWhere: 'Tunis partage sa journée de travail avec presque toute l’Europe, et son après-midi avec la côte Est américaine.',
   },
 }[lang];
 ---
 <BaseLayout lang={lang} description={c.description} path="/">
-  <!-- HERO -->
-  <section class="relative overflow-hidden">
-    <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[620px] bg-[radial-gradient(50%_60%_at_20%_0%,var(--accent-soft),transparent_70%)]" aria-hidden="true"></div>
-    <div class="container-x grid gap-14 pt-14 pb-20 sm:pt-20 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-16 lg:pb-28">
-      <div class="min-w-0">
-        <p class="eyebrow" data-reveal>{c.eyebrow}</p>
-        <h1 class="display mt-5 text-[3.1rem] sm:text-7xl lg:text-[5.4rem]" data-reveal style="--reveal-delay:60ms">
-          {c.h1a} <em class="italic text-accent">{c.h1b}</em>
-        </h1>
-        <p class="lead mt-7 max-w-xl text-[1.13rem]" data-reveal style="--reveal-delay:120ms">{c.offer}</p>
-        <div class="mt-9 flex flex-wrap gap-3" data-reveal style="--reveal-delay:180ms">
-          <a href={localePath(lang, '/contact#book')} class="btn btn-primary !px-6 !py-3 text-[0.95rem]">{t(lang, 'cta.book')}</a>
-          <a href={localePath(lang, '/projects')} class="btn btn-ghost !px-6 !py-3 text-[0.95rem]">{t(lang, 'cta.work')} <span aria-hidden="true">→</span></a>
-        </div>
-        <p class="mt-5 text-sm text-muted" data-reveal style="--reveal-delay:210ms">
-          {c.sprint} <a href={localePath(lang, '/contact#book')} class="link whitespace-nowrap font-medium text-fg">{c.sprintCta} →</a>
-        </p>
-        <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted" data-reveal style="--reveal-delay:240ms">
-          {c.trust.map((x) => (
-            <li class="flex items-center gap-2">
-              <svg class="h-4 w-4 text-accent" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg>{x}
-            </li>
-          ))}
-        </ul>
+  <!-- What we do, and something to try straight away -->
+  <section class="hero container-x grid gap-11 pt-9 pb-14 sm:pt-12 lg:grid-cols-[1.02fr_0.98fr] lg:items-center lg:gap-14 lg:pt-8 lg:pb-14">
+    <div class="min-w-0">
+      <h1 class="display text-[3.2rem] sm:text-[4.6rem] lg:text-[5.1rem]">{c.h1}</h1>
+      <p class="mt-6 max-w-[34rem] text-[1.25rem] leading-[1.5] text-muted">{c.offer}</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href={localePath(lang, '/contact#book')} class="btn btn-primary btn-lg">{t(lang, 'cta.book')}</a>
+        <a href={localePath(lang, '/projects')} class="btn btn-ghost btn-lg">{t(lang, 'cta.work')}</a>
       </div>
-      <div class="min-w-0" data-reveal style="--reveal-delay:200ms">
-        <HeroShowcase lang={lang} />
-      </div>
+      <p class="mt-7 max-w-[30rem] text-muted">{c.trust}</p>
     </div>
+    <div class="min-w-0"><HeroShowcase lang={lang} /></div>
   </section>
 
-  <!-- PROOF -->
-  <section aria-labelledby="proof-title" class="border-y border-line bg-elev/60">
-    <div class="container-x py-10">
-      <h2 id="proof-title" class="sr-only">{c.proofTitle}</h2>
-      <dl class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-        {c.proof.map((p, i) => (
-          <div data-reveal style={`--reveal-delay:${i * 70}ms`}>
-            <dt class="sr-only">{p.s}</dt>
-            <dd>
-              <p class="font-serif text-4xl leading-none">{p.v}</p>
-              <p class="mt-2 text-sm text-muted leading-snug">{p.l}</p>
-              <p class="mt-2 text-xs font-medium text-accent">{p.s}</p>
-            </dd>
-          </div>
-        ))}
-      </dl>
-    </div>
-  </section>
+  <Cases lang={lang} />
 
-  <!-- SERVICES -->
-  <section class="section" aria-labelledby="services-title">
+  <!-- What we measured, counted in people's terms: "23 of 26", not "0.88" -->
+  <section class="section" aria-labelledby="count-title">
     <div class="container-x">
-      <div class="max-w-2xl" data-reveal>
-        <p class="eyebrow">{c.servicesEyebrow}</p>
-        <h2 id="services-title" class="section-title mt-3">{c.servicesTitle}</h2>
-        <p class="lead mt-4">{c.servicesLead}</p>
-      </div>
-      <div class="mt-12 grid gap-5 md:grid-cols-3">
-        {core.map((s, i) => (
-          <a href={localePath(lang, `/services#${s.id}`)}
-             class="group card flex flex-col p-7 transition-[border-color,transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-line-strong hover:shadow-[0_18px_40px_-24px_rgb(13_19_34/0.35)]"
-             data-reveal style={`--reveal-delay:${i * 90}ms`}>
-            <span class="grid h-11 w-11 place-items-center rounded-xl bg-accent-soft text-accent border border-accent-soft-line">
-              <ServiceIcon name={s.icon} />
+      <h2 id="count-title" class="section-title">{c.countTitle}</h2>
+      <p class="lead mt-4 flex flex-wrap items-center gap-x-6 gap-y-1">
+        <span>{c.countLead}</span>
+        {c.legend.map((l, i) => <span class="inline-flex items-center gap-2 text-[1.0625rem]"><span class:list={['key', ['right', 'second', 'wrong'][i]]} aria-hidden="true"></span>{l}</span>)}
+      </p>
+      <ul class="mt-10 space-y-10 lg:space-y-12" role="list">
+        {c.counts.map((n) => (
+          <li class="grid gap-x-14 gap-y-5 lg:grid-cols-[1fr_540px] lg:items-center">
+            <div>
+              <p class="text-[2.1rem] leading-none font-bold tracking-tight sm:text-[2.6rem]">{n.v}</p>
+              <p class="mt-3 max-w-[30rem] text-[1.12rem] leading-relaxed">{n.l} <a class="link whitespace-nowrap" href={localePath(lang, `/projects/${n.slug}`)}>{n.s}</a></p>
+            </div>
+            <CountGrid total={n.total} cols={n.cols} second={n.second} wrong={n.wrong} label={n.alt} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- What we build, starting from the visitor's own sentence -->
+  <section id="build" class="section border-t border-line bg-elev" aria-labelledby="build-title">
+    <div class="container-x">
+      <h2 id="build-title" class="section-title max-w-[20ch]">{c.buildTitle}</h2>
+      <p class="lead mt-4">{c.buildLead}</p>
+      <div class="mt-10 grid gap-5 md:grid-cols-3">
+        {core.map((s) => (
+          <a href={localePath(lang, `/services#${s.id}`)} class="problem group rounded-[1.25rem] border border-line bg-bg p-6 transition-colors duration-150 hover:border-accent sm:p-7">
+            <span class="text-[1.45rem] leading-[1.22] font-bold tracking-tight">{lang === 'fr' ? `« ${s.problem} »` : `“${s.problem}”`}</span>
+            <span class="mt-6 flex items-center gap-3.5 border-t border-line pt-6">
+              <span class="grid h-12 w-12 flex-none place-items-center rounded-xl bg-accent-bg text-accent-ink"><ServiceIcon name={s.icon} class="h-7 w-7" /></span>
+              <span class="text-[1.12rem] leading-tight font-bold text-balance group-hover:text-accent">{s.name}</span>
             </span>
-            <h3 class="mt-6 text-lg font-semibold leading-snug">{s.name}</h3>
-            <p class="mt-3 text-[0.95rem] text-muted leading-relaxed">{s.short}</p>
-            <p class="mt-auto pt-6 text-sm font-medium text-accent">{s.timeline} <span class="inline-block transition-transform group-hover:translate-x-1" aria-hidden="true">→</span></p>
+            <span class="mt-4 text-muted">{s.short}</span>
+            <span class="mt-6 font-semibold">{s.timeline}</span>
           </a>
         ))}
       </div>
-      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between" data-reveal>
-        <p class="text-sm text-muted">{c.workshopLine}</p>
-        <a href={localePath(lang, '/services')} class="link text-sm font-medium">{c.seeServices}</a>
-      </div>
+      <p class="mt-7 text-[1.08rem]">
+        <a href={localePath(lang, '/services')} class="link font-semibold">{c.seeServices}</a>
+      </p>
+      <p class="mt-2 text-muted">
+        {lang === 'fr' ? 'Aussi :' : 'Also:'} <a href={localePath(lang, '/services#workshop')} class="link">{workshop.name.charAt(0).toLowerCase() + workshop.name.slice(1)}</a>. {workshop.short}
+      </p>
     </div>
   </section>
 
-  <!-- SELECTED WORK -->
+  <!-- Selected work: picture, plain words, proof -->
   <section class="section border-t border-line" aria-labelledby="work-title">
     <div class="container-x">
-      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between" data-reveal>
-        <div>
-          <p class="eyebrow">{c.workEyebrow}</p>
-          <h2 id="work-title" class="section-title mt-3">{c.workTitle}</h2>
-        </div>
-        <a href={localePath(lang, '/projects')} class="btn btn-ghost">{c.allWork} <span aria-hidden="true">→</span></a>
-      </div>
-
-      <div class="mt-14 space-y-8">
+      <h2 id="work-title" class="section-title">{c.workTitle}</h2>
+      <div class="mt-10 space-y-6 sm:space-y-8">
         {featured.map((p, i) => (
-          <article class="group card relative grid overflow-hidden lg:grid-cols-2" data-reveal>
-            <ProjectCover project={p} class:list={['min-h-64 lg:min-h-[26rem] border-b border-line lg:border-b-0', i % 2 ? 'lg:order-2 lg:border-l' : 'lg:border-r']} />
-            <div class="flex flex-col p-7 sm:p-10">
-              <div class="flex flex-wrap gap-1.5">
-                <span class="chip-accent">{t(lang, `kind.${p.data.kind}`)}</span>
-                {p.data.tags.filter((tag) => !(p.data.kind === 'research' && tag === 'Research')).map((tag) => <span class="chip">{tag}</span>)}
-              </div>
-              <h3 class="mt-5 text-2xl font-semibold leading-tight">
-                <a href={localePath(lang, `/projects/${p.slug}`)} class="after:absolute after:inset-0">{p.data.title}</a>
-              </h3>
-              <dl class="mt-6 space-y-4 text-[0.95rem]">
-                <div><dt class="text-xs font-semibold uppercase tracking-[0.12em] text-faint">{c.problem}</dt><dd class="mt-1 text-muted leading-relaxed line-clamp-4">{p.data.problem}</dd></div>
-                <div><dt class="text-xs font-semibold uppercase tracking-[0.12em] text-faint">{c.solution}</dt><dd class="mt-1 leading-relaxed line-clamp-4">{p.data.solution}</dd></div>
-              </dl>
-              {p.data.results[0] && (
-                <div class="mt-6 rounded-xl bg-accent-soft border border-accent-soft-line p-4">
-                  <p class="text-xs font-semibold uppercase tracking-[0.12em] text-accent">{c.result}</p>
-                  <p class="mt-1"><span class="font-serif text-3xl">{p.data.results[0].value}</span> <span class="text-sm text-muted">{p.data.results[0].label}</span></p>
-                </div>
+          <article class="group card relative grid overflow-hidden lg:grid-cols-[1.12fr_0.88fr]">
+            <div class:list={['grid items-center border-b border-line bg-accent-soft p-4 sm:p-7 lg:border-b-0', i % 2 ? 'lg:order-2 lg:border-l' : 'lg:border-r']}>
+              {p.slug === 'terralens' ? (
+                <div class="relative z-10"><CompareSlider lang={lang} /></div>
+              ) : p.data.cover && (
+                <Image src={p.data.cover} alt={p.data.coverAlt ?? ''} widths={[640, 960, 1300]} sizes="(min-width: 1024px) 560px, 92vw"
+                       class="h-auto w-full rounded-xl border border-line" style={`view-transition-name: cover-${p.slug}; view-transition-class: cover`} />
               )}
-              <p class="mt-auto pt-6 text-sm font-medium text-accent">{t(lang, 'case.read')} <span class="inline-block transition-transform group-hover:translate-x-1" aria-hidden="true">→</span></p>
+            </div>
+            <div class="flex flex-col justify-center p-6 sm:p-9">
+              <p><span class="chip-accent">{t(lang, `kind.${p.data.kind}`)}</span></p>
+              <h3 class="mt-4 text-[1.65rem] leading-tight font-bold sm:text-[1.9rem]">
+                <a href={localePath(lang, `/projects/${p.slug}`)} class="after:absolute after:inset-0 after:rounded-[1.25rem] group-hover:text-accent">{p.data.title}</a>
+              </h3>
+              <p class="mt-3.5 text-[1.15rem] leading-relaxed">{p.data.plain.what}</p>
+              <p class="mt-3.5 hidden text-muted sm:block">{p.data.plain.why}</p>
+              <p class="mt-5 flex gap-3 border-t border-line pt-5"><Icon name="check" class="mt-0.5 h-5 w-5 flex-none text-good" /><span>{p.data.plain.proof}</span></p>
+              <p class="mt-5 font-semibold text-accent underline decoration-accent/40 decoration-[1.5px] underline-offset-4 group-hover:decoration-accent">{t(lang, 'case.read')}</p>
             </div>
           </article>
         ))}
       </div>
+      <p class="mt-9"><a href={localePath(lang, '/projects')} class="btn btn-ghost btn-lg">{c.allWork(projects.filter((p) => !p.data.draft).length)}</a></p>
     </div>
   </section>
 
-  <!-- HOW IT WORKS -->
-  <section class="section border-t border-line bg-elev/50" aria-labelledby="how-title">
+  <!-- How it goes -->
+  <section class="section border-t border-line bg-elev" aria-labelledby="how-title">
     <div class="container-x">
-      <div class="max-w-2xl" data-reveal>
-        <p class="eyebrow">{c.howEyebrow}</p>
-        <h2 id="how-title" class="section-title mt-3">{c.howTitle}</h2>
-      </div>
-      <ol class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <h2 id="how-title" class="section-title max-w-[22ch]">{c.howTitle}</h2>
+      <ol class="mt-10 grid gap-x-8 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">
         {c.steps.map((s, i) => (
-          <li class="relative" data-reveal style={`--reveal-delay:${i * 90}ms`}>
-            <div class="flex items-center gap-3">
-              <span class="grid h-9 w-9 place-items-center rounded-full border border-accent-soft-line bg-accent-soft font-serif text-lg text-accent">{i + 1}</span>
-              <span class="hidden h-px flex-1 bg-line lg:block" aria-hidden="true"></span>
-            </div>
-            <h3 class="mt-5 text-lg font-semibold">{s.t}</h3>
-            <p class="mt-2 text-[0.95rem] text-muted leading-relaxed">{s.d}</p>
+          <li>
+            <span class="text-[2.6rem] leading-none font-bold text-accent" aria-hidden="true">{i + 1}</span>
+            <h3 class="mt-3 text-[1.3rem] font-bold">{s.t}</h3>
+            <p class="mt-1.5 text-muted">{s.d}</p>
           </li>
         ))}
       </ol>
     </div>
   </section>
 
-  <!-- FOUNDER -->
-  <section class="section border-t border-line" aria-labelledby="founder-title">
-    <div class="container-x grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
-      <div data-reveal>
-        {founderPhoto ? (
-          <Image src={founderPhoto} alt="Amine Bouzoffara, founder of BlueFox Mind" widths={[400, 720]} sizes="(min-width:1024px) 420px, 90vw" class="aspect-[4/5] w-full max-w-sm rounded-3xl object-cover border border-line" />
-        ) : (
-          <div class="relative grid aspect-[4/5] w-full max-w-sm place-items-center overflow-hidden rounded-3xl border border-line bg-accent-soft">
-            <!-- Fallback when HAS_FOUNDER_PHOTO is false -->
-            <FoxMark class="h-24 w-24 opacity-90" />
-            <span class="absolute bottom-5 left-5 font-serif text-2xl">Amine Bouzoffara</span>
-          </div>
-        )}
-      </div>
-      <div data-reveal style="--reveal-delay:100ms">
-        <p class="eyebrow">{c.founderEyebrow}</p>
-        <h2 id="founder-title" class="display mt-3 text-5xl sm:text-6xl">{c.founderTitle}</h2>
-        {c.founderText.map((p) => <p class="mt-5 text-lg text-muted leading-relaxed">{p}</p>)}
-        <p class="mt-6 text-sm text-faint">{c.founderMeta}</p>
-        <a href={localePath(lang, '/about')} class="btn btn-ghost mt-8">{c.founderMore} <span aria-hidden="true">→</span></a>
+  <!-- The company -->
+  <section class="section border-t border-line" aria-labelledby="who-title">
+    <div class="container-x grid gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:items-center lg:gap-16">
+      <figure class="order-last max-w-[17rem] lg:order-first lg:max-w-sm">
+        <Image src={founderPhoto} alt="Amine Bouzoffara" widths={[400, 720]} sizes="(min-width:1024px) 380px, 90vw" class="aspect-[4/5] w-full rounded-[1.5rem] object-cover" />
+        <figcaption class="mt-3 font-semibold">{c.whoRole}</figcaption>
+      </figure>
+      <div>
+        <h2 id="who-title" class="section-title">{c.whoTitle}</h2>
+        {c.who.map((p, i) => <p class:list={['mt-5 max-w-[62ch] text-[1.18rem] leading-relaxed', i > 0 && 'text-muted']}>{p}</p>)}
+        <p class="mt-5 max-w-[62ch] text-muted">{c.whoWhere}</p>
+        <p class="mt-8"><a href={localePath(lang, '/about')} class="btn btn-ghost btn-lg">{c.whoMore}</a></p>
       </div>
     </div>
   </section>
 
-  <!-- BOOK -->
-  <section id="book" class="section border-t border-line bg-elev/50 scroll-mt-16">
-    <div class="container-x">
-      <BookCall lang={lang} />
-    </div>
+  <section id="book" class="section scroll-mt-16 border-t border-line bg-elev">
+    <div class="container-x"><BookCall lang={lang} /></div>
   </section>
 </BaseLayout>
+
+<style>
+  @reference '../styles/global.css';
+  /* Without JavaScript both demos are listed on the right: keep the headline at the top, not at their middle. */
+  :global(html:not(.js)) .hero { align-items: start; }
+  .key { width: 0.95rem; height: 0.95rem; border-radius: 2px; }
+  .key.right { background: var(--count-right); }
+  .key.second { background: var(--accent); }
+  .key.wrong { background: var(--count-wrong); }
+  /* The three cards share their lines: sentence, name, explanation, duration. */
+  .problem { @apply flex flex-col; }
+  @media (min-width: 48rem) {
+    .problem { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
+  }
+</style>

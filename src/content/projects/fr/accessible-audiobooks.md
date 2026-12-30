@@ -1,6 +1,6 @@
 ---
 # TODO(amine): voir la version anglaise (dépôt public ? extrait audio de la page d'accueil ?).
-title: "Soni2 × ONCE : livres audio accessibles en espagnol"
+title: "Soni2 × ONCE : des livres audio pour lecteurs aveugles"
 tagline: Une chaîne de production qui transforme des livres en livres audio DAISY en espagnol pour les lecteurs aveugles et malvoyants de l’ONCE, chaque phrase vérifiée par la machine.
 kind: client
 status: live
@@ -10,6 +10,11 @@ featured: true
 order: 1
 cover: ../../../assets/projects/soni2-cover.png
 coverAlt: "L’éditeur Soni2 lisant un chapitre dont chaque phrase est marquée correcte, à côté du rapport qualité : toutes les vérifications automatiques réussies, 26 correctes, 0 à revoir."
+plain:
+  what: "Des livres pour les lecteurs aveugles en Espagne, lus par une voix de synthèse et vérifiés passage par passage avant toute écoute."
+  why: "Quand on ne voit pas la page, on ne peut pas savoir qu’une ligne a été sautée ou qu’un nombre a été mal lu. L’erreur reste cachée."
+  built: "Un système qui reçoit un livre, le lit à voix haute en espagnol, écoute son propre enregistrement et le compare au texte. Ce qui ne correspond pas est relu. S’il reste un doute, une personne écoute."
+  proof: "Sur un livre complet de plus de deux heures, les 660 passages ont réussi le contrôle. Une personne a dû en écouter un."
 problem: >-
   L’ONCE, l’organisation nationale des aveugles d’Espagne, fournit à ses lecteurs des livres audio au standard
   DAISY 3 : narration synchronisée avec le texte, navigation par chapitre et par page, en espagnol péninsulaire.
@@ -23,12 +28,12 @@ solution: >-
   validation finale qui refuse de livrer un livre tant qu’un point n’est pas vérifié), avec un éditeur web et une
   architecture AWS chiffrée.
 results:
-  - value: '61 / 61'
-    label: segments vérifiés sur un texte littéraire de 15 500 caractères, WER 0,26 %
+  - value: '660 / 660'
+    label: passages vérifiés sur un livre complet de plus de deux heures, WER 0,92 %, dont un accepté par une personne
   - value: '34 ms'
     label: d’écart médian de synchronisation texte–audio (max 133 ms)
-  - value: '0'
-    label: vraie erreur de narration détectée par l’un ou l’autre système dans les essais mesurés
+  - value: '0 échec'
+    label: signalé par ZedVal 2.0.1, le validateur du DAISY Consortium
   - value: '8–17 $'
     label: de coût de narration par livre de 2 heures, d’après un modèle de coût mesuré
 stack: [Python, FastAPI, React, TypeScript, ElevenLabs TTS, Deepgram + ElevenLabs Scribe ASR, ffmpeg, Tesseract, SQLite, Docker, AWS EC2 + S3]
@@ -39,14 +44,14 @@ architecture:
         note: DTBook, EPUB, HTML, PDF (OCR des scans)
       - label: Extraction + rapport de couverture
       - label: Normalisation de l’espagnol
-        note: nombres, dates, unités → forme orale
+        note: nombres, dates et unités, écrits comme on les dit
       - label: Narration
         note: synthèse neuronale, voix péninsulaire
   - title: Vérification et livraison
     steps:
       - label: Contrôles d’intégrité audio
         note: silences, saturation, coupures, débit
-      - label: Reconnaissance 1 → reconnaissance 2
+      - label: Reconnaissance 1, puis reconnaissance 2
         note: écarts diagnostiqués et réparés
       - label: Paquet DAISY 3
         note: synchro SMIL, NCX, DTD officielles
@@ -68,10 +73,14 @@ reconnaissance vocales sont probabilistes : le système ne prétend jamais livre
 erreurs, répare ce qu’il peut, transmet le reste à une personne, et refuse de marquer un livre `PASSED` tant qu’un
 élément requis manque ou reste non résolu.
 
-**Choisir la voix sur preuves.** J’ai comparé trois modèles de narration sur six passages espagnols difficiles
+**Choisir la voix sur preuves.** Nous avons comparé trois modèles de narration sur six passages espagnols difficiles
 (dialogues, noms propres, nombres et abréviations, une très longue phrase), chaque prise transcrite par deux
 systèmes de reconnaissance. Le modèle retenu est le seul sans erreur de contenu détectée, et il lit correctement
 dates, prix et unités même sans normalisation, et au même prix que le modèle précédent.
+
+**Une erreur qui mérite d’être montrée.** Une voix précédente lisait `2,5 metros` (deux mètres et demi) « veinticinco
+metros » (vingt-cinq), et `3.500 euros` « tres punto cinco euros ». Le contrôle a signalé les deux, à raison. Ces formats
+sont désormais écrits en toutes lettres dans la copie lue par la voix ; le texte du livre n’est jamais modifié.
 
 **Chaque phrase vérifiée deux fois.** Après la narration, chaque segment passe des contrôles de flux et de signal,
 puis un premier système de reconnaissance compare ce qui a été dit au texte oral attendu. En cas d’écart, un second
@@ -86,5 +95,7 @@ de complétude prouve que chaque paragraphe de la source se retrouve dans l’au
 par semaine, AWS coûte environ 50 $/mois tandis que la narration est le vrai poste de dépense. Il indique aussi quelle
 infrastructure ajouter seulement quand le volume l’exige.
 
-**Limites assumées.** Le validateur officiel DAISY Pipeline et un vrai lecteur DAISY n’ont pas encore été utilisés,
-et une écoute humaine par échantillonnage reste prévue à chaque livraison.
+**Limites assumées.** Sur un premier texte littéraire, 61 segments sur 61 ont été vérifiés (WER 0,26 %) ; sur un livre
+complet, 660 sur 660 (WER 0,92 %), dont un après l’écoute d’une personne. Le paquet passe le validateur du DAISY
+Consortium, mais il n’a pas encore été essayé sur un vrai lecteur DAISY, et une écoute humaine par échantillonnage reste
+prévue à chaque livraison.

@@ -9,6 +9,11 @@ featured: true
 order: 2
 cover: ../../../assets/projects/medstudy-answer.png
 coverAlt: MedStudy AI répond à une question sur le traitement d’urgence de l’hyperkaliémie, avec des citations numérotées et les pages à réviser.
+plain:
+  what: "Un assistant de révision qui répond aux étudiants en médecine à partir de leurs propres cours, et montre la page exacte."
+  why: "Une promotion partage des milliers de fichiers où personne ne peut chercher. Un chatbot ordinaire répond à partir d’internet, sans moyen de vérifier."
+  built: "Il a lu 180 documents de cours, pages scannées comprises. Posez une question : il répond en français, avec la page à ouvrir. Quand les cours n’en parlent pas, il le dit."
+  proof: "Nous lui avons posé 26 questions d’étudiants. Le bon cours est arrivé en premier pour 23 d’entre elles, et parmi les cinq premiers pour 25."
 problem: >-
   Chaque année, une promotion de médecine partage des milliers de fichiers (diapos, polycopiés, notes scannées,
   manuels) dans des Google Drive où personne ne peut chercher. Les chatbots génériques répondent avec assurance à
@@ -67,7 +72,7 @@ réviser » est construite par l’application à partir des métadonnées des p
 de page ne viennent jamais du modèle de langage. Un badge de citation n’apparaît que si le passage a réellement été
 retrouvé.
 
-**Mesuré, pas supposé.** J’ai construit un jeu d’évaluation de 26 questions d’étudiants reliées aux cours qui y
+**Mesuré, pas supposé.** Nous avons construit un jeu d’évaluation de 26 questions d’étudiants reliées aux cours qui y
 répondent, plus des questions hors sujet. C’est lui qui a choisi le modèle d’embeddings :
 
 | Modèle d’embeddings | hit@1 | hit@5 | MRR |

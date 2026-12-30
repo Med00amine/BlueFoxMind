@@ -1,7 +1,7 @@
 ---
 # Client and end client named with Amine's OK (Dec 2026).
 # TODO(amine): confirm the GitHub link should stay public, and that the sample audio on the home page can be shown.
-title: "Soni2 × ONCE: accessible Spanish audiobooks"
+title: "Soni2 × ONCE: audiobooks for blind readers"
 tagline: A production pipeline that turns books into Spanish DAISY audiobooks for ONCE's blind and low-vision readers, with every sentence checked by machine.
 kind: client
 status: live
@@ -11,6 +11,11 @@ featured: true
 order: 1
 cover: ../../../assets/projects/soni2-cover.png
 coverAlt: "The Soni2 editor playing a chapter with every sentence marked correct, next to the quality report: passed all automatic checks, 26 correct, 0 to review."
+plain:
+  what: "Books for blind readers in Spain, read aloud by a computer voice and checked passage by passage before anyone hears them."
+  why: "If you cannot see the page, you cannot tell that a line was skipped or a number was read wrong. The mistake stays hidden."
+  built: "A system that takes in a book, reads it aloud in Spanish, listens to its own recording and compares it with the text. What does not match is read again. If something still looks wrong, a person listens."
+  proof: "On a full book of more than two hours, all 660 passages passed the check. A person had to listen to one of them."
 problem: >-
   ONCE, Spain's national organisation of blind people, gives its readers books as DAISY 3 audiobooks: narration
   synchronised with the text, navigable by chapter and page, in Peninsular Spanish. Soni2 (Sonidos S-2 Productions),
@@ -22,12 +27,12 @@ solution: >-
   recognisers to verify every sentence, automatic repair, DAISY packaging and a release gate that refuses to ship a
   book while anything is unverified), plus a web editor and a costed AWS design.
 results:
-  - value: '61 / 61'
-    label: units verified on a 15.5k-character literary text, WER 0.26 %
+  - value: '660 / 660'
+    label: passages verified on a complete book of over two hours, WER 0.92 %, one of them accepted by a person
   - value: '34 ms'
     label: median text–audio synchronisation error (max 133 ms)
-  - value: '0'
-    label: real narration errors found by either recogniser in the measured runs
+  - value: '0 failures'
+    label: "reported by ZedVal 2.0.1, the DAISY Consortium's own validator"
   - value: '$8–17'
     label: narration cost per 2-hour book, from a measured cost model
 stack: [Python, FastAPI, React, TypeScript, ElevenLabs TTS, Deepgram + ElevenLabs Scribe ASR, ffmpeg, Tesseract, SQLite, Docker, AWS EC2 + S3]
@@ -38,14 +43,14 @@ architecture:
         note: DTBook, EPUB, HTML, PDF (OCR for scans)
       - label: Extraction + coverage report
       - label: Spanish normalisation
-        note: numbers, dates, units → spoken form
+        note: numbers, dates and units, written as spoken
       - label: Narration
         note: neural TTS, Peninsular voice
   - title: Verification and delivery
     steps:
       - label: Audio integrity checks
         note: silence, clipping, cut-offs, speaking rate
-      - label: Recogniser 1 → recogniser 2
+      - label: Recogniser 1, then recogniser 2
         note: differences diagnosed and repaired
       - label: DAISY 3 package
         note: SMIL sync, NCX, official DTDs
@@ -67,10 +72,14 @@ recognition are both probabilistic, so the system never claims an error-free boo
 can, escalates the rest to a person, and refuses to mark a book `PASSED` while anything required is missing or
 unresolved.
 
-**Choosing the voice with evidence.** I benchmarked three narration models on six difficult Spanish passages
+**Choosing the voice with evidence.** We benchmarked three narration models on six difficult Spanish passages
 (dialogue, names, numbers and abbreviations, a very long sentence), each take transcribed by two recognisers. The
 chosen model was the only one with no detected content error, and it read raw dates, prices and units correctly even
 without normalisation, and at the same price as the previous default.
+
+**A mistake worth showing.** An earlier voice read `2,5 metros` (two and a half metres) as "veinticinco metros"
+(twenty-five), and `3.500 euros` as "tres punto cinco euros". The checker flagged both, and it was right. These number
+formats are now written out in words in the copy the voice reads; the text of the book is never changed.
 
 **Every sentence verified twice.** After narration, each segment goes through stream and signal checks, then a first
 speech recogniser compares what was said with the expected spoken text. On any difference, a second recogniser and
@@ -85,5 +94,6 @@ every paragraph of the source reached the audio and the package.
 the AWS bill is about $50/month while narration is the real cost. It also shows which infrastructure to add only when volume
 requires it.
 
-**Honest limits.** The official DAISY Pipeline validator and a real DAISY player have not been run yet, and a sampled
-human listening check remains part of every delivery.
+**Honest limits.** On a first literary text, 61 of 61 units were verified (WER 0.26 %); on a complete book, 660 of 660
+(WER 0.92 %), one of them after a person listened. The package passes the DAISY Consortium's validator, but it has not
+been tried on a physical DAISY player yet, and a sampled human listening check remains part of every delivery.

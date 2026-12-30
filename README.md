@@ -1,10 +1,10 @@
-# BlueFox Mind — bluefoxmind.com
+# BlueFox Mind, bluefoxmind.com
 
-The website of **BlueFox Mind**, the founder-led AI studio of Amine Bouzoffara.
-*AI assistants that cite their sources.*
+The website of **BlueFox Mind**, an AI company in Tunis founded by Amine Bouzoffara.
+*AI that works, and proves it.*
 
 Static site built with **Astro + Tailwind CSS + TypeScript**, in **English** (`/`) and **French** (`/fr/`),
-with dark/light mode, no client framework, and a few hundred bytes of JavaScript per page.
+with dark/light mode, no client framework, and 1 to 7 KB of JavaScript in a page.
 It is served by **nginx** in Docker on a home server and published through a **Cloudflare Tunnel**.
 
 ---
@@ -23,26 +23,30 @@ npm run dev          # http://localhost:4321
 | `npm run dev` | Dev server with hot reload (draft projects are visible here) |
 | `npm run build` | Type-check (`astro check`) and build to `dist/` |
 | `npm run build:fast` | Build without the type-check (used by Docker) |
-| `npm run preview` | Serve the built `dist/` locally |
+| `npm run preview` | Serve the built `dist/` locally (check the French spacing and the final styles here, not in `dev`) |
 | `npm run todos` | List every `TODO(amine)` and placeholder still to fill in |
-| `npm run og` | Regenerate `public/og.png` and `public/apple-touch-icon.png` |
+| `npm run og` | Redraw the share pictures (`public/og.png`, `public/og-fr.png`) and the phone icon; needs Chrome or Edge |
 
 ## Where things live
 
 ```
 src/
-  config.ts              ← email, links, booking URL, form endpoint, prices, photo switch
+  config.ts              ← email, links, booking URL, form endpoint, prices
   i18n/ui.ts             ← shared EN/FR interface strings + locale helpers
   data/services.ts       ← the 3 services + workshop, EN and FR
   content/projects/
     en/<slug>.md         ← one case study per file (required)
-    fr/<slug>.md         ← French version (optional — falls back to English)
+    fr/<slug>.md         ← French version (optional: falls back to English)
   content.config.ts      ← the case-study schema
   views/                 ← page templates (Home, Projects, ProjectPage, Services, About, Research, Contact)
   pages/                 ← thin routes: /… for English, /fr/… for French
-  components/            ← header, footer, cards, architecture diagram, booking, contact form
+  components/            ← header, footer, cards, booking, contact form, and the things visitors can try:
+                           AudiobookDemo, CitationDemo, Cases, CountGrid, CompareSlider
+  integrations/          ← last build step: removes our notes from the pages, sets French spacing
   assets/projects/       ← screenshots (optimised to WebP at build time)
+  assets/cases/          ← pictures of the three cases and of the photo/map slider
   styles/global.css      ← design tokens (colours, fonts) and shared components
+DESIGN.md                ← design decisions and the research behind them: read it before changing the look
 deploy/nginx.conf        ← gzip, cache headers, security headers
 Dockerfile               ← Node build → nginx:alpine
 docker-compose.yml       ← web + cloudflared
@@ -56,7 +60,7 @@ docker-compose.yml       ← web + cloudflared
    ```markdown
    ---
    title: My new project
-   tagline: One line — what it does, for whom.
+   tagline: One line, what it does and for whom.
    kind: client            # client | personal | research
    status: completed       # live | in-progress | completed
    year: 2027
@@ -65,6 +69,11 @@ docker-compose.yml       ← web + cloudflared
    order: 10               # lower comes first
    cover: ../../../assets/projects/my-screenshot.png
    coverAlt: What the screenshot shows.
+   plain:                  # the version everyone reads first: no technical words
+     what: What it is, in one sentence.
+     why: Why it matters to the person who uses it.
+     built: What we built.
+     proof: How we know it works, with a count ("23 of 26").
    problem: The client's problem, in business terms.
    solution: What you built, in one or two sentences.
    results:
@@ -87,6 +96,9 @@ docker-compose.yml       ← web + cloudflared
 
 3. Optionally copy it to `src/content/projects/fr/<slug>.md` and translate it.
 4. `npm run dev` to check it, then commit. The build validates every field and fails on a typo.
+
+Titles are in plain words too ("Early warning: customers about to leave"). Write "we", and keep the technical details in
+the story below the fields. When the page is shared, its cover is the picture people see.
 
 Set `draft: true` to keep a project out of the production build while you write it.
 
@@ -154,25 +166,33 @@ GitHub Actions builds the site on every push. To also deploy it to Cloudflare Pa
 
 The mirror is reachable at `bluefoxmind.pages.dev`; you can point the domain to it if the server is down.
 
-## Before going live — checklist
+## Still to fill in
 
 Run `npm run todos` for the full list. The essentials:
 
-- [ ] Buy `bluefoxmind.com`; check `SITE.url` (`src/config.ts`), `site` (`astro.config.mjs`), `public/robots.txt`.
-- [ ] Create `hello@bluefoxmind.com` (Cloudflare Email Routing → your inbox is free).
-- [ ] Create a Cal.com “Intro call — 30 min” event and set `BOOKING_URL`.
+- [ ] Create a Cal.com event, "Intro call, 30 min", and set `BOOKING_URL`.
 - [ ] Create a form endpoint (Formspree, Web3Forms…) and set `FORM_ENDPOINT`.
-- [ ] Add your photo as `src/assets/founder.jpg` and set `HAS_FOUNDER_PHOTO = true`.
-- [ ] Decide prices (`PRICES`) — or keep “fixed quote after a call”.
+- [ ] Send a test message to `hello@bluefoxmind.com` and check that it arrives.
+- [ ] Decide prices (`PRICES`), or keep "a fixed quote after a free call".
 - [ ] Confirm the Soni2 client wording, the paper venue/link, education, language levels and service commitments.
-- [ ] Run Lighthouse on the live URL (target 95+ in every category).
 
-## Design notes
+## Design
 
-- **Colours:** one accent, deep blue (`#1e3fb8` light / `#8ea6ff` dark). Tokens are CSS variables in
-  `src/styles/global.css`.
-- **Type:** Inter (UI and body) + Instrument Serif (headlines), self-hosted via Fontsource.
-- **Motion:** fade/slide on scroll with `IntersectionObserver`, disabled for `prefers-reduced-motion`; content stays
-  visible without JavaScript.
-- **Diagrams:** case-study architecture diagrams are plain HTML/CSS (`ArchFlow.astro`), not Mermaid, to keep pages
-  free of a heavy diagram runtime.
+See [DESIGN.md](DESIGN.md): colours, typeface, voice, what each piece is for, and what to check after a change.
+
+## Going back to version 1
+
+The first version of the site (December 2026, centred on the founder) is kept as the tag `v1.0-founder` and the branch
+`v1-founder`. To look at it without changing anything:
+
+```bash
+git switch v1-founder && npm install && npm run dev      # git switch main && npm install to come back
+```
+
+To put it back online, run this on the server. The image of version 1 is kept there under its own name:
+
+```bash
+cd ~/BlueFoxMind && docker tag bluefoxmind/web:v1 bluefoxmind/web:latest && docker compose up -d --no-build
+```
+
+The usual update command brings version 2 back.

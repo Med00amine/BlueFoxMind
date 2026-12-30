@@ -9,6 +9,11 @@ featured: true
 order: 2
 cover: ../../../assets/projects/medstudy-answer.png
 coverAlt: MedStudy AI answering a question on emergency treatment of hyperkalaemia, with numbered citations and the pages to revise.
+plain:
+  what: "A study assistant that answers medical students from their own courses, and shows the exact page."
+  why: "A class shares thousands of files that nobody can search. An ordinary chatbot answers from the internet and gives no way to check."
+  built: "It has read 180 course documents, scanned pages included. Ask a question and it answers in French, with the page to open. When the courses do not cover it, it says so."
+  proof: "We asked it 26 questions a student would ask. The right lecture came up first for 23 of them, and among the first five for 25."
 problem: >-
   Every year a medical class shares thousands of files (slides, polycopiés, scanned notes, textbooks) across
   Google Drives nobody can search. Generic chatbots answer confidently from the internet, not from the faculty's
@@ -66,7 +71,7 @@ GPU and cached by image hash, so re-indexing never redoes OCR.
 the application from the retrieved passages' metadata, so slide and page numbers never come from the language model.
 A citation badge is shown only if that passage was really retrieved.
 
-**Measured, not guessed.** I built a French evaluation set of 26 student-style questions mapped to the lectures that
+**Measured, not guessed.** We built a French evaluation set of 26 student-style questions mapped to the lectures that
 answer them, plus off-topic questions. It chose the embedding model:
 
 | Embedding model | hit@1 | hit@5 | MRR |

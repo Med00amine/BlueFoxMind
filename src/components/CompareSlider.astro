@@ -1,0 +1,90 @@
+---
+/**
+ * Photo from space on one side, the map TerraLens drew from it on the other. Drag, tap or use the arrow keys.
+ * Both are real: Sentinel-2 scene of Friedrichshafen on Lake Constance (8 August 2025) and the tool's own output,
+ * one square per 320 m. Source files: github.com/Med00amine/TerraLens. Without JavaScript the split stays in the middle.
+ */
+import { Image } from 'astro:assets';
+import photo from '@/assets/cases/lake-photo.jpg';
+import map from '@/assets/cases/lake-map.png';
+import type { Lang } from '@/i18n/ui';
+
+interface Props { lang: Lang; sizes?: string }
+const { lang, sizes = '(min-width: 1024px) 620px, 92vw' } = Astro.props;
+
+const c = {
+  en: {
+    photo: 'Photo from space', map: 'What the AI sees',
+    label: 'Slide between the photo and the map',
+    value: 'map shown on {n} percent of the picture',
+    alt: 'Satellite photo of a town between a large lake, forests and fields.',
+    mapAlt: 'The same place as a map of coloured squares: water, forest, fields, homes, factories and roads.',
+    legend: [['#1b5e20', 'Forest'], ['#aed581', 'Grassland', '#7cb342'], ['#e6c229', 'Crops'], ['#f57c00', 'Orchards'], ['#e53935', 'Homes'], ['#8e24aa', 'Factories'], ['#757575', 'Main roads'], ['#0d47a1', 'Water', '#29b6f6']],
+    caption: 'Friedrichshafen, Germany, 8 August 2025. The map covers 157 square kilometres. With a graphics card, it takes 0.4 seconds to draw. It is not perfect: along the shore, it takes some shallow water for forest.',
+    credit: 'Contains modified Copernicus Sentinel data 2025.',
+  },
+  fr: {
+    photo: 'Photo prise de l’espace', map: 'Ce que voit l’IA',
+    label: 'Glisser entre la photo et la carte',
+    value: 'carte affichée sur {n} pour cent de l’image',
+    alt: 'Photo satellite d’une ville entre un grand lac, des forêts et des champs.',
+    mapAlt: 'Le même endroit en carte de carrés colorés : eau, forêt, champs, habitations, usines et routes.',
+    legend: [['#1b5e20', 'Forêt'], ['#aed581', 'Prairies', '#7cb342'], ['#e6c229', 'Cultures'], ['#f57c00', 'Vergers'], ['#e53935', 'Habitations'], ['#8e24aa', 'Usines'], ['#757575', 'Grandes routes'], ['#0d47a1', 'Eau', '#29b6f6']],
+    caption: 'Friedrichshafen, en Allemagne, le 8 août 2025. La carte couvre 157 km². Avec une carte graphique, elle se dessine en 0,4 seconde. Elle n’est pas parfaite : le long de la rive, elle prend de l’eau peu profonde pour de la forêt.',
+    credit: 'Contient des données Copernicus Sentinel 2025 modifiées.',
+  },
+}[lang];
+---
+<figure class="compare w-full" data-compare>
+  <div class="frame relative overflow-hidden rounded-2xl">
+    <Image src={photo} alt={c.alt} widths={[640, 960, 1400]} sizes={sizes} class="block aspect-[3/2] w-full object-cover" />
+    <div class="map absolute inset-0"><img src={map.src} width={map.width} height={map.height} alt={c.mapAlt} loading="lazy" decoding="async" class="h-full w-full" /></div>
+    <span class="tag left-3">{c.photo}</span>
+    <span class="tag right-3">{c.map}</span>
+    <span class="bar" aria-hidden="true"><span class="grip needs-js"><svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 7-5 5 5 5M15 7l5 5-5 5" /></svg></span></span>
+    <input class="needs-js" type="range" min="0" max="100" value="50" step="1" aria-label={c.label} data-text={c.value} data-range />
+  </div>
+  <figcaption class="mt-3.5">
+    <ul class="flex flex-wrap gap-x-4 gap-y-1.5 text-[0.95rem]" role="list">
+      {c.legend.map(([colour, name, second = colour]) => (
+        <li class="flex items-center gap-1.5"><span class="h-3.5 w-3.5 rounded-[3px]" style={`background:linear-gradient(90deg,${colour} 60%,${second} 60%)`} aria-hidden="true"></span>{name}</li>
+      ))}
+    </ul>
+    <p class="mt-2 text-[0.95rem] text-muted">{c.caption} <span class="text-faint">{c.credit}</span></p>
+  </figcaption>
+</figure>
+
+<style>
+  .frame { --v: 0.5; --x: calc(24px + (100% - 48px) * var(--v)); }
+  .map { clip-path: inset(0 0 0 var(--x)); }
+  .map img { image-rendering: pixelated; opacity: 0.82; }
+  .tag {
+    position: absolute; top: 0.75rem; border-radius: 0.6rem; padding: 0.2rem 0.65rem;
+    background: rgb(13 21 48 / 0.82); color: #fff; font-size: 0.92rem; font-weight: 600; pointer-events: none;
+  }
+  .bar { position: absolute; inset-block: 0; left: var(--x); width: 3px; margin-left: -1.5px; background: #fff; pointer-events: none; }
+  .grip {
+    position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 2.75rem; height: 2.75rem;
+    transform: translate(-50%, -50%); border-radius: 999px; background: #fff; color: #0d1530; box-shadow: 0 2px 10px rgb(13 21 48 / 0.35);
+  }
+  input {
+    position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; margin: 0; opacity: 0;
+    cursor: ew-resize; touch-action: pan-y; appearance: none;
+  }
+  input::-webkit-slider-thumb { appearance: none; width: 48px; height: 100vh; }
+  input::-moz-range-thumb { width: 48px; height: 100vh; border: 0; }
+  .frame:has(input:focus-visible) .grip { outline: 3px solid var(--ring); outline-offset: 3px; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-compare]').forEach((root) => {
+    const range = root.querySelector<HTMLInputElement>('[data-range]')!;
+    const frame = range.parentElement!;
+    const paint = () => {
+      frame.style.setProperty('--v', String(Number(range.value) / 100));
+      range.setAttribute('aria-valuetext', range.dataset.text!.replace('{n}', String(100 - Number(range.value))));
+    };
+    range.addEventListener('input', paint);
+    paint();
+  });
+</script>

@@ -1,199 +1,149 @@
 ---
 /**
- * Hero demo: an answer whose every claim links to a source.
- * Hover or focus a citation (or a source) to see the exact passage it comes from.
- * Plays a short staged reveal once, then cycles through the sources until the visitor interacts.
+ * Ask a document: an example with made-up contracts. Two questions to choose from:
+ * one the documents answer (every statement opens the sentence it comes from), one they do not (the assistant says so).
  */
-import type { Lang } from '@/i18n/ui';
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+import Icon from './Icon.astro';
+import { localePath, type Lang } from '@/i18n/ui';
+interface Props { lang: Lang; link?: boolean; heading?: 'h2' | 'h3' }
+const { lang, link = true, heading: Heading = 'h3' } = Astro.props;
 
 const c = {
   en: {
-    label: 'Illustrative example',
-    q: 'What notice do we need to give to end a supplier contract?',
+    title: 'An assistant that knows your files',
+    tag: 'Made-up contracts',
+    how: 'Pick a question, then press a number for the proof.',
+    group: 'Questions to try',
+    q1: 'How much notice ends a supplier contract?', q2: 'Can the supplier raise prices?',
     parts: [
-      { text: '30 days’ written notice', strong: true, cite: 1 },
-      { text: ', reduced to 7 days if the supplier commits a material breach', cite: 2 },
-      { text: '. Notice must be sent to the address in Schedule 2', cite: 3 },
+      { text: '30 days, in writing', cite: 1 },
+      { text: '. Only 7 days if the supplier seriously breaks the contract', cite: 2 },
+      { text: '. Send it to the address in Schedule 2', cite: 3 },
       { text: '.' },
     ],
-    sources: 'Sources',
-    passage: 'Cited passage',
-    open: 'Open page',
-    s: [
-      { file: 'Supplier_Framework_2025.pdf', loc: 'p. 12 · §8.1', before: 'Either party may terminate this Agreement by giving the other party ', mark: 'thirty (30) days’ written notice', after: '.' },
-      { file: 'Supplier_Framework_2025.pdf', loc: 'p. 13 · §8.4', before: 'If the Supplier commits a material breach, the notice period in clause 8.1 is ', mark: 'reduced to seven (7) days', after: '.' },
-      { file: 'Schedule_2_Contacts.docx', loc: 'p. 2', before: 'All notices under the Agreement shall be sent to ', mark: 'the address set out in this Schedule', after: '.' },
-    ],
-    verified: '3 of 3 claims linked to a source',
     cite: 'Show source',
+    s: [
+      { file: 'Supplier contract 2025', loc: 'page 12', before: 'Either party may end this Agreement by giving the other party ', mark: 'thirty (30) days’ written notice', after: '.' },
+      { file: 'Supplier contract 2025', loc: 'page 13', before: 'If the Supplier commits a material breach, the notice period is ', mark: 'reduced to seven (7) days', after: '.' },
+      { file: 'Schedule 2, contacts', loc: 'page 2', before: 'All notices under the Agreement shall be sent to ', mark: 'the address set out in this Schedule', after: '.' },
+    ],
+    none: 'Your documents do not say.',
+    noneText: 'I searched both files and found nothing about prices going up, so I will not guess.',
+    noneWhy: 'An ordinary chatbot may well answer anyway.',
+    total: '3 of 3 statements linked to a page.', totalNone: 'No page, so no answer.',
+    more: 'See a real one',
   },
   fr: {
-    label: 'Exemple illustratif',
-    q: 'Quel préavis faut-il pour résilier un contrat fournisseur ?',
+    title: 'Un assistant qui connaît vos fichiers',
+    tag: 'Contrats fictifs',
+    how: 'Choisissez une question, puis un numéro pour la preuve.',
+    group: 'Questions à essayer',
+    q1: 'Quel préavis pour résilier un contrat fournisseur ?', q2: 'Le fournisseur peut-il augmenter ses prix ?',
     parts: [
-      { text: 'Un préavis écrit de 30 jours', strong: true, cite: 1 },
-      { text: ', réduit à 7 jours en cas de manquement grave du fournisseur', cite: 2 },
-      { text: '. La notification est envoyée à l’adresse de l’annexe 2', cite: 3 },
+      { text: '30 jours, par écrit', cite: 1 },
+      { text: '. Seulement 7 jours en cas de faute grave du fournisseur', cite: 2 },
+      { text: '. À envoyer à l’adresse de l’annexe 2', cite: 3 },
       { text: '.' },
     ],
-    sources: 'Sources',
-    passage: 'Passage cité',
-    open: 'Ouvrir la page',
-    s: [
-      { file: 'Contrat_cadre_fournisseurs_2025.pdf', loc: 'p. 12 · §8.1', before: 'Chaque partie peut résilier le présent contrat moyennant ', mark: 'un préavis écrit de trente (30) jours', after: '.' },
-      { file: 'Contrat_cadre_fournisseurs_2025.pdf', loc: 'p. 13 · §8.4', before: 'En cas de manquement grave du Fournisseur, le préavis prévu à l’article 8.1 est ', mark: 'réduit à sept (7) jours', after: '.' },
-      { file: 'Annexe_2_Contacts.docx', loc: 'p. 2', before: 'Toute notification au titre du contrat est adressée à ', mark: 'l’adresse figurant dans la présente annexe', after: '.' },
-    ],
-    verified: '3 affirmations sur 3 reliées à une source',
     cite: 'Voir la source',
+    s: [
+      { file: 'Contrat fournisseurs 2025', loc: 'page 12', before: 'Chaque partie peut résilier le présent contrat moyennant ', mark: 'un préavis écrit de trente (30) jours', after: '.' },
+      { file: 'Contrat fournisseurs 2025', loc: 'page 13', before: 'En cas de manquement grave du Fournisseur, le préavis est ', mark: 'réduit à sept (7) jours', after: '.' },
+      { file: 'Annexe 2, contacts', loc: 'page 2', before: 'Toute notification au titre du contrat est adressée à ', mark: 'l’adresse figurant dans la présente annexe', after: '.' },
+    ],
+    none: 'Vos documents ne le disent pas.',
+    noneText: 'J’ai cherché dans les deux fichiers et je n’ai rien trouvé sur une hausse des prix. Je ne vais donc pas deviner.',
+    noneWhy: 'Un chatbot ordinaire pourrait bien répondre quand même.',
+    total: '3 affirmations sur 3 reliées à une page.', totalNone: 'Pas de page, donc pas de réponse.',
+    more: 'En voir un vrai',
   },
 }[lang];
 ---
-<figure class="citation-demo relative" aria-label={c.label} data-citation-demo>
-  <div class="absolute -inset-6 -z-10 rounded-[2rem] bg-[radial-gradient(60%_60%_at_70%_30%,var(--accent-soft-line),transparent_70%)] opacity-70" aria-hidden="true"></div>
-  <div class="card overflow-hidden shadow-[0_30px_80px_-40px_rgb(13_19_34/0.45)]">
-    <div class="flex items-center justify-between border-b border-line px-5 py-3">
-      <div class="flex gap-1.5" aria-hidden="true">
-        <span class="h-2.5 w-2.5 rounded-full bg-line-strong"></span>
-        <span class="h-2.5 w-2.5 rounded-full bg-line-strong"></span>
-        <span class="h-2.5 w-2.5 rounded-full bg-line-strong"></span>
-      </div>
-      <span class="text-[0.7rem] uppercase tracking-[0.14em] text-faint">{c.label}</span>
+<div class="card flex h-full flex-col overflow-hidden" data-citation>
+  <div class="flex-1 p-5 sm:p-6">
+    <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+      <Heading class="text-[1.25rem] font-bold">{c.title}</Heading>
+      <p class="text-[0.95rem] text-muted">{c.tag}</p>
+    </div>
+    <p class="needs-js mt-1.5 text-muted">{c.how}</p>
+
+    <div class="mt-4 flex flex-col items-start gap-2" role="group" aria-label={c.group}>
+      {[c.q1, c.q2].map((q, i) => (
+        <button type="button" class="ask" data-ask={i} aria-pressed={i === 0 ? 'true' : 'false'}>{q}</button>
+      ))}
     </div>
 
-    <div class="space-y-4 p-5 sm:p-6">
-      <p class="demo-step ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md bg-accent-bg px-4 py-2.5 text-sm text-accent-ink" style="--d:0ms">{c.q}</p>
-
-      <p class="demo-step max-w-[97%] text-[0.95rem] leading-relaxed" style="--d:350ms">
-        {c.parts.map((p) => (
-          <>
-            {p.strong ? <strong class="font-semibold">{p.text}</strong> : p.text}
-            {p.cite && (
-              <>{' '}<button type="button" class="cite demo-cite" data-cite={p.cite} aria-label={`${c.cite} ${p.cite}`}>{p.cite}</button></>
-            )}
-          </>
-        ))}
-      </p>
-
-      <!-- The exact passage behind the active citation -->
-      <div class="demo-step demo-passage rounded-xl border border-accent-soft-line bg-accent-soft/50 p-3.5" style="--d:700ms" aria-live="polite">
-        {c.s.map((s, i) => (
-          <div class="demo-excerpt" data-excerpt={i + 1} hidden={i !== 0}>
-            <div class="flex items-center gap-2 text-[0.72rem]">
-              <span class="cite" aria-hidden="true">{i + 1}</span>
-              <span class="truncate font-medium">{s.file}</span>
-              <span class="text-muted whitespace-nowrap">{s.loc}</span>
-              <span class="ml-auto whitespace-nowrap font-medium text-accent">{c.open} ↗</span>
-            </div>
-            <p class="mt-2 font-serif text-[1.02rem] leading-snug text-fg/85">
-              “{s.before}<mark class="rounded-[3px] bg-[color-mix(in_srgb,var(--accent)_22%,transparent)] px-0.5 text-fg">{s.mark}</mark>{s.after}”
-            </p>
-          </div>
-        ))}
-      </div>
-
-      <div class="demo-step rounded-xl border border-line bg-bg p-3" style="--d:900ms">
-        <p class="mb-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-muted">{c.sources}</p>
-        <ul class="space-y-0.5" role="list">
-          {c.s.map((s, i) => (
-            <li class="demo-source flex items-center gap-2.5 rounded-lg px-1.5 py-1 text-[0.8rem] transition-colors" data-source={i + 1}>
-              <span class="cite" aria-hidden="true">{i + 1}</span>
-              <span class="truncate font-medium">{s.file}</span>
-              <span class="ml-auto whitespace-nowrap text-muted">{s.loc}</span>
-            </li>
+    <div class="replies" aria-live="polite">
+      <div class="answer" data-reply="0">
+        <p class="text-[1.2rem] leading-relaxed">
+          {c.parts.map((p, i) => (
+            <><span class:list={[i === 0 && 'font-bold']}>{p.text}</span>{p.cite && <>{' '}<button type="button" class="cite num" data-cite={p.cite} aria-pressed={p.cite === 1 ? 'true' : 'false'} aria-label={`${c.cite} ${p.cite}`}>{p.cite}</button></>}</>
           ))}
-        </ul>
+        </p>
+        <div class="sources mt-4 rounded-xl border border-line bg-bg px-5 py-4">
+          {c.s.map((s, i) => (
+            <div data-source={i + 1} data-off={i !== 0 ? '' : undefined}>
+              <p class="label">{s.file}, {s.loc}</p>
+              <p class="mt-1.5 text-[1.12rem] leading-relaxed">{s.before}<mark class="marker">{s.mark}</mark>{s.after}</p>
+            </div>
+          ))}
+        </div>
       </div>
-
-      <p class="demo-step flex items-center gap-2 text-xs text-muted" style="--d:1150ms">
-        <svg class="h-3.5 w-3.5 text-accent" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg>
-        {c.verified}
-      </p>
+      <div class="answer" data-reply="1" data-off>
+        <p class="text-[1.2rem] font-bold">{c.none}</p>
+        <p class="mt-1.5 text-[1.08rem]">{c.noneText}</p>
+        <p class="mt-3 text-muted">{c.noneWhy}</p>
+      </div>
     </div>
   </div>
-</figure>
+  <p class="flex flex-wrap items-center gap-x-2 border-t border-line px-5 py-3.5 text-[0.95rem] sm:px-6">
+    <Icon name="check" class="h-4 w-4 text-good" /><span data-total data-yes={c.total} data-no={c.totalNone}>{c.total}</span>
+    {link && <a href={localePath(lang, '/projects/medstudy-ai')} class="link font-semibold">{c.more}</a>}
+  </p>
+</div>
 
 <style>
-  .demo-cite {
-    cursor: pointer;
-    transition: background-color 0.2s, color 0.2s, transform 0.2s;
+  @reference '../styles/global.css';
+  .ask {
+    @apply min-h-11 cursor-pointer rounded-2xl rounded-br-md border border-line-strong px-4 py-2 text-left text-[1.02rem] leading-snug text-fg transition-colors duration-150 hover:border-accent;
   }
-  .demo-cite:hover,
-  .demo-cite[aria-pressed='true'] {
-    background: var(--accent-bg);
-    border-color: var(--accent-bg);
-    color: var(--accent-ink);
+  .ask[aria-pressed='true'] { @apply border-accent-bg bg-accent-bg font-semibold text-accent-ink; }
+  .answer { @apply mt-5; }
+  /* Answers share one place, and so do sources: choosing another one does not move the page. */
+  .replies, .sources { display: grid; }
+  .replies > *, .sources > * { grid-area: 1 / 1; min-width: 0; }
+  .replies > [data-off], .sources > [data-off] { visibility: hidden; }
+  :global(html:not(.js)) .replies > *, :global(html:not(.js)) .sources > * { grid-area: auto; visibility: visible; }
+  .num {
+    @apply cursor-pointer transition-colors duration-150;
+    position: relative; min-width: 1.6rem; height: 1.6rem; font-size: 0.92rem;
   }
-  .demo-cite[aria-pressed='true'] { transform: translateY(-1px); }
-  .demo-source[data-active] { background: var(--accent-soft); }
-  .demo-excerpt:not([hidden]) { animation: excerpt-in 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
-  @keyframes excerpt-in {
-    from { opacity: 0; transform: translateY(4px); }
-    to { opacity: 1; transform: none; }
-  }
-
-  /* Staged reveal: only when JS is on and motion is allowed. */
+  /* A finger-sized target around a small number. */
+  .num::after { content: ''; position: absolute; inset: -9px; }
+  .num:hover, .num[aria-pressed='true'] { background: var(--accent-bg); border-color: var(--accent-bg); color: var(--accent-ink); }
   @media (prefers-reduced-motion: no-preference) {
-    :global(.js) .demo-step {
-      opacity: 0;
-      transform: translateY(8px);
-      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-      transition-delay: var(--d, 0ms);
-    }
-    :global(.js) .citation-demo.is-playing .demo-step { opacity: 1; transform: none; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .demo-excerpt:not([hidden]) { animation: none; }
+    [data-touched] [data-source]:not([data-off]) .marker { animation: marker-sweep 0.6s cubic-bezier(0.4, 0, 0.2, 1) backwards; }
   }
 </style>
 
 <script>
-  document.querySelectorAll<HTMLElement>('[data-citation-demo]').forEach((demo) => {
+  document.querySelectorAll<HTMLElement>('[data-citation]').forEach((demo) => {
     const cites = [...demo.querySelectorAll<HTMLButtonElement>('[data-cite]')];
     const sources = [...demo.querySelectorAll<HTMLElement>('[data-source]')];
-    const excerpts = [...demo.querySelectorAll<HTMLElement>('[data-excerpt]')];
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let timer: number | undefined;
+    const asks = [...demo.querySelectorAll<HTMLButtonElement>('[data-ask]')];
+    const replies = [...demo.querySelectorAll<HTMLElement>('[data-reply]')];
+    const total = demo.querySelector<HTMLElement>('[data-total]')!;
 
-    const select = (n: number) => {
-      cites.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.cite) === n)));
-      sources.forEach((s) => s.toggleAttribute('data-active', Number(s.dataset.source) === n));
-      excerpts.forEach((e) => (e.hidden = Number(e.dataset.excerpt) !== n));
-    };
-    const stopCycle = () => {
-      demo.dataset.touched = '1';
-      if (timer) { clearInterval(timer); timer = undefined; }
-    };
-
-    select(1);
-    cites.forEach((b) => {
-      const n = Number(b.dataset.cite);
-      ['mouseenter', 'focus', 'click'].forEach((ev) => b.addEventListener(ev, () => { stopCycle(); select(n); }));
-    });
-    sources.forEach((s) => s.addEventListener('mouseenter', () => { stopCycle(); select(Number(s.dataset.source)); }));
-
-    const start = () => {
-      demo.classList.add('is-playing');
-      if (reduce) return;
-      let n = 1;
-      setTimeout(() => {
-        if (timer === undefined && !demo.dataset.touched) {
-          timer = window.setInterval(() => { n = (n % cites.length) + 1; select(n); }, 2800);
-        }
-      }, 1800);
-    };
-    demo.addEventListener('pointerdown', () => { demo.dataset.touched = '1'; stopCycle(); });
-    demo.addEventListener('focusin', () => { demo.dataset.touched = '1'; stopCycle(); });
-
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver((entries) => {
-        if (entries.some((e) => e.isIntersecting)) { start(); io.disconnect(); }
-      }, { threshold: 0.3 });
-      io.observe(demo);
-    } else {
-      start();
-    }
+    cites.forEach((b) => b.addEventListener('click', () => {
+      demo.setAttribute('data-touched', '');
+      cites.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      sources.forEach((s) => s.toggleAttribute('data-off', s.dataset.source !== b.dataset.cite));
+    }));
+    asks.forEach((b) => b.addEventListener('click', () => {
+      demo.setAttribute('data-touched', '');
+      asks.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      replies.forEach((r) => r.toggleAttribute('data-off', r.dataset.reply !== b.dataset.ask));
+      total.textContent = (b.dataset.ask === '0' ? total.dataset.yes : total.dataset.no)!;
+    }));
   });
 </script>

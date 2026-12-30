@@ -1,6 +1,6 @@
 ---
 # TODO(amine): nom complet de la conférence, lien DOI / actes (links.paper) et date de publication.
-title: Un Transformer « conscient des masques » contre la fraude alimentaire
+title: "Repérer le faux miel quand la preuve est cachée"
 tagline: Recherche publiée. Un modèle qui reste fiable quand un fraudeur masque volontairement les données qui le trahiraient.
 kind: research
 status: completed
@@ -10,6 +10,11 @@ featured: false
 order: 5
 cover: ../../../assets/projects/paper-title.png
 coverAlt: "Première page de l’article : titre, auteurs de la Faculté des Sciences de Tunis et résumé."
+plain:
+  what: "Recherche publiée : repérer un miel coupé au sirop de sucre, même quand le fraudeur cache la preuve."
+  why: "La lumière peut montrer qu’un miel n’est pas pur. Mais un fraudeur peut effacer justement la partie de la mesure qui le trahit, et la plupart des méthodes comblent alors le trou avec une moyenne."
+  built: "Un modèle qui ne comble pas le trou. Il traite la partie manquante comme un indice."
+  proof: "Avec 70 % de la mesure effacée, il obtient 0,88 sur 1. La meilleure autre méthode obtient 0,79."
 problem: >-
   La spectroscopie détecte rapidement les aliments frelatés sans détruire l’échantillon, mais les spectres réels
   sont souvent incomplets. Pire : un fraudeur peut supprimer précisément les longueurs d’onde qui révéleraient la

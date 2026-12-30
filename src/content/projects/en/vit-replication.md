@@ -1,5 +1,5 @@
 ---
-title: Vision Transformer, replicated from the paper
+title: "How many photos does an AI need to learn?"
 tagline: ViT-Base/16 implemented from scratch in PyTorch to test one claim, and a clear lesson on when to use pretrained models.
 kind: research
 status: completed
@@ -9,6 +9,11 @@ featured: false
 order: 8
 cover: ../../../assets/projects/vit-curves.png
 coverAlt: Training curves. The from-scratch model stays near chance while the pretrained model converges within two epochs.
+plain:
+  what: "We rebuilt a famous image-recognition model from its scientific paper, then gave it about 225 photos to learn from."
+  why: "Most companies have hundreds of pictures, not millions. Should they train their own AI, or start from one that can already see?"
+  built: "The same model, trained twice to tell pizza, steak and sushi apart: once from nothing, and once from a version that had already learned from a huge photo collection."
+  proof: "From nothing, it mostly guessed: right one time in three. Starting from the trained version, it was right about nine times in ten."
 problem: >-
   The ViT paper claims Transformers need very large datasets because they lack the built-in assumptions of
   convolutional networks. Most teams have hundreds of images, not millions. So does that claim hold at small scale,
@@ -29,7 +34,7 @@ links:
   github: https://github.com/Med00amine/Replicate_ViT_Paper
 ---
 
-**Paper → code, line by line.** Patch embedding as a 16×16 strided convolution, pre-LayerNorm multi-head
+**From paper to code, line by line.** Patch embedding as a 16×16 strided convolution, pre-LayerNorm multi-head
 self-attention, the MLP block, twelve stacked encoder layers and the class-token head, each mapped to the paper's
 four equations. The `torchinfo` summary matches ViT-B/16 exactly: 85,800,963 parameters, 197 tokens × 768
 dimensions.
@@ -43,4 +48,4 @@ set (each image is worth ~1.3 points), no augmentation. The 52 % at the last epo
 out as noise, not convergence.
 
 **The business takeaway.** With a small dataset, start from a strong pretrained model and adapt it. It is faster,
-cheaper and far more accurate, and it is the default I recommend to clients before any custom training.
+cheaper and far more accurate, and it is the default we recommend to clients before any custom training.

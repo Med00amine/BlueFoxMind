@@ -1,5 +1,5 @@
 ---
-title: API de prédiction d’attrition client
+title: "Alerte : ces clients risquent de partir"
 tagline: Un modèle de churn livré sous forme d’API testée et conteneurisée sur AWS, avec un niveau de risque et une action recommandée pour chaque client.
 kind: personal
 status: completed
@@ -9,6 +9,11 @@ featured: false
 order: 4
 cover: ../../../assets/projects/churn-cover.png
 coverAlt: "Un profil client envoyé à POST /predict et la réponse de l’API : churn, probabilité 0,81, risque élevé, avec une action de fidélisation recommandée."
+plain:
+  what: "Vous dit quels clients risquent de partir bientôt, et propose quoi faire."
+  why: "Ces prévisions restent souvent sur l’ordinateur d’un seul expert. Ceux qui parlent aux clients ne les voient jamais."
+  built: "Un petit service en ligne. Envoyez-lui la fiche d’un client : il répond avec un niveau de risque (faible, moyen ou élevé) et une action, comme proposer une remise."
+  proof: "Des tests automatiques tournent à chaque modification : une version cassée se voit avant la mise en ligne. Nous n’avons pas encore publié sa précision."
 problem: >-
   La plupart des modèles de churn restent dans un notebook : le data scientist obtient un bon score, mais personne
   aux ventes ou au support ne peut s’en servir, et personne ne sait s’il fonctionne encore après la prochaine
@@ -55,5 +60,5 @@ renvoie une erreur claire au lieu d’une mauvaise prédiction silencieuse.
 dans un pipeline scikit-learn : l’API applique exactement les transformations de l’entraînement. Le réentraînement
 tient en une commande ; le chemin du modèle se configure par variable d’environnement.
 
-**Déployé de façon simple et fiable.** GitHub → EC2 → Docker → FastAPI, avec un endpoint `/health` pour la
-supervision et des tests à chaque push et pull request.
+**Déployé de façon simple et fiable.** De GitHub à EC2, dans une seule image Docker qui exécute FastAPI, avec un
+endpoint `/health` pour la supervision et des tests à chaque push et pull request.

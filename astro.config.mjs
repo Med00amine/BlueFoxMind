@@ -2,8 +2,9 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
+import finishPages from './src/integrations/finish-pages.mjs';
 
-// TODO(amine): keep in sync with SITE.url in src/config.ts once the domain is live.
+// If the domain ever changes: here, SITE.url in src/config.ts, and public/robots.txt.
 const SITE_URL = 'https://bluefoxmind.com';
 
 export default defineConfig({
@@ -21,7 +22,8 @@ export default defineConfig({
       i18n: { defaultLocale: 'en', locales: { en: 'en', fr: 'fr' } },
       filter: (page) => !page.includes('/404'),
     }),
+    finishPages(),
   ],
   vite: { plugins: [tailwindcss()] },
-  prefetch: { prefetchAll: false, defaultStrategy: 'hover' },
+  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
 });

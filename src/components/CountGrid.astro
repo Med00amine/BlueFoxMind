@@ -1,0 +1,52 @@
+---
+/**
+ * One square per test, so that a score can be seen and not only read.
+ * Light: right at once. Dark: needed a second look. Red: wrong. The last two are grouped at the end, where they are easy to count.
+ */
+interface Props {
+  total: number;
+  /** Squares per line. Choose a divisor of the total, so that the last line is full. */
+  cols: number;
+  second?: number;
+  wrong?: number;
+  label: string;
+}
+const { total, cols, second = 0, wrong = 0, label } = Astro.props;
+const rows = Math.ceil(total / cols);
+const right = total - second - wrong;
+const gap = cols > 70 ? 0.24 : cols > 40 ? 0.22 : 0.16;
+const side = +(1 - gap).toFixed(2);
+
+/** A run of squares from one position to another, as whole lines plus what is left over. */
+function run(from: number, to: number) {
+  const out: { x: number; y: number; w: number; h: number }[] = [];
+  let i = from;
+  while (i < to) {
+    const x = i % cols, y = Math.floor(i / cols);
+    const lines = x === 0 ? Math.floor((to - i) / cols) : 0;
+    if (lines > 0) { out.push({ x: 0, y, w: cols, h: lines }); i += lines * cols; }
+    else { const w = Math.min(cols - x, to - i); out.push({ x, y, w, h: 1 }); i += w; }
+  }
+  return out;
+}
+const groups = [
+  { tone: 'right', cells: run(0, right) },
+  { tone: 'second', cells: run(right, right + second) },
+  { tone: 'wrong', cells: run(right + second, total) },
+];
+const id = `cg-${total}`;
+---
+<svg role="img" aria-label={label} viewBox={`0 0 ${cols} ${rows}`} class="block h-auto w-full max-w-[540px]">
+  <defs>
+    {groups.map((g) => (
+      <pattern id={`${id}-${g.tone}`} width="1" height="1" patternUnits="userSpaceOnUse"><rect width={side} height={side} rx={cols > 40 ? 0 : 0.12} class={g.tone} /></pattern>
+    ))}
+  </defs>
+  {groups.map((g) => g.cells.map((r) => <rect x={r.x} y={r.y} width={r.w} height={r.h} fill={`url(#${id}-${g.tone})`} />))}
+</svg>
+
+<style>
+  .right { fill: var(--count-right); }
+  .second { fill: var(--accent); }
+  .wrong { fill: var(--count-wrong); }
+</style>

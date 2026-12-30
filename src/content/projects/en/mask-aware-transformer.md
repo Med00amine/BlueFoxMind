@@ -1,6 +1,6 @@
 ---
 # TODO(amine): add the conference full name, proceedings/DOI link (links.paper) and final publication date.
-title: Mask-Aware Transformer for food-fraud detection
+title: "Spotting fake honey when the evidence is hidden"
 tagline: Published research. A model that stays reliable when an adversary deliberately hides the data that would expose fraud.
 kind: research
 status: completed
@@ -10,6 +10,11 @@ featured: false
 order: 5
 cover: ../../../assets/projects/paper-title.png
 coverAlt: "First page of the paper: title, authors from the Faculty of Sciences of Tunis, and the abstract."
+plain:
+  what: "Published research: a way to spot honey mixed with sugar syrup, even when the cheat hides the evidence."
+  why: "Light can show that honey is not pure. But a cheat can remove exactly the part of the measurement that gives it away, and most methods then fill the gap with an average."
+  built: "A model that does not fill the gap. It treats the missing part as a clue."
+  proof: "With 70% of the measurement gone, it scored 0.88 out of 1. The best other method scored 0.79."
 problem: >-
   Spectroscopy can detect adulterated food quickly and without destroying the sample, but real spectra are often
   incomplete. Worse, a fraudster can deliberately suppress the exact wavelengths that would reveal the fraud. The

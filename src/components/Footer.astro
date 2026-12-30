@@ -13,37 +13,39 @@ const links = [
   { href: '/about', label: t(lang, 'nav.about') },
   { href: '/contact', label: t(lang, 'nav.contact') },
 ];
+const direct = [
+  { href: CONTACT.whatsappLink, label: 'WhatsApp' },
+  { href: CONTACT.linkedin, label: 'LinkedIn', me: true },
+  { href: CONTACT.github, label: 'GitHub', me: true },
+];
+const item = 'inline-flex min-h-10 items-center text-muted underline-offset-4 transition-colors duration-150 hover:text-fg hover:underline';
 ---
-<footer class="border-t border-line mt-auto">
-  <div class="container-x grid gap-10 py-14 sm:grid-cols-[1.4fr_1fr_1fr]">
-    <div class="space-y-4">
-      <a href={localePath(lang, '/')} class="inline-flex items-center gap-2.5">
-        <FoxMark class="h-7 w-7" />
-        <span class="font-semibold tracking-tight">BlueFox<span class="text-muted font-medium"> Mind</span></span>
+<footer class="mt-auto border-t border-line">
+  <div class="container-x grid gap-x-10 gap-y-9 py-14 sm:grid-cols-[1.7fr_1fr_1.1fr]">
+    <div>
+      <a href={localePath(lang, '/')} class="inline-flex min-h-11 items-center gap-2.5 rounded-lg">
+        <FoxMark class="h-8 w-8" />
+        <span class="text-[1.15rem] font-bold tracking-tight">BlueFox Mind</span>
       </a>
-      <p class="font-serif text-2xl leading-snug">{t(lang, 'footer.tagline')}</p>
-      <p class="text-sm text-muted max-w-sm">{t(lang, 'footer.based')}</p>
+      <p class="mt-3 max-w-[20rem] text-[1.5rem] leading-tight font-bold tracking-tight">{t(lang, 'footer.tagline')}</p>
+      <p class="mt-3 max-w-[22rem] text-muted">{t(lang, 'footer.based')}</p>
     </div>
 
-    <nav aria-label="Footer">
-      <ul class="space-y-2.5 text-sm">
-        {links.map((l) => <li><a class="text-muted hover:text-fg transition-colors" href={localePath(lang, l.href)}>{l.label}</a></li>)}
+    <nav aria-label={lang === 'fr' ? 'Pied de page' : 'Footer'}>
+      <ul>
+        {links.map((l) => <li><a class={item} href={localePath(lang, l.href)}>{l.label}</a></li>)}
       </ul>
     </nav>
 
-    <div>
-      <ul class="space-y-2.5 text-sm">
-        <li><a class="text-fg font-medium hover:text-accent transition-colors" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
-        <li><a class="text-muted hover:text-fg transition-colors" href={CONTACT.linkedin} rel="me noopener" target="_blank">LinkedIn ↗</a></li>
-        <li><a class="text-muted hover:text-fg transition-colors" href={CONTACT.github} rel="me noopener" target="_blank">GitHub ↗</a></li>
-        <li><a class="text-muted hover:text-fg transition-colors" href={CONTACT.whatsappLink} rel="noopener" target="_blank">WhatsApp ↗</a></li>
-      </ul>
-    </div>
+    <ul>
+      <li><a class="link inline-flex min-h-10 items-center font-semibold" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
+      {direct.map((l) => <li><a class={item} href={l.href} rel={l.me ? 'me noopener' : 'noopener'} target="_blank">{l.label}</a></li>)}
+    </ul>
   </div>
-  <div class="border-t border-line">
-    <div class="container-x flex flex-col gap-2 py-6 text-xs text-faint sm:flex-row sm:items-center sm:justify-between">
-      <p>© {year} {SITE.name} · {SITE.founder}. {t(lang, 'footer.rights')}</p>
-      <p>Built with Astro · Self-hosted on a home server via Cloudflare Tunnel</p>
+  <div class="container-x text-[0.95rem] text-faint">
+    <div class="border-t border-line py-7">
+      <p>© {year} {SITE.name}. {t(lang, 'footer.founded')}</p>
+      <p class="mt-1 max-w-[46rem]">{t(lang, 'footer.type')}</p>
     </div>
   </div>
 </footer>

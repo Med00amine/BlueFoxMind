@@ -1,135 +1,185 @@
 ---
+/** The company page (address kept at /about so that existing links still work). */
 import { Image } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import FoxMark from '@/components/FoxMark.astro';
-import { CONTACT, HAS_FOUNDER_PHOTO } from '@/config';
+import { CONTACT } from '@/config';
+import founderPhoto from '@/assets/founder.jpg';
 import { type Lang, localePath, t } from '@/i18n/ui';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const founderPhotos = import.meta.glob<{ default: ImageMetadata }>('/src/assets/founder.{jpg,jpeg,png,webp}', { eager: true });
-const founderPhoto = HAS_FOUNDER_PHOTO ? Object.values(founderPhotos)[0]?.default : undefined;
 
-const skills = [
-  { k: 'LLM & RAG', v: ['Retrieval-augmented generation', 'Embeddings & vector search (ChromaDB)', 'Local LLMs (Ollama, Qwen)', 'Claude / OpenAI APIs', 'Evaluation sets & guardrails', 'OCR (EasyOCR, Tesseract)'] },
-  { k: 'Machine learning', v: ['PyTorch', 'scikit-learn', 'Transformers & ViT', 'Calibration & explainability (Grad-CAM)', 'Missing-data robustness', 'Optuna'] },
-  { k: 'Speech & audio', v: ['Text-to-speech pipelines', 'Speech recognition for QA', 'Lip-sync & video models', 'ffmpeg', 'DAISY 3 accessible audio'] },
-  { k: 'Engineering & MLOps', v: ['Python', 'FastAPI & Pydantic', 'Docker & Compose', 'GitHub Actions CI', 'AWS (EC2, S3)', 'PostgreSQL, SQLite', 'React & TypeScript'] },
-];
+const tech = {
+  docs: ['Retrieval-augmented generation (RAG)', 'Vector search (ChromaDB)', 'Local models (Ollama, Qwen)', 'Claude and OpenAI APIs', 'OCR (EasyOCR, Tesseract)'],
+  ml: ['PyTorch', 'scikit-learn', 'Vision Transformers', 'Calibration, Grad-CAM', 'Missing-data robustness'],
+  audio: ['Text-to-speech', 'Speech recognition', 'DAISY 3 audiobooks', 'Lip-sync models', 'ffmpeg'],
+  run: ['Python, FastAPI', 'React, TypeScript', 'Docker, GitHub Actions', 'AWS (EC2, S3)', 'PostgreSQL, SQLite'],
+};
 
 const c = {
   en: {
-    title: 'About',
-    description: 'Amine Bouzoffara, AI engineer in Tunis and founder of BlueFox Mind. RAG assistants with citations, ML in production, speech AI, and research on robust machine learning.',
-    eyebrow: 'About the founder',
-    h1: 'I build AI you can check.',
-    story: [
-      'I’m Amine Bouzoffara, an AI engineer based in Tunis, Tunisia. BlueFox Mind is my studio: a small, deliberate way to work directly with companies that want AI they can trust, without an agency between us.',
-      'My path started in research. At the Faculty of Sciences of Tunis I worked on a hard, unglamorous problem: how machine-learning models behave when data is missing, and what happens when it is missing on purpose. That work became a published paper on a transformer that learns from the pattern of what is absent, instead of papering over it.',
-      'The habit stayed with me: measure the thing, show the evidence, and say plainly what is not verified yet. Today I apply it to systems people use every day: an assistant that answers medical students from their own courses with the exact slide, a pipeline that narrates and machine-checks accessible audiobooks, a satellite land-cover service chosen by how it performs on real scenes rather than a leaderboard.',
-      'I work best with teams that have a concrete problem and real data: documents nobody can search, a model stuck in a notebook, audio that must be produced at scale without errors. You talk to me from the first call to the last deployment.',
+    title: 'Company',
+    description: 'BlueFox Mind is an AI company in Tunis, founded by Amine Bouzoffara. We build AI tools that companies in Europe and the USA can check for themselves.',
+    h1: 'We build AI you can check.',
+    lead: 'BlueFox Mind is an AI company in Tunis. We build tools that companies in Europe and the USA can put to work, and we show how well each one does before anyone relies on it.',
+    whyTitle: 'Why we exist',
+    why: [
+      'Many AI demos impress in a meeting and then fail on real documents. The trouble is that nothing in the answer tells you which one you are looking at: a wrong answer reads exactly like a right one.',
+      'So we build the check together with the tool. An assistant shows the page. An audiobook is listened to before it leaves. A map says where it is not sure. If we cannot show you that something works, we tell you that too.',
     ],
-    skillsTitle: 'Skills',
-    eduTitle: 'Education',
-    langTitle: 'Languages',
-    // TODO(amine): check the language levels (EN + FR versions).
-    langs: [['Arabic', 'Native'], ['French', 'Fluent (professional)'], ['English', 'Fluent (professional)']],
-    whereTitle: 'Where & when',
-    where: 'Tunis, Tunisia · UTC+1. Same working day as most of Europe; mornings overlap with the US East Coast. Remote-first, on-site in Europe on request.',
-    researchTitle: 'Research',
-    researchText: 'Published work on robust classification under missing data.',
-    researchCta: 'See research',
-    cta: 'Let’s talk about your project',
+    rulesTitle: 'Five rules we follow on every project',
+    rules: [
+      { t: 'Show the source', d: 'An answer without a page number is only an opinion. Our assistants point to the exact page.', see: 'MedStudy AI', slug: 'medstudy-ai' },
+      { t: 'Check the work before you see it', d: 'A second system listens to every passage of an audiobook. When it is not sure, a person listens too.', see: 'Soni2 × ONCE', slug: 'accessible-audiobooks' },
+      { t: 'Publish the mistakes', d: 'We show our worst errors next to our best scores, so you know where a tool stops being reliable.', see: 'TerraLens', slug: 'terralens' },
+      { t: 'A person has the last word', d: 'Our writing tools cannot send a message that nobody has approved, word for word.', see: 'The writing tools', slug: 'llm-guardrails' },
+      { t: 'Your data stays yours', d: 'When documents must not leave the building, the tool runs on a machine you own.', see: 'Our own server', slug: 'home-lab' },
+    ],
+    canTitle: 'What we know how to do',
+    canLead: 'In plain words first. The names underneath are for your engineers.',
+    can: [
+      { t: 'Find answers in documents', d: 'Contracts, manuals, courses, scanned pages.', v: tech.docs },
+      { t: 'Predict and recognise', d: 'Who may leave, what is in a picture, what looks wrong.', v: tech.ml },
+      { t: 'Speak and listen', d: 'Voices that read, and systems that check what was said.', v: tech.audio },
+      { t: 'Put it to work', d: 'Online, on your servers, tested at every change.', v: tech.run },
+    ],
+    leadTitle: 'Who leads it',
+    role: 'Founder and lead AI engineer',
+    bio: [
+      'Amine Bouzoffara founded BlueFox Mind and leads every project, from the first call to the handover.',
+      'It started in research, at the Faculty of Sciences of Tunis, with a hard and unglamorous question: how does an AI behave when data is missing, and what if someone removed it on purpose? The answer became a published paper with Ismail Hssouna and Leila Ben Othman.',
+    ],
+    facts: [
+      // TODO(amine): EDUCATION_TBD, exact degree name(s) and years.
+      { k: 'Studied at', v: 'Faculty of Sciences of Tunis, University of Tunis El Manar, computer science' },
+      // TODO(amine): check the language levels (EN + FR versions).
+      { k: 'Speaks', v: 'Arabic, French and English' },
+      { k: 'Works from', v: 'Tunis (UTC+1). Remote first, on site in Europe on request' },
+    ],
+    linkedin: 'LinkedIn', github: 'Code on GitHub', research: 'The research',
+    checkTitle: 'Check us, too',
+    checkText: 'The code of most of our projects is public, and so are the numbers. Look before you call.',
+    checkWork: 'See our work',
   },
   fr: {
-    title: 'À propos',
-    description: 'Amine Bouzoffara, ingénieur IA à Tunis et fondateur de BlueFox Mind. Assistants RAG avec citations, ML en production, IA vocale et recherche en apprentissage robuste.',
-    eyebrow: 'Le fondateur',
-    h1: 'Je construis une IA que l’on peut vérifier.',
-    story: [
-      'Je suis Amine Bouzoffara, ingénieur IA à Tunis. BlueFox Mind est mon studio : une façon délibérément simple de travailler directement avec les entreprises qui veulent une IA digne de confiance, sans agence entre nous.',
-      'Mon parcours a commencé par la recherche. À la Faculté des Sciences de Tunis, j’ai travaillé sur un problème difficile et peu spectaculaire : le comportement des modèles d’apprentissage quand des données manquent, et quand elles manquent volontairement. Ce travail a donné un article publié sur un transformer qui apprend de la structure de l’absence, au lieu de la masquer.',
-      'J’en ai gardé une habitude : mesurer, montrer les preuves, et dire clairement ce qui n’est pas encore vérifié. Je l’applique aujourd’hui à des systèmes utilisés au quotidien : un assistant qui répond aux étudiants en médecine à partir de leurs cours avec la diapo exacte, une chaîne qui narre et vérifie automatiquement des livres audio accessibles, un service de cartographie satellite choisi pour ses performances sur des scènes réelles plutôt que sur un classement.',
-      'Je travaille au mieux avec des équipes qui ont un problème concret et de vraies données : des documents introuvables, un modèle bloqué dans un notebook, de l’audio à produire à grande échelle sans erreur. Vous me parlez du premier appel au dernier déploiement.',
+    title: 'L’entreprise',
+    description: 'BlueFox Mind, entreprise d’IA à Tunis fondée par Amine Bouzoffara, construit des outils d’IA que les entreprises d’Europe et des États-Unis peuvent vérifier.',
+    h1: 'Nous construisons une IA que l’on peut vérifier.',
+    lead: 'BlueFox Mind est une entreprise d’IA à Tunis. Nous construisons des outils que les entreprises d’Europe et des États-Unis peuvent mettre au travail, et nous montrons ce que chacun vaut avant que quiconque s’y fie.',
+    whyTitle: 'Pourquoi nous existons',
+    why: [
+      'Beaucoup de démos d’IA impressionnent en réunion, puis échouent sur de vrais documents. Le problème, c’est que rien dans la réponse ne vous dit dans quel cas vous êtes : une réponse fausse se lit exactement comme une réponse juste.',
+      'Nous construisons donc le contrôle en même temps que l’outil. Un assistant montre la page. Un livre audio est écouté avant de partir. Une carte dit où elle hésite. Et si nous ne pouvons pas vous prouver que quelque chose marche, nous vous le disons aussi.',
     ],
-    skillsTitle: 'Compétences',
-    eduTitle: 'Formation',
-    langTitle: 'Langues',
-    langs: [['Arabe', 'Langue maternelle'], ['Français', 'Courant (professionnel)'], ['Anglais', 'Courant (professionnel)']],
-    whereTitle: 'Où et quand',
-    where: 'Tunis, Tunisie · UTC+1. Même journée de travail que la plupart de l’Europe ; matinées communes avec la côte Est américaine. À distance en priorité, sur site en Europe sur demande.',
-    researchTitle: 'Recherche',
-    researchText: 'Travaux publiés sur la classification robuste en présence de données manquantes.',
-    researchCta: 'Voir la recherche',
-    cta: 'Parlons de votre projet',
+    rulesTitle: 'Cinq règles que nous suivons sur chaque projet',
+    rules: [
+      { t: 'Montrer la source', d: 'Une réponse sans numéro de page n’est qu’une opinion. Nos assistants indiquent la page exacte.', see: 'MedStudy AI', slug: 'medstudy-ai' },
+      { t: 'Vérifier le travail avant vous', d: 'Un second système écoute chaque passage d’un livre audio. Quand il n’est pas sûr, une personne écoute aussi.', see: 'Soni2 × ONCE', slug: 'accessible-audiobooks' },
+      { t: 'Publier les erreurs', d: 'Nous montrons nos pires erreurs à côté de nos meilleurs scores, pour que vous sachiez où un outil cesse d’être fiable.', see: 'TerraLens', slug: 'terralens' },
+      { t: 'Laisser le dernier mot à une personne', d: 'Nos outils d’écriture ne peuvent pas envoyer un message que personne n’a approuvé, mot pour mot.', see: 'Les outils d’écriture', slug: 'llm-guardrails' },
+      { t: 'Vos données restent à vous', d: 'Quand des documents ne doivent pas quitter vos locaux, l’outil tourne sur une machine qui vous appartient.', see: 'Notre propre serveur', slug: 'home-lab' },
+    ],
+    canTitle: 'Ce que nous savons faire',
+    canLead: 'En mots simples d’abord. Les noms en dessous sont pour vos ingénieurs.',
+    can: [
+      { t: 'Trouver des réponses dans des documents', d: 'Contrats, manuels, cours, pages scannées.', v: ['Génération augmentée par récupération (RAG)', 'Recherche vectorielle (ChromaDB)', 'Modèles locaux (Ollama, Qwen)', 'API Claude et OpenAI', 'OCR (EasyOCR, Tesseract)'] },
+      { t: 'Prévoir et reconnaître', d: 'Qui risque de partir, que montre une image, qu’est-ce qui cloche.', v: ['PyTorch', 'scikit-learn', 'Vision Transformers', 'Calibration, Grad-CAM', 'Robustesse aux données manquantes'] },
+      { t: 'Parler et écouter', d: 'Des voix qui lisent, et des systèmes qui vérifient ce qui a été dit.', v: ['Synthèse vocale', 'Reconnaissance vocale', 'Livres audio DAISY 3', 'Modèles de synchronisation labiale', 'ffmpeg'] },
+      { t: 'Mettre au travail', d: 'En ligne, sur vos serveurs, testé à chaque modification.', v: tech.run },
+    ],
+    leadTitle: 'Qui la dirige',
+    role: 'Fondateur et ingénieur IA principal',
+    bio: [
+      'Amine Bouzoffara a fondé BlueFox Mind et dirige chaque projet, du premier appel à la remise de l’outil.',
+      'Tout a commencé par la recherche, à la Faculté des Sciences de Tunis, avec une question difficile et peu spectaculaire : comment se comporte une IA quand des données manquent, et si quelqu’un les a retirées exprès ? La réponse est devenue un article publié avec Ismail Hssouna et Leila Ben Othman.',
+    ],
+    facts: [
+      { k: 'Études', v: 'Faculté des Sciences de Tunis, Université de Tunis El Manar, informatique' },
+      { k: 'Langues', v: 'Arabe, français et anglais' },
+      { k: 'Lieu', v: 'Tunis (UTC+1). À distance en priorité, sur site en Europe sur demande' },
+    ],
+    linkedin: 'LinkedIn', github: 'Code sur GitHub', research: 'La recherche',
+    checkTitle: 'Vérifiez-nous aussi',
+    checkText: 'Le code de la plupart de nos projets est public, et les chiffres aussi. Regardez avant d’appeler.',
+    checkWork: 'Voir nos réalisations',
   },
 }[lang];
 ---
 <BaseLayout lang={lang} title={c.title} description={c.description} path="/about">
-  <section class="container-x grid gap-12 pt-16 pb-16 sm:pt-24 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
-    <div>
-      <p class="eyebrow" data-reveal>{c.eyebrow}</p>
-      <h1 class="display mt-4 text-5xl sm:text-7xl" data-reveal style="--reveal-delay:60ms">{c.h1}</h1>
-      <div class="mt-10 space-y-5 text-lg leading-relaxed text-muted" data-reveal style="--reveal-delay:120ms">
-        {c.story.map((p, i) => <p class:list={[i === 0 && 'text-fg']}>{p}</p>)}
-      </div>
-      <div class="mt-10 flex flex-wrap gap-3" data-reveal>
-        <a href={localePath(lang, '/contact#book')} class="btn btn-primary">{t(lang, 'cta.book')}</a>
-        <a href={CONTACT.linkedin} target="_blank" rel="me noopener" class="btn btn-ghost">LinkedIn ↗</a>
-        <a href={CONTACT.github} target="_blank" rel="me noopener" class="btn btn-ghost">GitHub ↗</a>
-      </div>
-    </div>
-    <div class="lg:pt-24" data-reveal style="--reveal-delay:140ms">
-      {founderPhoto ? (
-        <Image src={founderPhoto} alt="Amine Bouzoffara" widths={[400, 720]} sizes="(min-width:1024px) 380px, 90vw" loading="eager" class="aspect-[4/5] w-full rounded-3xl object-cover border border-line" />
-      ) : (
-        <div class="grid aspect-[4/5] w-full place-items-center rounded-3xl border border-line bg-accent-soft">
-          <!-- Fallback when HAS_FOUNDER_PHOTO is false -->
-          <FoxMark class="h-24 w-24" />
-        </div>
-      )}
+  <section class="container-x pt-12 pb-14 sm:pt-18 sm:pb-20">
+    <h1 class="display max-w-[14ch] text-[3rem] sm:text-[4.8rem]">{c.h1}</h1>
+    <p class="mt-6 max-w-[46rem] text-[1.35rem] leading-[1.45] text-muted">{c.lead}</p>
+  </section>
+
+  <section class="border-t border-line bg-elev" aria-labelledby="why-title">
+    <div class="container-x section grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+      <h2 id="why-title" class="section-title">{c.whyTitle}</h2>
+      <div class="space-y-5 text-[1.18rem] leading-relaxed">{c.why.map((p) => <p class="max-w-[62ch]">{p}</p>)}</div>
     </div>
   </section>
 
-  <section class="section border-t border-line" aria-labelledby="skills-title">
+  <section class="section border-t border-line" aria-labelledby="rules-title">
     <div class="container-x">
-      <h2 id="skills-title" class="section-title" data-reveal>{c.skillsTitle}</h2>
+      <h2 id="rules-title" class="section-title max-w-[20ch]">{c.rulesTitle}</h2>
+      <ul class="mt-9 divide-y divide-line border-y border-line" role="list">
+        {c.rules.map((r) => (
+          <li class="grid gap-x-12 gap-y-2 py-6 lg:grid-cols-[0.8fr_1.2fr] lg:items-baseline">
+            <h3 class="text-[1.45rem] leading-tight font-bold">{r.t}</h3>
+            <p class="max-w-[62ch] text-[1.08rem]">{r.d} <a class="link whitespace-nowrap" href={localePath(lang, `/projects/${r.slug}`)}>{r.see}</a></p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section border-t border-line bg-elev" aria-labelledby="lead-title">
+    <div class="container-x grid gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
+      <Image src={founderPhoto} alt="Amine Bouzoffara" widths={[400, 720]} sizes="(min-width:1024px) 380px, 90vw" class="order-last aspect-[4/5] w-full max-w-[17rem] rounded-[1.5rem] object-cover lg:order-first lg:max-w-sm" />
+      <div>
+        <h2 id="lead-title" class="section-title">{c.leadTitle}</h2>
+        <p class="mt-5 text-[1.35rem] font-bold">Amine Bouzoffara</p>
+        <p class="text-muted">{c.role}</p>
+        <div class="mt-5 space-y-4 text-[1.12rem] leading-relaxed">{c.bio.map((p) => <p class="max-w-[62ch]">{p}</p>)}</div>
+        <dl class="mt-7 divide-y divide-line border-y border-line">
+          {c.facts.map((f) => (
+            <div class="grid gap-x-6 py-3.5 sm:grid-cols-[8rem_1fr]"><dt class="text-muted">{f.k}</dt><dd>{f.v}</dd></div>
+          ))}
+        </dl>
+        <p class="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-[1.05rem] font-semibold">
+          <a class="link" href={CONTACT.linkedin} target="_blank" rel="me noopener">{c.linkedin}</a>
+          <a class="link" href={CONTACT.github} target="_blank" rel="me noopener">{c.github}</a>
+          <a class="link" href={localePath(lang, '/research')}>{c.research}</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section border-t border-line" aria-labelledby="can-title">
+    <div class="container-x">
+      <h2 id="can-title" class="section-title">{c.canTitle}</h2>
+      <p class="lead mt-4">{c.canLead}</p>
       <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {skills.map((s, i) => (
-          <div class="card p-6" data-reveal style={`--reveal-delay:${i * 70}ms`}>
-            <h3 class="font-semibold">{s.k}</h3>
-            <ul class="mt-4 space-y-2 text-sm text-muted">
-              {s.v.map((x) => <li>{x}</li>)}
-            </ul>
+        {c.can.map((s) => (
+          <div class="card flex flex-col p-6">
+            <h3 class="text-[1.25rem] leading-tight font-bold">{s.t}</h3>
+            <p class="mt-2.5">{s.d}</p>
+            <ul class="mt-auto space-y-1.5 pt-6 text-[0.98rem] text-muted">{s.v.map((x) => <li>{x}</li>)}</ul>
           </div>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="section border-t border-line bg-elev/50">
-    <div class="container-x grid gap-10 md:grid-cols-2 lg:grid-cols-4">
-      <div data-reveal>
-        <h2 class="text-xs font-semibold uppercase tracking-[0.12em] text-muted">{c.eduTitle}</h2>
-        <!-- TODO(amine): EDUCATION_TBD, exact degree name(s) and years (e.g. "BSc Computer Science, 2025 · MSc Data Science, in progress"). -->
-        <p class="mt-4 font-medium">Faculty of Sciences of Tunis</p>
-        <p class="text-sm text-muted">University of Tunis El Manar · Department of Computer Science</p>
+  <section class="room">
+    <div class="container-x flex flex-col items-start gap-8 py-16 sm:py-20 lg:flex-row lg:items-end lg:justify-between">
+      <div>
+        <h2 class="section-title">{c.checkTitle}</h2>
+        <p class="mt-4 max-w-[34rem] text-[1.2rem] text-white/85">{c.checkText}</p>
       </div>
-      <div data-reveal style="--reveal-delay:70ms">
-        <h2 class="text-xs font-semibold uppercase tracking-[0.12em] text-muted">{c.langTitle}</h2>
-        <ul class="mt-4 space-y-2">
-          {c.langs.map(([l, lvl]) => <li class="flex justify-between gap-4 text-sm"><span class="font-medium">{l}</span><span class="text-muted">{lvl}</span></li>)}
-        </ul>
-      </div>
-      <div data-reveal style="--reveal-delay:140ms">
-        <h2 class="text-xs font-semibold uppercase tracking-[0.12em] text-muted">{c.whereTitle}</h2>
-        <p class="mt-4 text-sm text-muted leading-relaxed">{c.where}</p>
-      </div>
-      <div data-reveal style="--reveal-delay:210ms">
-        <h2 class="text-xs font-semibold uppercase tracking-[0.12em] text-muted">{c.researchTitle}</h2>
-        <p class="mt-4 text-sm text-muted leading-relaxed">{c.researchText}</p>
-        <a href={localePath(lang, '/research')} class="link mt-3 inline-block text-sm font-medium">{c.researchCta} →</a>
-      </div>
+      <p class="flex flex-wrap gap-3">
+        <a href={localePath(lang, '/contact#book')} class="btn btn-paper btn-lg">{t(lang, 'cta.book')}</a>
+        <a href={localePath(lang, '/projects')} class="btn btn-lg border border-white/45 text-white hover:border-white hover:bg-white/10">{c.checkWork}</a>
+      </p>
     </div>
   </section>
 </BaseLayout>

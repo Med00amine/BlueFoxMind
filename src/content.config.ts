@@ -8,7 +8,7 @@ export const TAGS = ['RAG', 'MLOps', 'Speech', 'Research', 'Tools'] as const;
  * One case study = one Markdown file per language:
  *   src/content/projects/en/<slug>.md   (required)
  *   src/content/projects/fr/<slug>.md   (optional; falls back to English)
- * The Markdown body is the "What I built" section.
+ * The Markdown body is the "What we built" section.
  */
 const projects = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
@@ -28,6 +28,16 @@ const projects = defineCollection({
       draft: z.boolean().default(false),
       cover: image().optional(),
       coverAlt: z.string().optional(),
+      /**
+       * The version for everyone: no technical words, no abbreviations. Shown first on cards and at the top of the page.
+       * The rest of the file is the detailed version, for people who want to know how it was done.
+       */
+      plain: z.object({
+        what: z.string(),
+        why: z.string(),
+        built: z.string(),
+        proof: z.string(),
+      }),
       problem: z.string(),
       /** Short "what I built" summary for cards; the Markdown body has the detail. */
       solution: z.string(),

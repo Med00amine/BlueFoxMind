@@ -1,5 +1,5 @@
 ---
-title: LLM tools with fact-checking guardrails
+title: "Writing tools that must quote their source"
 tagline: Two internal tools where the AI researches and drafts, but every claim must be backed by a verified quote, and a human approves every word.
 kind: personal
 status: completed
@@ -9,6 +9,11 @@ featured: false
 order: 6
 cover: ../../../assets/projects/guardrails-research.png
 coverAlt: Company research screen listing verbatim quotes with their source URL and date, with inferences kept apart.
+plain:
+  what: "Writing tools where the AI has to quote its source, and a person approves every word before it goes out."
+  why: "AI writes smoothly even when it invents a figure or a compliment. One false line to a client costs more trust than the tool saves time."
+  built: "Two tools for our own use. They read a company’s public pages, keep only facts they can quote word for word, and draft a message from those facts."
+  proof: "Every fact carries its quote, its web address and its date. Change one word of an approved message and it has to be approved again."
 problem: >-
   Language models write fluent text that may be false: an invented result, a made-up compliment, a wrong figure.
   In anything a business sends to a client, one unsupported claim costs more trust than the tool saves time.
@@ -44,7 +49,7 @@ gallery:
     caption: Drafts are built only from approved facts; editing a word cancels the approval. (Synthetic demo data.)
 ---
 
-I built these tools for my own business development, and they apply the same principle as every assistant I build
+We built these tools for our own business development, and they apply the same principle as every assistant we build
 for clients: **the AI may propose, but it must show its evidence, and a person decides.**
 
 **ClientHunt** finds companies hiring for AI and Python work from permitted sources, ranks them with a transparent

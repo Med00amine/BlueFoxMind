@@ -10,6 +10,11 @@ tags: [RAG]
 featured: false
 order: 50
 draft: true
+plain:
+  what: 'TODO(amine): what it is, in words anyone understands.'
+  why: 'TODO(amine): why it matters to the person who uses it.'
+  built: 'TODO(amine): what we built, no technical words.'
+  proof: 'TODO(amine): how we know it works, with a count ("23 of 26").'
 problem: 'TODO(amine): the client problem, in business terms.'
 solution: 'TODO(amine): what you built, in one or two sentences.'
 results:

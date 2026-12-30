@@ -13,115 +13,137 @@ const PAPER_URL: string | null = null;
 const c = {
   en: {
     title: 'Research',
-    description: 'Published research by Amine Bouzoffara on robust machine learning under missing data, plus paper replications.',
-    eyebrow: 'Research',
-    h1: 'Models that stay reliable when data goes missing.',
-    lead: 'Production data is never complete. My research asks what a model should do when inputs are missing, especially when they are missing for a reason.',
-    pub: 'Publication',
-    abstractTitle: 'In short',
+    description: 'What should an AI do when part of the information is missing? Published research by the founder of BlueFox Mind, explained in plain words.',
+    h1: 'What should an AI do when information is missing?',
+    lead: 'Real information always has holes: a broken sensor, an empty box on a form, a page cut off by the scanner. And sometimes someone hides the evidence on purpose. Our founder’s research is about not being fooled by that.',
+    plainTitle: 'Fake honey, hidden evidence',
+    plain: [
+      'Shine a light through honey and you can measure whether it was mixed with sugar syrup. But someone selling fake honey can remove exactly the part of the measurement that gives it away.',
+      'Most methods fill the hole with an average, and the clue is gone. This work does the opposite: it treats the hole itself as a clue. With 70% of the measurement gone, it scored 0.88 out of 1. The best other method scored 0.79.',
+      'The same thing happens in any company: when something is missing for a reason, the reason matters.',
+    ],
+    readCase: 'Read the full story',
+    paper: 'Read the paper',
+    pubTitle: 'For researchers',
+    pub: 'Published paper, AIDIST 2026',
     abstract: 'Spectroscopy can detect food fraud quickly, but real spectra are often incomplete, and a fraudster can deliberately hide the wavelengths that would expose them. Imputing the gaps erases that evidence. The Learnable Mask Transformer replaces each missing value with a trainable token and learns from the pattern of absence itself. On 8,675 honey samples it reaches an average F1 of 0.925 under adversarial missingness, and keeps F1 = 0.704 when 90 % of the spectrum is missing.',
-    readCase: 'Read the summary',
-    paper: 'Paper',
-    other: 'Other research work',
-    interests: 'Research interests',
-    interestList: ['Missing-data mechanisms (MCAR, MAR, MNAR)', 'Robust classification and imputation', 'Federated learning under incomplete data', 'Transformers for spectral and tabular data', 'Evaluation of retrieval-augmented generation'],
+    tableTitle: 'Average F1 score, by reason why the data is missing',
+    cols: ['Model', 'Hidden on purpose (MNAR)', 'Depends on other values (MAR)', 'By chance (MCAR)'],
+    ours: 'LMT (this paper)',
+    tableNote: 'Best way of filling the gaps shown for each other model. Average over 10 to 90 % of missing data.',
+    other: 'Other studies',
+    study: ['When good data goes bad', 'Five models trained on clean data, then tested on damaged data, to see which ones hold up and which way of filling the gaps helps most.'],
+    interests: 'Subjects we work on',
+    interestList: ['Why data is missing (MCAR, MAR, MNAR)', 'Robust classification and imputation', 'Federated learning with incomplete data', 'Transformers for spectral and tabular data', 'Measuring assistants that answer from documents'],
   },
   fr: {
     title: 'Recherche',
-    description: 'Recherche publiée par Amine Bouzoffara sur l’apprentissage automatique robuste aux données manquantes, et réplications d’articles.',
-    eyebrow: 'Recherche',
-    h1: 'Des modèles qui restent fiables quand les données manquent.',
-    lead: 'Les données de production ne sont jamais complètes. Mes recherches portent sur ce qu’un modèle doit faire quand des entrées manquent, surtout quand elles manquent pour une raison.',
-    pub: 'Publication',
-    abstractTitle: 'En bref',
+    description: 'Que doit faire une IA quand une partie de l’information manque ? La recherche publiée du fondateur de BlueFox Mind, expliquée en mots simples.',
+    h1: 'Que doit faire une IA quand l’information manque ?',
+    lead: 'Les vraies informations ont toujours des trous : un capteur en panne, une case vide dans un formulaire, une page coupée par le scanner. Et parfois, quelqu’un cache la preuve exprès. La recherche de notre fondateur consiste à ne pas s’y laisser prendre.',
+    plainTitle: 'Faux miel, preuve cachée',
+    plain: [
+      'En éclairant du miel, on peut mesurer s’il a été coupé au sirop de sucre. Mais celui qui vend du faux miel peut effacer justement la partie de la mesure qui le trahit.',
+      'La plupart des méthodes comblent le trou avec une moyenne, et l’indice disparaît. Ce travail fait l’inverse : il traite le trou lui-même comme un indice. Avec 70 % de la mesure effacée, il obtient 0,88 sur 1. La meilleure autre méthode obtient 0,79.',
+      'C’est pareil dans toute entreprise : quand quelque chose manque pour une raison, cette raison compte.',
+    ],
+    readCase: 'Lire l’histoire complète',
+    paper: 'Lire l’article',
+    pubTitle: 'Pour les chercheurs',
+    pub: 'Article publié, AIDIST 2026',
     abstract: 'La spectroscopie détecte rapidement la fraude alimentaire, mais les spectres réels sont souvent incomplets, et un fraudeur peut masquer volontairement les longueurs d’onde qui le trahiraient. Imputer les valeurs manquantes efface cette preuve. Le Learnable Mask Transformer remplace chaque valeur absente par un jeton entraînable et apprend de la structure même de l’absence. Sur 8 675 échantillons de miel, il atteint un F1 moyen de 0,925 en situation adverse, et conserve un F1 de 0,704 quand 90 % du spectre manque.',
-    readCase: 'Lire le résumé',
-    paper: 'Article',
-    other: 'Autres travaux de recherche',
-    interests: 'Thèmes de recherche',
-    interestList: ['Mécanismes de données manquantes (MCAR, MAR, MNAR)', 'Classification robuste et imputation', 'Apprentissage fédéré avec données incomplètes', 'Transformers pour données spectrales et tabulaires', 'Évaluation de la génération augmentée par récupération'],
+    tableTitle: 'Score F1 moyen, selon la raison pour laquelle les données manquent',
+    cols: ['Modèle', 'Cachées exprès (MNAR)', 'Selon d’autres valeurs (MAR)', 'Par hasard (MCAR)'],
+    ours: 'LMT (cet article)',
+    tableNote: 'Pour chaque autre modèle, la meilleure façon de combler les trous. Moyenne de 10 à 90 % de données manquantes.',
+    other: 'Autres études',
+    study: ['Quand de bonnes données s’abîment', 'Cinq modèles entraînés sur des données propres, puis testés sur des données abîmées, pour voir lesquels tiennent et quelle façon de combler les trous aide le plus.'],
+    interests: 'Nos sujets',
+    interestList: ['Pourquoi des données manquent (MCAR, MAR, MNAR)', 'Classification robuste et imputation', 'Apprentissage fédéré avec données incomplètes', 'Transformers pour données spectrales et tabulaires', 'Mesurer les assistants qui répondent à partir de documents'],
   },
 }[lang];
+const num = (s: string) => (lang === 'fr' ? s.replace('.', ',') : s);
+const rows = [
+  ['KNN + MICE', '0.857', '0.802', '0.899'],
+  ['Random Forest + MICE', '0.823', '0.788', '0.892'],
+  ['1D-CNN + MICE', '0.708', '0.717', '0.776'],
+  ['Transformer + Mean', '0.866', '0.816', '0.920'],
+];
 const others = research.filter((p) => p.slug !== 'mask-aware-transformer');
 ---
 <BaseLayout lang={lang} title={c.title} description={c.description} path="/research">
-  <section class="container-x pt-16 pb-12 sm:pt-24">
-    <p class="eyebrow" data-reveal>{c.eyebrow}</p>
-    <h1 class="display mt-4 max-w-4xl text-5xl sm:text-7xl" data-reveal style="--reveal-delay:60ms">{c.h1}</h1>
-    <p class="lead mt-6 max-w-2xl" data-reveal style="--reveal-delay:120ms">{c.lead}</p>
+  <section class="container-x pt-12 pb-14 sm:pt-18 sm:pb-18">
+    <h1 class="display max-w-[17ch] text-[2.8rem] sm:text-[4.4rem]">{c.h1}</h1>
+    <p class="mt-6 max-w-[46rem] text-[1.3rem] leading-[1.45] text-muted">{c.lead}</p>
   </section>
 
-  <section class="container-x pb-16">
-    <article class="card p-7 sm:p-10" data-reveal>
-      <p class="chip-accent">{c.pub} · AIDIST 2026</p>
-      <h2 class="mt-5 font-serif text-3xl sm:text-4xl leading-tight" lang="en">
-        A Mask-Aware Transformer for Spectral Food Adulteration Detection under Missing Not At Random Conditions
-      </h2>
-      <p class="mt-4 text-muted">Ismail Hssouna, <strong class="text-fg">Mohamed Amine Bouzoffara</strong>, Leila Ben Othman</p>
-      <p class="text-sm text-faint">Faculty of Sciences of Tunis, University of Tunis El Manar · LIPAH research lab</p>
+  <section class="border-t border-line bg-elev" aria-labelledby="plain-title">
+    <div class="container-x section grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+      <h2 id="plain-title" class="section-title">{c.plainTitle}</h2>
+      <div>
+        <div class="space-y-5 text-[1.18rem] leading-relaxed">{c.plain.map((p) => <p class="max-w-[62ch]">{p}</p>)}</div>
+        <p class="mt-8 flex flex-wrap gap-3">
+          <a href={localePath(lang, '/projects/mask-aware-transformer')} class="btn btn-primary btn-lg">{c.readCase}</a>
+          {PAPER_URL && <a href={PAPER_URL} target="_blank" rel="noopener" class="btn btn-ghost btn-lg">{c.paper}</a>}
+        </p>
+      </div>
+    </div>
+  </section>
 
-      <div class="mt-8 grid gap-8 lg:grid-cols-[1.4fr_1fr]">
-        <div>
-          <h3 class="text-xs font-semibold uppercase tracking-[0.12em] text-muted">{c.abstractTitle}</h3>
-          <p class="mt-3 leading-relaxed">{c.abstract}</p>
-          <div class="mt-6 flex flex-wrap gap-3">
-            <a href={localePath(lang, '/projects/mask-aware-transformer')} class="btn btn-primary">{c.readCase} →</a>
-            {PAPER_URL && <a href={PAPER_URL} target="_blank" rel="noopener" class="btn btn-ghost">{c.paper} ↗</a>}
-          </div>
-        </div>
-        <div class="overflow-x-auto rounded-xl border border-line">
-          <table class="w-full text-sm">
-            <caption class="sr-only">Average F1 by missingness mechanism</caption>
-            <thead class="bg-bg text-left text-xs uppercase tracking-wider text-muted">
-              <tr><th class="px-4 py-3">Model</th><th class="px-3 py-3">MNAR</th><th class="px-3 py-3">MAR</th><th class="px-3 py-3">MCAR</th></tr>
+  <section class="section border-t border-line" aria-labelledby="pub-title">
+    <div class="container-x">
+      <h2 id="pub-title" class="section-title">{c.pubTitle}</h2>
+      <article class="card mt-9 p-6 sm:p-10">
+        <p class="label">{c.pub}</p>
+        <h3 class="mt-2 max-w-[34ch] text-[1.6rem] leading-tight font-bold sm:text-[2rem]" lang="en">
+          A Mask-Aware Transformer for Spectral Food Adulteration Detection under Missing Not At Random Conditions
+        </h3>
+        <p class="mt-4">Ismail Hssouna, <strong>Mohamed Amine Bouzoffara</strong>, Leila Ben Othman</p>
+        <p class="text-muted">Faculty of Sciences of Tunis, University of Tunis El Manar. LIPAH research lab.</p>
+        <p class="mt-6 max-w-[72ch] leading-relaxed">{c.abstract}</p>
+
+        <div class="scroll mt-8 overflow-x-auto rounded-xl border border-line" tabindex="0" role="region" aria-label={c.tableTitle}>
+          <table class="w-full min-w-[34rem] text-left">
+            <caption class="px-5 py-3.5 text-left font-semibold">{c.tableTitle}</caption>
+            <thead class="border-y border-line bg-bg text-[0.95rem] text-muted">
+              <tr>{c.cols.map((h) => <th scope="col" class="px-5 py-3 align-bottom leading-snug font-semibold">{h}</th>)}</tr>
             </thead>
-            <tbody class="divide-y divide-line">
-              <tr><td class="px-4 py-2.5 text-muted">KNN + MICE</td><td class="px-3">0.857</td><td class="px-3">0.802</td><td class="px-3">0.899</td></tr>
-              <tr><td class="px-4 py-2.5 text-muted">Random Forest + MICE</td><td class="px-3">0.823</td><td class="px-3">0.788</td><td class="px-3">0.892</td></tr>
-              <tr><td class="px-4 py-2.5 text-muted">1D-CNN + MICE</td><td class="px-3">0.708</td><td class="px-3">0.717</td><td class="px-3">0.776</td></tr>
-              <tr><td class="px-4 py-2.5 text-muted">Transformer + Mean</td><td class="px-3">0.866</td><td class="px-3">0.816</td><td class="px-3">0.920</td></tr>
-              <tr class="bg-accent-soft font-semibold"><td class="px-4 py-2.5">LMT (ours)</td><td class="px-3">0.925</td><td class="px-3">0.870</td><td class="px-3">0.970</td></tr>
+            <tbody class="divide-y divide-line tabular-nums">
+              {rows.map(([m, ...v]) => <tr><th scope="row" class="px-5 py-3 font-normal text-muted">{m}</th>{v.map((x) => <td class="px-5">{num(x)}</td>)}</tr>)}
+              <tr class="bg-accent-soft font-bold"><th scope="row" class="px-5 py-3">{c.ours}</th>{['0.925', '0.870', '0.970'].map((x) => <td class="px-5">{num(x)}</td>)}</tr>
             </tbody>
           </table>
-          <p class="px-4 py-2 text-xs text-faint">Best imputer per baseline shown; average over missing rates 10–90 %.</p>
         </div>
-      </div>
-    </article>
+        <p class="mt-3 text-[0.95rem] text-muted">{c.tableNote}</p>
+      </article>
+    </div>
   </section>
 
-  <section class="container-x grid gap-10 pb-24 lg:grid-cols-[1.4fr_1fr]">
-    <div>
-      <h2 class="section-title" data-reveal>{c.other}</h2>
-      <ul class="mt-8 divide-y divide-line border-y border-line">
-        {others.map((p) => (
-          <li data-reveal>
-            <a href={localePath(lang, `/projects/${p.slug}`)} class="group flex items-start justify-between gap-6 py-6">
-              <span>
-                <span class="block text-lg font-semibold group-hover:text-accent transition-colors">{p.data.title}</span>
-                <span class="mt-1 block text-sm text-muted">{p.data.tagline}</span>
-              </span>
-              <span class="text-accent transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+  <section class="section border-t border-line bg-elev">
+    <div class="container-x grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
+      <div>
+        <h2 class="section-title">{c.other}</h2>
+        <ul class="mt-7 divide-y divide-line border-y border-line" role="list">
+          {others.map((p) => (
+            <li class="py-5">
+              <a href={localePath(lang, `/projects/${p.slug}`)} class="group block">
+                <span class="block text-[1.25rem] leading-snug font-bold group-hover:text-accent">{p.data.title}</span>
+                <span class="mt-1 block text-muted">{p.data.plain.what}</span>
+              </a>
+            </li>
+          ))}
+          <li class="py-5">
+            <a href="https://github.com/Med00amine/Robust-classification-missing-data-study" target="_blank" rel="noopener" class="group block">
+              <span class="block text-[1.25rem] leading-snug font-bold group-hover:text-accent">{c.study[0]}</span>
+              <span class="mt-1 block text-muted">{c.study[1]}</span>
             </a>
           </li>
-        ))}
-        <li data-reveal>
-          <a href="https://github.com/Med00amine/Robust-classification-missing-data-study" target="_blank" rel="noopener" class="group flex items-start justify-between gap-6 py-6">
-            <span>
-              <span class="block text-lg font-semibold group-hover:text-accent transition-colors">{lang === 'fr' ? 'Étude de robustesse opérationnelle aux données manquantes' : 'Operational robustness under missing data'}</span>
-              <span class="mt-1 block text-sm text-muted">{lang === 'fr'
-                ? 'Cinq classifieurs entraînés une fois sur des données propres, puis évalués sur des entrées corrompues (MCAR, MAR, MNAR, 10–70 %) avec cinq stratégies d’imputation.'
-                : 'Five classifiers trained once on clean data, then tested on corrupted inputs (MCAR, MAR, MNAR, 10–70 %) with five imputation strategies.'}</span>
-            </span>
-            <span class="text-accent" aria-hidden="true">↗</span>
-          </a>
-        </li>
-      </ul>
+        </ul>
+      </div>
+      <div>
+        <h2 class="text-[1.45rem] font-bold">{c.interests}</h2>
+        <ul class="mt-5 list-disc space-y-2.5 pl-5 marker:text-accent">{c.interestList.map((x) => <li class="pl-1">{x}</li>)}</ul>
+      </div>
     </div>
-    <aside class="card h-fit p-7" data-reveal>
-      <h2 class="text-xs font-semibold uppercase tracking-[0.12em] text-muted">{c.interests}</h2>
-      <ul class="mt-4 space-y-2.5">
-        {c.interestList.map((x) => <li class="flex gap-3 text-[0.95rem]"><span class="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-accent" aria-hidden="true"></span>{x}</li>)}
-      </ul>
-    </aside>
   </section>
 </BaseLayout>

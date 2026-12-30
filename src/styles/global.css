@@ -3,40 +3,58 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* The design decisions behind this file are written down in DESIGN.md. */
+
 /* ---------- Design tokens ---------- */
 :root {
-  --bg: #fafaf9;
+  --bg: #f6f8fd;
   --bg-elev: #ffffff;
-  --fg: #0d1322;
-  --muted: #586174;
-  --faint: #8a93a3;
-  --line: #e5e7eb;
-  --line-strong: #d4d8df;
-  --accent: #1e3fb8;          /* deep blue: links, marks */
-  --accent-bg: #1e3fb8;       /* primary buttons */
-  --accent-bg-hover: #17319a;
+  --fg: #0d1530;
+  --muted: #4b5673;
+  --faint: #5f6a87;
+  --line: #dde3f1;
+  --line-strong: #c3cce2;
+  --accent: #1f3fc4;          /* BlueFox blue: links, marks */
+  --accent-bg: #1f3fc4;       /* primary buttons */
+  --accent-bg-hover: #1732a2;
   --accent-ink: #ffffff;
-  --accent-soft: #eef2ff;
-  --accent-soft-line: #d6defc;
-  --ring: #1e3fb8;
+  --accent-soft: #e9eeff;
+  --accent-soft-line: #cbd6fb;
+  --room: #1f3fc4;            /* the one bold surface: the "right or wrong" section */
+  --marker: #ffe066;          /* highlighter: marks evidence, never decoration */
+  --good: #11704a;
+  --good-soft: #e2f5ea;
+  --bad: #b0261d;
+  --bad-soft: #fdebe9;
+  --count-right: #b9c8f8;     /* one square per test: right */
+  --count-wrong: #d3281c;     /* one square per test: wrong */
+  --ring: #1f3fc4;
   color-scheme: light;
 }
 
 .dark {
-  --bg: #090c13;
-  --bg-elev: #0f131c;
-  --fg: #e8ebf1;
-  --muted: #9aa3b4;
-  --faint: #6b7487;
-  --line: #1c2230;
-  --line-strong: #283041;
-  --accent: #8ea6ff;
-  --accent-bg: #3a5bdc;
-  --accent-bg-hover: #4a6aec;
+  --bg: #0a1028;
+  --bg-elev: #121a3a;
+  --fg: #eef1fb;
+  --muted: #b0bad8;
+  --faint: #929dbf;
+  --line: #212b52;
+  --line-strong: #36437a;
+  --accent: #a3b6ff;
+  --accent-bg: #3c5ce6;
+  --accent-bg-hover: #5170f5;
   --accent-ink: #ffffff;
-  --accent-soft: #111a33;
-  --accent-soft-line: #22305a;
-  --ring: #8ea6ff;
+  --accent-soft: #1a2551;
+  --accent-soft-line: #2f3e7d;
+  --room: #2440bd;
+  --marker: rgb(255 212 71 / 0.32);
+  --good: #6fdca6;
+  --good-soft: #12332f;
+  --bad: #ffa79e;
+  --bad-soft: #3b1d33;
+  --count-right: #34437f;
+  --count-wrong: #ff7a6e;
+  --ring: #a3b6ff;
   color-scheme: dark;
 }
 
@@ -54,12 +72,27 @@
   --color-accent-ink: var(--accent-ink);
   --color-accent-soft: var(--accent-soft);
   --color-accent-soft-line: var(--accent-soft-line);
+  --color-room: var(--room);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
 }
 
 @theme {
-  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-serif: 'Instrument Serif', ui-serif, Georgia, 'Times New Roman', serif;
+  /* Atkinson Hyperlegible Next: drawn by the Braille Institute for readers with low vision. */
+  --font-sans: 'Atkinson Hyperlegible Next Variable', 'Atkinson Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Same width as the web font, so the page does not jump when it loads. */
+@font-face {
+  font-family: 'Atkinson Fallback';
+  src: local('Arial'), local('Helvetica Neue'), local('Roboto');
+  size-adjust: 99%;
+  ascent-override: 96%;
+  descent-override: 29%;
+  line-gap-override: 0%;
 }
 
 /* ---------- Base ---------- */
@@ -68,90 +101,111 @@
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
     scroll-behavior: smooth;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
+    scroll-padding-top: 5rem;
   }
   body {
     @apply bg-bg text-fg font-sans antialiased;
-    font-feature-settings: 'cv11', 'ss01', 'ss03';
+    font-size: 1.0625rem;
+    line-height: 1.6;
   }
   ::selection { background: var(--accent-soft-line); }
   :focus-visible {
-    outline: 2px solid var(--ring);
+    outline: 3px solid var(--ring);
     outline-offset: 3px;
-    border-radius: 6px;
+    border-radius: 8px;
   }
-  h1, h2, h3, h4 { text-wrap: balance; letter-spacing: -0.02em; }
-  p { text-wrap: pretty; }
+  [tabindex='-1']:focus { outline: none; }
+  h1, h2, h3, h4 { text-wrap: balance; letter-spacing: -0.018em; }
+  p, li, dd { text-wrap: pretty; }
 }
 
 /* ---------- Components ---------- */
 @layer components {
   .container-x { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
 
-  .eyebrow {
-    @apply text-xs font-semibold uppercase tracking-[0.14em] text-accent;
-  }
   .display {
-    @apply font-serif font-normal tracking-[-0.01em] leading-[1.02];
+    @apply font-bold leading-[1.02];
+    letter-spacing: -0.035em;
   }
-  .section { @apply py-20 sm:py-28; }
-  .section-title { @apply text-3xl sm:text-4xl font-semibold tracking-tight; }
-  .lead { @apply text-lg text-muted leading-relaxed; }
+  .section { @apply py-18 sm:py-26; }
+  .section-title {
+    @apply text-[2.1rem] leading-[1.1] font-bold sm:text-[2.9rem];
+    letter-spacing: -0.028em;
+  }
+  .lead { @apply text-[1.2rem] text-muted leading-relaxed; }
+  /* Small label above a value or a list. Sentence case, never capitals. */
+  .label { @apply text-[0.95rem] font-semibold text-muted; }
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium
-      transition-[background-color,color,border-color,transform,box-shadow] duration-200 ease-out
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-[1rem] font-semibold
+      transition-[background-color,color,border-color,transform] duration-150 ease-out
       active:scale-[0.98] whitespace-nowrap;
   }
+  .btn-lg { @apply min-h-13 px-7 text-[1.08rem]; }
   /* Use as class="btn btn-primary" / class="btn btn-ghost" */
-  .btn-primary {
-    @apply bg-accent-bg text-accent-ink hover:bg-accent-bg-hover shadow-[0_1px_0_rgb(255_255_255/0.15)_inset,0_6px_20px_-8px_rgb(30_63_184/0.6)];
-  }
-  .btn-ghost {
-    @apply border border-line-strong text-fg hover:border-fg/40 hover:bg-elev;
-  }
+  .btn-primary { @apply bg-accent-bg text-accent-ink hover:bg-accent-bg-hover; }
+  .btn-ghost { @apply border border-line-strong text-fg hover:border-fg/50 hover:bg-elev; }
+  .btn-paper { @apply bg-white text-[#0d1530] hover:bg-white/90; }
+
   .link {
-    @apply text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent transition-colors;
+    @apply text-accent underline decoration-accent/40 decoration-[1.5px] underline-offset-4 hover:decoration-accent transition-colors;
   }
-  .card {
-    @apply rounded-2xl border border-line bg-elev;
-  }
+  .card { @apply rounded-[1.25rem] border border-line bg-elev; }
   .chip {
-    @apply inline-flex items-center rounded-full border border-line px-2.5 py-0.5 text-xs text-muted;
+    @apply inline-flex items-center rounded-lg border border-line-strong px-2.5 py-0.5 text-[0.9rem] text-muted;
   }
   .chip-accent {
-    @apply inline-flex items-center rounded-full bg-accent-soft border border-accent-soft-line px-2.5 py-0.5 text-xs font-medium text-accent;
+    @apply inline-flex items-center rounded-lg bg-accent-soft border border-accent-soft-line px-2.5 py-0.5 text-[0.9rem] font-semibold text-accent;
   }
   .cite {
-    @apply inline-flex h-[1.15rem] min-w-[1.15rem] items-center justify-center rounded-[5px] bg-accent-soft
-      border border-accent-soft-line px-1 align-[0.1em] text-[0.68rem] font-semibold text-accent;
+    @apply inline-flex h-[1.3rem] min-w-[1.3rem] items-center justify-center rounded-md bg-accent-soft
+      border border-accent-soft-line px-1 align-[0.08em] text-[0.8rem] font-bold text-accent;
   }
+
+  /* The highlighter. --p (0 to 1) is how far the pen has travelled; it follows the text over several lines. */
+  .marker {
+    --p: 1;
+    color: inherit;
+    background: linear-gradient(var(--marker), var(--marker)) no-repeat 0 60% / calc(var(--p) * 100%) 88%;
+    border-radius: 3px;
+  }
+  .room { background: var(--room); color: #fff; }
+
+  /* Controls that need JavaScript are not shown when it is switched off. */
+  html:not(.js) .needs-js { display: none !important; }
 }
 
-/* ---------- Reveal on scroll (progressive: content stays visible without JS) ---------- */
-.js [data-reveal] {
-  opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 0.7s var(--ease-out-soft), transform 0.7s var(--ease-out-soft);
-  transition-delay: var(--reveal-delay, 0ms);
+@keyframes marker-sweep { from { background-size: 0% 88%; } }
+
+/* ---------- Moving between pages: a project's picture travels from its card to its page ---------- */
+@view-transition { navigation: auto; }
+::view-transition-group(*) {
+  animation-duration: 0.34s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
-.js [data-reveal].is-in { opacity: 1; transform: none; }
+::view-transition-old(.cover),
+::view-transition-new(.cover) {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .js [data-reveal] { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+  @view-transition { navigation: none; }
 }
 
 /* ---------- Prose (case studies) ---------- */
 .prose-fox {
   @apply prose prose-neutral dark:prose-invert max-w-none
-    prose-headings:font-semibold prose-headings:tracking-tight
+    prose-headings:font-bold
     prose-a:text-accent prose-a:underline-offset-4
-    prose-p:text-[1.02rem] prose-p:leading-relaxed
+    prose-p:text-[1.0625rem] prose-p:leading-relaxed prose-p:max-w-[70ch]
     prose-li:my-1 prose-strong:text-fg
     prose-code:before:content-none prose-code:after:content-none
-    prose-code:rounded prose-code:bg-accent-soft prose-code:px-1 prose-code:py-0.5 prose-code:font-medium prose-code:text-[0.88em]
-    prose-table:text-sm prose-th:text-left;
+    prose-code:rounded prose-code:bg-accent-soft prose-code:px-1 prose-code:py-0.5 prose-code:font-medium prose-code:text-[0.9em]
+    prose-table:text-[0.95rem] prose-th:text-left;
   --tw-prose-body: var(--fg);
   --tw-prose-invert-body: var(--fg);
   --tw-prose-bullets: var(--faint);
@@ -162,4 +216,22 @@
   --tw-prose-invert-th-borders: var(--line-strong);
   --tw-prose-td-borders: var(--line);
   --tw-prose-invert-td-borders: var(--line);
+}
+
+/* ---------- Open and close (questions, technical details) ---------- */
+@layer components {
+  .more > summary {
+    @apply flex min-h-11 cursor-pointer list-none items-center justify-between gap-5 rounded-lg font-semibold;
+  }
+  .more > summary::-webkit-details-marker { display: none; }
+  .more > summary:hover { color: var(--accent); }
+  .more > summary::after {
+    content: '';
+    flex: none;
+    width: 1.1rem;
+    height: 1.1rem;
+    background: linear-gradient(currentColor, currentColor) center / 100% 2.5px no-repeat, linear-gradient(currentColor, currentColor) center / 2.5px 100% no-repeat;
+    transition: background-size 0.18s ease-out;
+  }
+  .more[open] > summary::after { background-size: 100% 2.5px, 2.5px 0; }
 }

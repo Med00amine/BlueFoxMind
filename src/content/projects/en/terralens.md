@@ -9,6 +9,11 @@ featured: true
 order: 3
 cover: ../../../assets/projects/terralens-map.png
 coverAlt: TerraLens mapping Friedrichshafen and Lake Constance from a real Sentinel-2 scene into ten land-cover classes.
+plain:
+  what: "Turns satellite pictures into maps of forests, fields, homes and water, and says how sure it is."
+  why: "The pictures are free, but someone has to turn them into numbers. And a map that looks confident can still be wrong."
+  built: "Give it a satellite picture. You get a coloured map, the area of each kind of land, and a layer that shows where the AI is not sure."
+  proof: "It named 3,986 of 4,050 test pictures correctly, none of which it had seen before. We also tried it on two real places, in Germany and Italy, because a good test score is not enough."
 problem: >-
   Planners, insurers and NGOs need to know where forests, farmland, towns and water are, and how that changes. The
   satellite data is free, but turning it into numbers people trust is slow, and "black-box" models that look perfect
@@ -22,7 +27,7 @@ results:
     label: test accuracy on 4,050 held-out tiles (macro F1 0.983)
   - value: '0.4 s'
     label: to map a 157 km² scene on a GPU (~11 s on a desktop CPU)
-  - value: '0.086 → 0.005'
+  - value: '0.086 to 0.005'
     label: calibration error after temperature scaling
   - value: '97 %'
     label: accuracy on heavily compressed JPEG uploads, vs 72 % before
@@ -44,7 +49,7 @@ gallery:
     caption: Each prediction comes with calibrated probabilities and a heatmap of the evidence.
 ---
 
-**The benchmark winner is not the real-world winner.** I fine-tuned six backbones with the same recipe and then ran
+**The benchmark winner is not the real-world winner.** We fine-tuned six backbones with the same recipe and then ran
 each one on two real Sentinel-2 scenes (Lake Constance, Germany and Mantua, Italy), comparing the maps with ESA
 WorldCover. The benchmark spread was 0.8 points; the real-world spread was 17. ResNet50 topped the benchmark but
 transferred worse than ResNet18, and one model agreed on 98.9 % of one scene but only 46.6 % of the other, so a
@@ -61,4 +66,8 @@ deployed model keeps 97 % on the same inputs.
 100+ tests, CI on two Python versions, and a Docker build-and-smoke test.
 
 **The selection rule, written down:** among models that keep ≥ 98.3 % benchmark accuracy and ≥ 95 % on compressed
-input, pick the one with the best real-world agreement. That is the kind of decision record I hand over to clients.
+input, pick the one with the best real-world agreement. That is the kind of decision record we hand over to clients.
+
+**Honest limits.** On those two real scenes, the deployed model agrees with ESA WorldCover on 83.0 % of the tiles where
+one land type clearly dominates, and on 57.7 % of all tiles, mixed ones included. Its most confident mistakes are
+published in the repository, such as a river crossed by a bridge that it called a highway.

@@ -1,71 +1,62 @@
 ---
 import { BOOKING_URL, CONTACT } from '@/config';
+import Icon from './Icon.astro';
 import type { Lang } from '@/i18n/ui';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const c = {
   en: {
-    title: 'Book a 30-minute call',
-    sub: 'Tell me about the problem. You leave with a clear next step, whether or not we work together.',
-    points: ['Your use case and data, in plain words', 'What is realistic, what is not, and why', 'A fixed-scope proposal within 48 hours if it is a fit'],
-    fallbackTitle: 'The calendar is coming soon',
-    fallbackText: 'Until then, email me with two or three times that suit you (any time zone) and I will send an invite.',
-    emailCta: 'Email to book',
-    whatsapp: 'WhatsApp',
+    title: 'Tell us what is slowing you down.',
+    sub: 'A free 30-minute call. You leave with a clear next step, whether or not we work together.',
+    points: ['Your problem and your data, in plain words', 'What an AI can do about it, what it cannot, and why', 'If it is a good fit, a written plan with a fixed price within 48 hours'],
+    pickTitle: 'Pick a time',
+    pickText: 'Send us two or three times that suit you, in any time zone. We reply with an invitation within one business day.',
+    emailCta: 'Email us', whatsapp: 'WhatsApp',
     iframeTitle: 'Booking calendar',
-    subject: 'Intro call',
+    subject: 'A 30-minute call',
+    // TODO(amine): confirm the two-week trial offer (length, price or free, what is delivered).
+    trial: 'Not ready for a full project? Ask for a two-week trial on your own data.',
   },
   fr: {
-    title: 'Réserver un appel de 30 minutes',
-    sub: 'Parlez-moi du problème. Vous repartez avec une prochaine étape claire, que nous travaillions ensemble ou non.',
-    points: ['Votre cas d’usage et vos données, en mots simples', 'Ce qui est réaliste, ce qui ne l’est pas, et pourquoi', 'Une proposition au périmètre fixe sous 48 heures si le projet s’y prête'],
-    fallbackTitle: 'Le calendrier arrive bientôt',
-    fallbackText: 'En attendant, écrivez-moi avec deux ou trois créneaux qui vous conviennent (tout fuseau horaire) et je vous envoie une invitation.',
-    emailCta: 'Réserver par e-mail',
-    whatsapp: 'WhatsApp',
+    title: 'Dites-nous ce qui vous ralentit.',
+    sub: 'Un appel gratuit de 30 minutes. Vous repartez avec une prochaine étape claire, que nous travaillions ensemble ou non.',
+    points: ['Votre problème et vos données, en mots simples', 'Ce qu’une IA peut y faire, ce qu’elle ne peut pas, et pourquoi', 'Si le projet s’y prête, un plan écrit à prix fixe sous 48 heures'],
+    pickTitle: 'Choisissez un moment',
+    pickText: 'Envoyez-nous deux ou trois créneaux qui vous conviennent, dans n’importe quel fuseau horaire. Vous recevez une invitation sous un jour ouvré.',
+    emailCta: 'Nous écrire', whatsapp: 'WhatsApp',
     iframeTitle: 'Calendrier de réservation',
-    subject: 'Appel de découverte',
+    subject: 'Un appel de 30 minutes',
+    trial: 'Pas encore prêt pour un projet complet ? Demandez un essai de deux semaines sur vos propres données.',
   },
 }[lang];
 const mailto = `mailto:${CONTACT.email}?subject=${encodeURIComponent(`${c.subject}, BlueFox Mind`)}`;
 ---
-<div class="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
-  <div data-reveal>
-    <p class="eyebrow">BlueFox Mind</p>
-    <h2 class="section-title mt-3">{c.title}</h2>
+<div class="grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-center lg:gap-16">
+  <div>
+    <h2 class="section-title">{c.title}</h2>
     <p class="lead mt-4">{c.sub}</p>
-    <ul class="mt-8 space-y-3">
+    <ul class="mt-7 space-y-3 text-[1.08rem]">
       {c.points.map((p) => (
-        <li class="flex gap-3 text-[0.97rem]">
-          <svg class="mt-1 h-4 w-4 flex-none text-accent" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg>
-          <span>{p}</span>
-        </li>
+        <li class="flex gap-3"><Icon name="check" class="mt-1 h-5 w-5 flex-none text-accent" /><span>{p}</span></li>
       ))}
     </ul>
   </div>
 
-  <div data-reveal style="--reveal-delay:120ms">
-    {BOOKING_URL ? (
-      <div class="card overflow-hidden">
-        <iframe
-          src={BOOKING_URL}
-          title={c.iframeTitle}
-          loading="lazy"
-          class="block h-[640px] w-full border-0 bg-elev"
-          referrerpolicy="strict-origin-when-cross-origin"
-        ></iframe>
+  {BOOKING_URL ? (
+    <div class="card overflow-hidden">
+      <iframe src={BOOKING_URL} title={c.iframeTitle} loading="lazy" class="block h-[640px] w-full border-0 bg-elev" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
+  ) : (
+    <div class="rounded-[1.5rem] border border-line bg-bg p-7 sm:p-10">
+      <h3 class="text-[1.5rem] font-bold">{c.pickTitle}</h3>
+      <p class="mt-2.5 text-[1.08rem] text-muted">{c.pickText}</p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a class="btn btn-primary btn-lg" href={mailto}>{c.emailCta}</a>
+        <a class="btn btn-ghost btn-lg" href={CONTACT.whatsappLink} target="_blank" rel="noopener">{c.whatsapp}</a>
       </div>
-    ) : (
-      <div class="card p-8 sm:p-10">
-        <p class="text-lg font-semibold">{c.fallbackTitle}</p>
-        <p class="mt-2 text-muted">{c.fallbackText}</p>
-        <div class="mt-6 flex flex-wrap gap-3">
-          <a class="btn btn-primary" href={mailto}>{c.emailCta}</a>
-          <a class="btn btn-ghost" href={CONTACT.whatsappLink} target="_blank" rel="noopener">{c.whatsapp} ↗</a>
-        </div>
-        <p class="mt-6 text-sm text-muted"><a class="link" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></p>
-      </div>
-    )}
-  </div>
+      <p class="mt-6"><a class="link" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></p>
+      <p class="mt-5 border-t border-line pt-5 text-muted">{c.trial}</p>
+    </div>
+  )}
 </div>

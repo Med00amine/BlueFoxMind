@@ -2,12 +2,21 @@
 import { Image } from 'astro:assets';
 import type { Project } from '@/lib/projects';
 
-interface Props { project: Project; class?: string; sizes?: string; eager?: boolean }
-const { project, class: cls = '', sizes = '(min-width: 1024px) 560px, 100vw', eager = false } = Astro.props;
-const { cover, coverAlt, results, tags } = project.data;
-const headline = results[0];
+interface Props {
+  project: Project;
+  class?: string;
+  sizes?: string;
+  eager?: boolean;
+  /** Let the picture travel to the project's page when the browser supports it. Use once per project and page. */
+  travels?: boolean;
+}
+const { project, class: cls = '', sizes = '(min-width: 1024px) 560px, 100vw', eager = false, travels = false } = Astro.props;
+const { cover, coverAlt, title } = project.data;
+// Very wide pictures (charts) are shown whole instead of losing their sides.
+const wide = !!cover && cover.width / cover.height > 1.75;
 ---
-<div class:list={['relative overflow-hidden bg-accent-soft', cls]}>
+<div class:list={['relative overflow-hidden', wide ? 'bg-white' : 'bg-accent-soft', cls]}
+     style={travels ? `view-transition-name: cover-${project.slug}; view-transition-class: cover` : undefined}>
   {cover ? (
     <Image
       src={cover}
@@ -16,22 +25,9 @@ const headline = results[0];
       sizes={sizes}
       loading={eager ? 'eager' : 'lazy'}
       fetchpriority={eager ? 'high' : 'auto'}
-      class="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+      class:list={['h-full w-full', wide ? 'object-contain p-4' : 'object-cover object-top']}
     />
   ) : (
-    <div class="absolute inset-0 grid place-items-center p-8" aria-hidden="true">
-      <svg class="absolute inset-0 h-full w-full text-accent opacity-[0.10]" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <pattern id={`grid-${project.slug}`} width="28" height="28" patternUnits="userSpaceOnUse">
-            <path d="M28 0H0v28" fill="none" stroke="currentColor" stroke-width="1" />
-          </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill={`url(#grid-${project.slug})`} />
-      </svg>
-      <div class="relative text-center">
-        {headline && <p class="font-serif text-5xl sm:text-6xl text-accent leading-none">{headline.value}</p>}
-        <p class="mt-3 text-xs font-semibold uppercase tracking-[0.16em] text-accent/80">{tags.join(' · ')}</p>
-      </div>
-    </div>
+    <div class="grid h-full place-items-center p-8 text-center text-2xl font-bold text-accent" aria-hidden="true">{title}</div>
   )}
 </div>

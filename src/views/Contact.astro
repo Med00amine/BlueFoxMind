@@ -2,7 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import BookCall from '@/components/BookCall.astro';
 import ContactForm from '@/components/ContactForm.astro';
-import { CONTACT, SITE } from '@/config';
+import { CONTACT } from '@/config';
 import type { Lang } from '@/i18n/ui';
 
 interface Props { lang: Lang }
@@ -10,54 +10,61 @@ const { lang } = Astro.props;
 const c = {
   en: {
     title: 'Contact',
-    description: 'Book a 30-minute call with BlueFox Mind or send a message. Email, LinkedIn and WhatsApp. Based in Tunis, working with Europe and the USA.',
-    eyebrow: 'Contact',
-    h1: 'Tell me about the problem.',
-    lead: 'A short description is enough. I reply within one business day, in English or French.',
-    direct: 'Direct',
-    email: 'Email', linkedin: 'LinkedIn', whatsapp: 'WhatsApp', hours: 'Hours',
-    hoursText: 'Mon–Fri, 09:00–18:00 Tunis time (UTC+1)',
+    description: 'Tell BlueFox Mind about your problem, or book a free 30-minute call. Email, WhatsApp and LinkedIn. We reply within one business day, in English or French.',
+    h1: 'Tell us about the problem.',
+    lead: 'A few lines are enough. We reply within one business day, in English or French.',
+    direct: 'Or write to us directly',
+    email: 'Email', linkedin: 'LinkedIn', whatsapp: 'WhatsApp', hours: 'Hours', place: 'Where',
+    hoursText: 'Monday to Friday, 9:00 to 18:00 in Tunis (UTC+1)', placeText: 'Tunis, Tunisia',
     formTitle: 'Send a message',
   },
   fr: {
     title: 'Contact',
-    description: 'Réservez un appel de 30 minutes avec BlueFox Mind ou envoyez un message. E-mail, LinkedIn et WhatsApp. Basé à Tunis, clients en Europe et aux États-Unis.',
-    eyebrow: 'Contact',
-    h1: 'Parlez-moi du problème.',
-    lead: 'Une courte description suffit. Je réponds sous un jour ouvré, en français ou en anglais.',
-    direct: 'En direct',
-    email: 'E-mail', linkedin: 'LinkedIn', whatsapp: 'WhatsApp', hours: 'Horaires',
-    hoursText: 'Lun–ven, 9 h–18 h heure de Tunis (UTC+1)',
+    description: 'Parlez de votre problème à BlueFox Mind, ou réservez un appel gratuit de 30 minutes. Réponse sous un jour ouvré, en français ou en anglais.',
+    h1: 'Parlez-nous du problème.',
+    lead: 'Quelques lignes suffisent. Nous répondons sous un jour ouvré, en français ou en anglais.',
+    direct: 'Ou écrivez-nous directement',
+    email: 'E-mail', linkedin: 'LinkedIn', whatsapp: 'WhatsApp', hours: 'Horaires', place: 'Lieu',
+    hoursText: 'Du lundi au vendredi, de 9 h à 18 h à Tunis (UTC+1)', placeText: 'Tunis, Tunisie',
     formTitle: 'Envoyer un message',
   },
 }[lang];
 // TODO(amine): confirm your working hours.
+const rows = [
+  { k: c.email, v: CONTACT.email, href: `mailto:${CONTACT.email}` },
+  { k: c.whatsapp, v: CONTACT.whatsappNumber, href: CONTACT.whatsappLink },
+  { k: c.linkedin, v: 'Amine Bouzoffara', href: CONTACT.linkedin },
+  { k: c.hours, v: c.hoursText },
+  { k: c.place, v: c.placeText },
+];
 ---
 <BaseLayout lang={lang} title={c.title} description={c.description} path="/contact">
-  <section class="container-x pt-16 pb-12 sm:pt-24">
-    <p class="eyebrow" data-reveal>{c.eyebrow}</p>
-    <h1 class="display mt-4 max-w-3xl text-5xl sm:text-7xl" data-reveal style="--reveal-delay:60ms">{c.h1}</h1>
-    <p class="lead mt-6 max-w-xl" data-reveal style="--reveal-delay:120ms">{c.lead}</p>
+  <section class="container-x pt-12 pb-10 sm:pt-18">
+    <h1 class="display text-[3rem] sm:text-[4.6rem]">{c.h1}</h1>
+    <p class="lead mt-5 max-w-[38rem]">{c.lead}</p>
   </section>
 
-  <section class="container-x grid gap-10 pb-20 lg:grid-cols-[0.8fr_1.2fr]">
-    <div class="space-y-6" data-reveal>
-      <h2 class="text-xs font-semibold uppercase tracking-[0.12em] text-muted">{c.direct}</h2>
-      <dl class="divide-y divide-line border-y border-line">
-        <div class="py-4"><dt class="text-sm text-muted">{c.email}</dt><dd class="mt-1"><a class="text-lg font-medium hover:text-accent transition-colors" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></dd></div>
-        <div class="py-4"><dt class="text-sm text-muted">{c.linkedin}</dt><dd class="mt-1"><a class="text-lg font-medium hover:text-accent transition-colors" href={CONTACT.linkedin} target="_blank" rel="me noopener">in/amine-bsf ↗</a></dd></div>
-        <div class="py-4"><dt class="text-sm text-muted">{c.whatsapp}</dt><dd class="mt-1"><a class="text-lg font-medium hover:text-accent transition-colors" href={CONTACT.whatsappLink} target="_blank" rel="noopener">{CONTACT.whatsappNumber} ↗</a></dd></div>
-        <div class="py-4"><dt class="text-sm text-muted">{c.hours}</dt><dd class="mt-1">{c.hoursText}</dd></div>
-      </dl>
-      <p class="text-sm text-faint">{SITE.name} · {SITE.location}</p>
-    </div>
-    <div data-reveal style="--reveal-delay:100ms">
+  <section class="container-x grid gap-12 pb-20 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
+    <div>
       <h2 class="sr-only">{c.formTitle}</h2>
       <ContactForm lang={lang} />
     </div>
+    <div>
+      <h2 class="text-[1.45rem] font-bold">{c.direct}</h2>
+      <dl class="mt-4 divide-y divide-line border-y border-line">
+        {rows.map((r) => (
+          <div class="py-3.5">
+            <dt class="text-muted">{r.k}</dt>
+            <dd class="mt-0.5 text-[1.12rem]">
+              {r.href ? <a class="link font-semibold" href={r.href} target={r.href.startsWith('http') ? '_blank' : undefined} rel="me noopener">{r.v}</a> : r.v}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
   </section>
 
-  <section id="book" class="section border-t border-line bg-elev/50 scroll-mt-16">
+  <section id="book" class="section scroll-mt-16 border-t border-line bg-elev">
     <div class="container-x"><BookCall lang={lang} /></div>
   </section>
 </BaseLayout>

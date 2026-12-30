@@ -1,5 +1,5 @@
 ---
-title: Le Vision Transformer, reproduit depuis l’article
+title: "De combien de photos une IA a-t-elle besoin ?"
 tagline: ViT-Base/16 implémenté de zéro en PyTorch pour tester une affirmation, et une leçon claire sur l’intérêt des modèles pré-entraînés.
 kind: research
 status: completed
@@ -9,6 +9,11 @@ featured: false
 order: 8
 cover: ../../../assets/projects/vit-curves.png
 coverAlt: Courbes d’apprentissage. Le modèle entraîné de zéro reste au niveau du hasard, tandis que le modèle pré-entraîné converge en deux époques.
+plain:
+  what: "Nous avons reconstruit un célèbre modèle de reconnaissance d’images à partir de son article scientifique, puis nous lui avons donné environ 225 photos pour apprendre."
+  why: "La plupart des entreprises ont des centaines d’images, pas des millions. Faut-il entraîner sa propre IA, ou partir d’une IA qui sait déjà voir ?"
+  built: "Le même modèle, entraîné deux fois à distinguer pizza, steak et sushi : une fois à partir de rien, une fois à partir d’une version qui avait déjà appris sur une immense collection de photos."
+  proof: "À partir de rien, il devinait presque toujours : juste une fois sur trois. À partir de la version entraînée, il avait raison environ neuf fois sur dix."
 problem: >-
   L’article ViT affirme que les Transformers ont besoin de très grands jeux de données faute des a priori intégrés aux
   réseaux convolutifs. La plupart des équipes ont des centaines d’images, pas des millions. L’affirmation tient-elle
@@ -43,4 +48,4 @@ test de 75 images (chaque image vaut ~1,3 point), pas d’augmentation. Les 52 %
 zéro sont présentés comme du bruit, pas comme une convergence.
 
 **À retenir pour une entreprise.** Avec peu de données, partez d’un bon modèle pré-entraîné et adaptez-le. C’est
-plus rapide, moins cher et bien plus précis : c’est l’option que je recommande avant tout entraînement sur mesure.
+plus rapide, moins cher et bien plus précis : c’est l’option que nous recommandons avant tout entraînement sur mesure.

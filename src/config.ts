@@ -5,16 +5,15 @@
 
 export const SITE = {
   name: 'BlueFox Mind',
-  // TODO(amine): confirm once bluefoxmind.com is bought (also update astro.config.mjs and public/robots.txt).
+  // If the domain ever changes: here, astro.config.mjs and public/robots.txt.
   url: 'https://bluefoxmind.com',
   founder: 'Amine Bouzoffara',
-  founderShort: 'Amine',
   location: 'Tunis, Tunisia',
   timezone: 'UTC+1',
 };
 
 export const CONTACT = {
-  // TODO(amine): create this mailbox when the domain is live (Cloudflare Email Routing → your Gmail is free).
+  // TODO(amine): send a test message to this address and check that it arrives (Cloudflare routes the domain's mail).
   email: 'hello@bluefoxmind.com',
   linkedin: 'https://www.linkedin.com/in/amine-bsf/',
   github: 'https://github.com/Med00amine',
@@ -37,7 +36,7 @@ export const BOOKING_URL: string | null = null;
 export const FORM_ENDPOINT = 'FORM_ENDPOINT_TBD';
 
 /**
- * "Starting from" prices per service. null → "Fixed quote after a 30-minute call".
+ * "Starting from" prices per service. null shows "A fixed quote after a free call".
  * TODO(amine): PRICE_TBD, decide your starting prices (e.g. "€2,500"). Keep them in EUR for EU/US clients.
  */
 export const PRICES: Record<'docs' | 'mlops' | 'speech' | 'workshop', string | null> = {
@@ -46,8 +45,3 @@ export const PRICES: Record<'docs' | 'mlops' | 'speech' | 'workshop', string | n
   speech: null,
   workshop: null,
 };
-
-/**
- * Founder photo at src/assets/founder.jpg (4:5 crop). Set to false to show the fox placeholder instead.
- */
-export const HAS_FOUNDER_PHOTO = true;

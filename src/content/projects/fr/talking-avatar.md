@@ -1,5 +1,5 @@
 ---
-title: Chaîne d’avatar parlant auto-hébergée
+title: "Des vidéos de présentateur parlant, sur votre ordinateur"
 tagline: Transforme un court clip de présentateur et une piste vocale en vidéo synchronisée sur les lèvres, sur votre propre GPU, avec des contrôles de qualité objectifs.
 kind: personal
 status: completed
@@ -9,6 +9,11 @@ featured: false
 order: 7
 cover: ../../../assets/projects/avatar-cover.png
 coverAlt: "Illustration : le fondateur en présentateur, avec la zone de la bouche que la chaîne redessine, à côté du rapport qualité : confiance de synchronisation 6,24, décalage audio-vidéo d’une image, environ 0,06 $ par minute de vidéo sur une RTX 4090 dans le cloud."
+plain:
+  what: "Prend un court film d’un présentateur et un nouvel enregistrement de voix, et fait correspondre les lèvres, sur votre propre ordinateur."
+  why: "Les services en ligne facturent à la minute, et le visage et la voix de votre présentateur quittent votre entreprise. Personne ne vous dit si le résultat est vraiment bon."
+  built: "Seule la bouche est redessinée ; le reste du film ne change pas. Une carte graphique ordinaire suffit, et toujours avec l’accord écrit du présentateur."
+  proof: "Chaque vidéo est livrée avec un rapport. Sur notre vidéo de test, le son et les lèvres étaient calés à une image près."
 problem: >-
   Les services SaaS d’avatars parlants facturent à la minute, envoient le visage et la voix de votre présentateur à
   un tiers, et ne donnent aucune mesure objective de qualité : on juge la synchronisation à l’œil.

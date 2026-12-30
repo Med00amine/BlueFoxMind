@@ -1,5 +1,5 @@
 ---
-title: Customer Churn API
+title: "Early warning: customers about to leave"
 tagline: A churn-prediction model shipped as a tested, containerised API on AWS, with a risk level and a next action for each customer.
 kind: personal
 status: completed
@@ -9,6 +9,11 @@ featured: false
 order: 4
 cover: ../../../assets/projects/churn-cover.png
 coverAlt: "A customer profile sent to POST /predict and the API response: Churn, probability 0.81, high risk, with a recommended retention action."
+plain:
+  what: "Tells you which customers are likely to leave soon, and suggests what to do about it."
+  why: "Predictions like this often stay on one expert’s computer. The people who talk to customers never see them."
+  built: "A small online service. Send it a customer’s details and it answers with a risk level (low, medium or high) and a next step, such as offering a discount."
+  proof: "Automatic tests run at every change, so a broken version shows up before it goes live. We have not published its accuracy yet."
 problem: >-
   Most churn models stay in a notebook: a data scientist gets a good score, but nobody in sales or support can use
   it, and nobody knows whether it still works after the next change.
@@ -56,5 +61,5 @@ a clear error instead of a silent bad prediction.
 pipeline, so the API applies exactly the transformations used in training. Retraining is one command; the model path
 is configurable through the environment.
 
-**Deployed the boring, reliable way.** GitHub → EC2 → Docker → FastAPI, with a `/health` endpoint for monitoring and
-tests that run on every push and pull request.
+**Deployed the boring, reliable way.** From GitHub to EC2, in one Docker image that runs FastAPI, with a `/health`
+endpoint for monitoring and tests that run on every push and pull request.

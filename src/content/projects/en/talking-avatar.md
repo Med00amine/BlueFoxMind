@@ -1,5 +1,5 @@
 ---
-title: Self-hosted talking-avatar pipeline
+title: "Talking presenter videos, on your own computer"
 tagline: Turns a short presenter clip and a voice track into a lip-synced video, on your own GPU, with objective quality checks.
 kind: personal
 status: completed
@@ -9,6 +9,11 @@ featured: false
 order: 7
 cover: ../../../assets/projects/avatar-cover.png
 coverAlt: "Illustration: the founder as the presenter, with the mouth region the pipeline redraws, next to the quality report: lip-sync confidence 6.24, audio-video offset 1 frame, about $0.06 per video minute on a cloud RTX 4090."
+plain:
+  what: "Takes a short film of a presenter and a new voice recording, and makes the lips match, on your own computer."
+  why: "Online services charge by the minute, and your presenter’s face and voice leave your company. Nobody tells you how good the result really is."
+  built: "Only the mouth is redrawn; the rest of the film stays as it was. It runs on an ordinary graphics card, and only with the presenter’s written consent."
+  proof: "Every video comes with a report. On our test video, sound and lips were within one frame of each other."
 problem: >-
   Talking-avatar SaaS tools charge per minute, send your presenter's face and voice to a third party, and give no
   objective measure of quality: you judge lip-sync by eye.

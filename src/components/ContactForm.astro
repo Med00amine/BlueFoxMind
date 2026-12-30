@@ -7,24 +7,25 @@ const { lang } = Astro.props;
 const hasEndpoint = /^https?:\/\//.test(FORM_ENDPOINT);
 const c = {
   en: {
-    name: 'Name', email: 'Work email', company: 'Company (optional)', message: 'What would you like to build?',
-    placeholder: 'e.g. Our support team answers the same questions from 400 PDF manuals. We want an assistant that answers with the exact page…',
-    send: 'Send message', note: 'I reply within one business day. Your message is only used to answer you.',
-    noEndpoint: 'Sending opens your email app with the message ready.', sent: 'Thank you. Your message was sent. I will reply within one business day.',
-    error: 'Something went wrong. Please email me directly at', subject: 'Project enquiry',
+    name: 'Name', email: 'Work email', company: 'Company (optional)', message: 'What is slowing you down?',
+    placeholder: 'For example: our support team answers the same questions every day, and the answers are spread over 400 manuals.',
+    send: 'Send message', note: 'We only use your message to answer you.',
+    noEndpoint: 'The button opens your email app with the message ready to send.', sent: 'Thank you, we have your message. We will reply within one business day.',
+    error: 'Your message did not go through. Please write to us at', subject: 'A project',
   },
   fr: {
-    name: 'Nom', email: 'E-mail professionnel', company: 'Entreprise (facultatif)', message: 'Que souhaitez-vous construire ?',
-    placeholder: 'Ex. : notre support répond aux mêmes questions à partir de 400 manuels PDF. Nous voulons un assistant qui répond avec la page exacte…',
-    send: 'Envoyer', note: 'Je réponds sous un jour ouvré. Votre message sert uniquement à vous répondre.',
-    noEndpoint: 'L’envoi ouvre votre messagerie avec le message prêt.', sent: 'Merci ! Votre message est envoyé. Je réponds sous un jour ouvré.',
-    error: 'Une erreur est survenue. Écrivez-moi directement à', subject: 'Demande de projet',
+    name: 'Nom', email: 'E-mail professionnel', company: 'Entreprise (facultatif)', message: 'Qu’est-ce qui vous ralentit ?',
+    placeholder: 'Par exemple : notre support répond chaque jour aux mêmes questions, et les réponses sont dispersées dans 400 manuels.',
+    send: 'Envoyer le message', note: 'Votre message sert uniquement à vous répondre.',
+    noEndpoint: 'Le bouton ouvre votre messagerie avec le message prêt à partir.', sent: 'Merci, nous avons bien reçu votre message. Nous répondons sous un jour ouvré.',
+    error: 'Votre message n’est pas parti. Écrivez-nous à', subject: 'Un projet',
   },
 }[lang];
-const field = 'mt-1.5 block w-full rounded-xl border border-line-strong bg-bg px-4 py-3 text-[0.95rem] text-fg placeholder:text-faint transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20';
+const field = 'mt-1.5 block w-full rounded-xl border border-line-strong bg-bg px-4 py-3 text-[1.0625rem] font-normal text-fg placeholder:text-faint';
+const label = 'block font-semibold';
 ---
 <form
-  class="card space-y-5 p-6 sm:p-8"
+  class:list={['card space-y-5 p-6 sm:p-8', !hasEndpoint && 'needs-js']}
   method="POST"
   action={hasEndpoint ? FORM_ENDPOINT : undefined}
   data-contact-form
@@ -33,26 +34,26 @@ const field = 'mt-1.5 block w-full rounded-xl border border-line-strong bg-bg px
   data-subject={c.subject}
 >
   <div class="grid gap-5 sm:grid-cols-2">
-    <label class="block text-sm font-medium">{c.name}
+    <label class={label}>{c.name}
       <input class={field} type="text" name="name" autocomplete="name" required />
     </label>
-    <label class="block text-sm font-medium">{c.email}
+    <label class={label}>{c.email}
       <input class={field} type="email" name="email" autocomplete="email" required />
     </label>
   </div>
-  <label class="block text-sm font-medium">{c.company}
+  <label class={label}>{c.company}
     <input class={field} type="text" name="company" autocomplete="organization" />
   </label>
-  <label class="block text-sm font-medium">{c.message}
+  <label class={label}>{c.message}
     <textarea class={`${field} min-h-36 resize-y`} name="message" rows="5" required placeholder={c.placeholder}></textarea>
   </label>
   <!-- Honeypot for bots -->
   <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
   <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-    <p class="text-xs text-muted">{c.note}{!hasEndpoint && <> {c.noEndpoint}</>}</p>
-    <button type="submit" class="btn btn-primary">{c.send}</button>
+    <p class="max-w-[26rem] text-[1rem] text-muted">{!hasEndpoint && <>{c.noEndpoint} </>}{c.note}</p>
+    <button type="submit" class="btn btn-primary btn-lg flex-none">{c.send}</button>
   </div>
-  <p data-status class="hidden text-sm" role="status" aria-live="polite"
+  <p data-status class="hidden font-semibold" role="status" aria-live="polite"
      data-sent={c.sent} data-error={`${c.error} ${CONTACT.email}.`}></p>
 </form>
 
@@ -73,10 +74,10 @@ const field = 'mt-1.5 block w-full rounded-xl border border-line-strong bg-bg px
         if (!res.ok) throw new Error(String(res.status));
         form.reset();
         status.textContent = status.dataset.sent!;
-        status.className = 'text-sm text-accent';
+        status.className = 'font-semibold text-good';
       } catch {
         status.textContent = status.dataset.error!;
-        status.className = 'text-sm text-red-600 dark:text-red-400';
+        status.className = 'font-semibold text-bad';
       }
     });
   });
