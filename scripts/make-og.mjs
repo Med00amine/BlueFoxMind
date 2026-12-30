@@ -1,5 +1,5 @@
 // Draws the pictures shown when a link to the site is shared, and the phone icon: `npm run og`
-//   public/og.png, public/og-fr.png (1200×630) and public/apple-touch-icon.png
+//   src/assets/share/en.png and fr.png (1200×630), and public/apple-touch-icon.png
 //
 // The share pictures use the site's own typeface, so they are laid out as a small web page and
 // photographed with an installed Chrome or Edge. Set CHROME_PATH if neither is found.
@@ -55,13 +55,13 @@ const card = ({ lang, size, title, offer, caption }) => `<!doctype html><html la
 <div class="proof"><div class="tests">${tests}</div><p>${caption}</p></div></html>`;
 
 const cards = {
-  'og.png': card({
+  'en.png': card({
     lang: 'en', size: 112,
     title: 'AI that works,<br>and proves it.',
     offer: 'AI tools for companies, with a report of what we checked.',
     caption: 'Each square is one test. The red one is our mistake, and we show it.',
   }),
-  'og-fr.png': card({
+  'fr.png': card({
     lang: 'fr', size: 102,
     title: 'Une IA qui fonctionne,<br>et qui le prouve.',
     offer: 'Des outils d’IA pour les entreprises, avec un rapport de contrôle.',
@@ -78,7 +78,7 @@ try {
       '--headless=new', '--disable-gpu', '--no-first-run', '--hide-scrollbars', '--force-device-scale-factor=1',
       `--user-data-dir=${join(work, 'profile')}`, '--window-size=1200,630', `--screenshot=${shot}`, pathToFileURL(page).href,
     ], { stdio: 'ignore', timeout: 60_000 });
-    await sharp(readFileSync(shot)).extract({ left: 0, top: 0, width: 1200, height: 630 }).png({ palette: true, compressionLevel: 9 }).toFile(root(`public/${name}`));
+    await sharp(readFileSync(shot)).extract({ left: 0, top: 0, width: 1200, height: 630 }).png({ palette: true, compressionLevel: 9 }).toFile(root(`src/assets/share/${name}`));
   }
 } finally {
   rmSync(work, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
@@ -88,4 +88,4 @@ const icon = `<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" v
   <rect width="180" height="180" fill="#1f3fc4"/><g transform="translate(26 24) scale(4)">${fox('#ffffff', '#1f3fc4')}</g>
 </svg>`;
 await sharp(Buffer.from(icon)).png().toFile(root('public/apple-touch-icon.png'));
-console.log('Wrote public/og.png, public/og-fr.png and public/apple-touch-icon.png');
+console.log('Wrote src/assets/share/en.png, src/assets/share/fr.png and public/apple-touch-icon.png');

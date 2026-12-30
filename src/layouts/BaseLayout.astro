@@ -3,6 +3,8 @@ import '@fontsource-variable/atkinson-hyperlegible-next';
 import '@fontsource-variable/atkinson-hyperlegible-next/wght-italic.css';
 import fontUrl from '@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2?url';
 import '@/styles/global.css';
+import shareEn from '@/assets/share/en.png';
+import shareFr from '@/assets/share/fr.png';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
 import { SITE, CONTACT } from '@/config';
@@ -16,7 +18,7 @@ interface Props {
   path?: string;
   /** Hide the alternate-language link when the page has no translation. */
   alternates?: boolean;
-  /** Picture shown when the page is shared, 1200×630. By default: public/og.png or og-fr.png (`npm run og`). */
+  /** Picture shown when the page is shared, 1200×630. By default: src/assets/share (`npm run og`). */
   ogImage?: string;
   ogImageAlt?: string;
   ogType?: 'website' | 'article';
@@ -30,7 +32,7 @@ const {
   description,
   path = stripLocale(Astro.url.pathname),
   alternates = true,
-  ogImage = lang === 'fr' ? '/og-fr.png' : '/og.png',
+  ogImage = (lang === 'fr' ? shareFr : shareEn).src,
   ogImageAlt = `${SITE.name}. ${t(lang, 'footer.tagline')}`,
   ogType = 'website',
   jsonLd = [],
@@ -49,7 +51,7 @@ const org = {
   name: SITE.name,
   url: site.origin,
   logo: new URL('/favicon.svg', site).href,
-  image: new URL('/og.png', site).href,
+  image: new URL(shareEn.src, site).href,
   slogan: 'AI that works, and proves it.',
   description: 'AI company in Tunis building document assistants, checked audio and prediction services for clients in Europe and the USA.',
   email: CONTACT.email,

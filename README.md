@@ -25,7 +25,7 @@ npm run dev          # http://localhost:4321
 | `npm run build:fast` | Build without the type-check (used by Docker) |
 | `npm run preview` | Serve the built `dist/` locally (check the French spacing and the final styles here, not in `dev`) |
 | `npm run todos` | List every `TODO(amine)` and placeholder still to fill in |
-| `npm run og` | Redraw the share pictures (`public/og.png`, `public/og-fr.png`) and the phone icon; needs Chrome or Edge |
+| `npm run og` | Redraw the share pictures (`src/assets/share/`) and the phone icon; needs Chrome or Edge |
 
 ## Where things live
 
