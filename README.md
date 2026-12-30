@@ -26,6 +26,7 @@ npm run dev          # http://localhost:4321
 | `npm run preview` | Serve the built `dist/` locally (check the French spacing and the final styles here, not in `dev`) |
 | `npm run todos` | List every `TODO(amine)` and placeholder still to fill in |
 | `npm run og` | Redraw the share pictures (`src/assets/share/`) and the phone icon; needs Chrome or Edge |
+| `node scripts/mp3-length.mjs <file>` | Run once on a new MP3 in `public/audio/`, so a click on a sentence starts in the right place |
 
 ## Where things live
 
