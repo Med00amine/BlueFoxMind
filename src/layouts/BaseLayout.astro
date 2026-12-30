@@ -69,7 +69,7 @@ const person = {
   alternateName: 'Mohamed Amine Bouzoffara',
   jobTitle: 'Founder and lead AI engineer',
   image: new URL('/founder.jpg', site).href,
-  url: new URL('/about', site).href,
+  url: new URL(localePath(DEFAULT_LANG, '/about'), site).href,
   email: `mailto:${CONTACT.email}`,
   worksFor: { '@id': `${site.origin}/#studio` },
   address: { '@type': 'PostalAddress', addressLocality: 'Tunis', addressCountry: 'TN' },
@@ -93,8 +93,7 @@ const schemas = [org, person, ...jsonLd];
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
-    {noindex && <meta name="robots" content="noindex" />}
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     {alternates && LANGS.map((l) => (
       <link rel="alternate" hreflang={l} href={new URL(localePath(l, path), site).href} />
     ))}

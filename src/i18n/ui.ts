@@ -120,11 +120,16 @@ export function t(lang: Lang, key: UIKey): string {
   return ui[lang][key] ?? ui.en[key];
 }
 
-/** Build a localized path: localePath('fr', '/projects') → '/fr/projects'. */
+/**
+ * Build a localized path: localePath('fr', '/contact#book') → '/fr/contact/#book'.
+ * The final slash is the address the server answers at; without it every click costs a redirect.
+ */
 export function localePath(lang: Lang, path = '/'): string {
-  const clean = path.startsWith('/') ? path : `/${path}`;
-  if (lang === DEFAULT_LANG) return clean;
-  return clean === '/' ? `/${lang}/` : `/${lang}${clean}`;
+  const cut = path.search(/[#?]/);
+  const page = (cut < 0 ? path : path.slice(0, cut)).replace(/^\/+|\/+$/g, '');
+  const rest = cut < 0 ? '' : path.slice(cut);
+  const parts = [lang === DEFAULT_LANG ? '' : lang, page].filter(Boolean);
+  return `/${parts.map((part) => `${part}/`).join('')}${rest}`;
 }
 
 /** Strip the locale prefix from a pathname: '/fr/projects' → '/projects'. */
